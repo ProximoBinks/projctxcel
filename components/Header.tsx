@@ -126,9 +126,6 @@ export default function Header() {
           >
             {t("nav.howItWorks")}
           </Link>
-          <Link href="/guides" className={navLinkClass}>
-            {t("nav.blog")}
-          </Link>
         </nav>
         {/* Both action clusters share the third column so the grid keeps exactly
             three children at every breakpoint. `shrink-0` keeps the mobile
@@ -245,12 +242,6 @@ export default function Header() {
               }}
             >
               {t("nav.howItWorks")}
-            </Link>
-            <Link
-              href="/guides"
-              onClick={() => setMenuOpen(false)}
-            >
-              {t("nav.blog")}
             </Link>
             {/* Language and Login live in the bar above, so the menu ends on
                 the one action it adds: a compact Enquire pill, left-aligned
