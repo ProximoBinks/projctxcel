@@ -17,6 +17,8 @@ type FormState = {
   name: string;
   email: string;
   phone: string;
+  referralSource: string;
+  referralOther: string;
   yearLevel: string;
   subjects: string;
   message: string;
@@ -35,6 +37,8 @@ const initialState: FormState = {
   name: "",
   email: "",
   phone: "",
+  referralSource: "",
+  referralOther: "",
   yearLevel: "",
   subjects: "",
   message: "",
@@ -256,6 +260,13 @@ export default function EnquiryForm() {
       payload.append("name", form.name);
       payload.append("email", form.email);
       payload.append("phone", form.phone);
+      const referralOther = form.referralOther.trim();
+      payload.append(
+        "referralSource",
+        form.referralSource === "Other" && referralOther
+          ? `Other: ${referralOther}`
+          : form.referralSource
+      );
       payload.append("yearLevel", form.yearLevel);
       payload.append("subjects", form.subjects);
       payload.append("message", form.message);
@@ -530,7 +541,49 @@ export default function EnquiryForm() {
                   required
                 />
               </label>
-              <div className="hidden sm:block" aria-hidden="true" />
+              <div className="grid gap-2">
+                <label className="grid gap-2 text-sm font-medium text-slate-700">
+                  {t("form.referral")}
+                  <select
+                    className="input bg-white"
+                    value={form.referralSource}
+                    onChange={(event) =>
+                      update({ referralSource: event.target.value })
+                    }
+                  >
+                    <option value="">{t("form.selectReferral")}</option>
+                    <option value="Google">Google</option>
+                    <option value="Instagram">Instagram</option>
+                    <option value="Facebook">Facebook</option>
+                    <option value="Friend/Family">{t("form.referralFriend")}</option>
+                    <option value="Other">{t("form.referralOther")}</option>
+                  </select>
+                </label>
+                <AnimatePresence initial={false}>
+                  {form.referralSource === "Other" ? (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="-m-1 overflow-hidden"
+                    >
+                      <div className="p-1">
+                        <input
+                          className="input w-full"
+                          aria-label={t("form.referralOtherLabel")}
+                          value={form.referralOther}
+                          onChange={(event) =>
+                            update({ referralOther: event.target.value })
+                          }
+                          placeholder={t("form.referralOtherPlaceholder")}
+                          maxLength={150}
+                        />
+                      </div>
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
+              </div>
             </div>
 
             <label className="grid gap-2 text-sm font-medium text-slate-700">

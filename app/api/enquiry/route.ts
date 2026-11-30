@@ -21,6 +21,7 @@ export async function POST(request: Request) {
   const plannedCourse = String(formData.get("plannedCourse") ?? "");
   const experience = String(formData.get("experience") ?? "");
   const expertise = String(formData.get("expertise") ?? "");
+  const referralSource = String(formData.get("referralSource") ?? "").slice(0, 200);
   const consent = String(formData.get("consent") ?? "") === "true";
   const sourcePage = String(formData.get("sourcePage") ?? "");
   const utmRaw = String(formData.get("utm") ?? "");
@@ -131,6 +132,7 @@ export async function POST(request: Request) {
       plannedCourse: plannedCourse || undefined,
       experience: experience || undefined,
       expertise: expertise || undefined,
+      referralSource: referralSource || undefined,
       cvFileName,
       cvFileType,
       cvFileSize,
@@ -171,6 +173,7 @@ export async function POST(request: Request) {
     `Name: ${name}`,
     `Email: ${email}`,
     `Phone: ${phone}`,
+    `Heard about us: ${referralSource || "Not provided"}`,
     "",
   ];
 

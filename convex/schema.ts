@@ -57,6 +57,7 @@ export default defineSchema({
     school: v.optional(v.string()),
     targetAtar: v.optional(v.string()),
     plannedCourse: v.optional(v.string()),
+    referralSource: v.optional(v.string()),
     interests: v.optional(v.string()),
     experience: v.optional(v.string()),
     expertise: v.optional(v.string()),

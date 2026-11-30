@@ -248,6 +248,12 @@ export function EnquiriesTab({ adminId }: { adminId: Id<"tutorAccounts"> }) {
                         <dt className="font-medium text-slate-500">Phone</dt>
                         <dd className="text-slate-900">{e.phone || "—"}</dd>
                       </div>
+                      {e.referralSource && (
+                        <div>
+                          <dt className="font-medium text-slate-500">Heard About Us</dt>
+                          <dd className="text-slate-900">{e.referralSource}</dd>
+                        </div>
+                      )}
                       {e.type === "student" && (
                         <>
                           <div>
