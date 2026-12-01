@@ -48,3 +48,6 @@ next-env.d.ts
 /audits/
 /form-typography-comparison.png
 /implementation-form-typography.png
+
+# git worktrees (local scratch, never committed)
+.worktrees/
