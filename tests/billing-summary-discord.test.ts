@@ -10,13 +10,16 @@ const date = "2026-10-26";
 const fetchMock = vi.fn();
 const at = (time: string) => vi.setSystemTime(adelaideTimestamp(date, time));
 
-async function setup(count = 0) {
+// `preparedEarly` leaves out the 6pm refresh marker, as for a review built
+// before 6pm; otherwise the fixture is already refreshed and ready to send.
+async function setup(count = 0, preparedEarly = false) {
   const t = convexTest(schema, modules);
   const dayId = await t.run(async ctx => {
     const dayId = await ctx.db.insert("billingReviewDays", {
       date, status: "ready", cursor: null, lessonCount: count, pendingCount: count,
       approvedCount: 0, heldCount: 0, submittedCount: 0, totalCents: count * 3000,
       approvedCents: 0, createdAt: Date.now(), updatedAt: Date.now(),
+      eveningRefreshAt: preparedEarly ? undefined : Date.now(),
     });
     if (count) {
       const studentId = await ctx.db.insert("students", { name: "Student", yearLevel: "Year 12", subjects: [], active: true, createdAt: Date.now() });
@@ -45,12 +48,15 @@ describe("daily Discord summary", () => {
   });
   afterEach(() => { vi.clearAllTimers(); vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 
-  it("queues an early-prepared review only at 6pm and sends once across repeated ticks and actions", async () => {
-    const { t, dayId, delivery } = await setup();
+  it("refreshes an early-prepared review at 6pm, then queues it and sends once across repeated ticks and actions", async () => {
+    const { t, dayId, delivery } = await setup(0, true);
     at("17:59"); await t.mutation(internal.billingReview.tick, {});
     expect(await delivery()).toBeNull();
     at("18:00");
     await Promise.all([t.mutation(internal.billingReview.tick, {}), t.mutation(internal.billingReview.tick, {})]);
+    expect(await delivery()).toBeNull();
+    await t.mutation(internal.billingReview.preparePage, { dayId });
+    await t.mutation(internal.billingReview.tick, {});
     expect(await delivery()).toMatchObject({ status: "queued", attempts: 0 });
     await Promise.all([t.action(internal.billingSummaryDiscord.send, { dayId }), t.action(internal.billingSummaryDiscord.send, { dayId })]);
     await t.mutation(internal.billingReview.tick, {});

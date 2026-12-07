@@ -45,7 +45,7 @@ Legacy failed charges still need their Stripe history checked before a deliberat
 
 Implemented as a follow-up to the initial deployment:
 
-- At 6pm Adelaide time, prepare a per-student lesson summary from scheduled, billable enrolments. Admins may also prepare or refresh today's summary manually. Paused/off-cycle enrolments are excluded; tutor session logs remain separate from customer billing.
+- From the start of each Adelaide day (the first five-minute tick after midnight), prepare a per-student lesson summary from scheduled, billable enrolments, so lessons can be approved any time before the 7pm run. At 6pm, a review prepared earlier is refreshed once before the Discord summary; unchanged approvals are kept and changed lessons need approval again. Admins may also prepare or refresh today's summary manually. Paused/off-cycle enrolments are excluded; tutor session logs remain separate from customer billing.
 - In Billing → Daily review, approve scheduled lessons before or after they finish, adjust charges with a reason, or hold cancelled lessons. Approval records the verified administrator, time, payment type and exact review revision.
 - At 7pm Adelaide time, group approved lessons per student and reserve credit transactionally before handing payments to the existing durable Stripe processor. The cron uses Adelaide's timezone and handles daylight saving.
 - Only approvals saved before the cutoff qualify for the automatic run. Approvals saved at or after 7pm require the explicit Charge approved action. Nothing unapproved is charged.

@@ -260,6 +260,9 @@ export default defineSchema({
     totalCents: v.number(), approvedCents: v.number(),
     createdAt: v.number(), updatedAt: v.number(),
     autoFinishedAt: v.optional(v.number()),
+    // Set once the review has been (re)prepared at or after 6pm, so a review
+    // built earlier in the day is refreshed exactly once before the summary.
+    eveningRefreshAt: v.optional(v.number()),
     discord: v.optional(v.object({
       status: v.union(v.literal("queued"), v.literal("sending"), v.literal("sent"), v.literal("failed"), v.literal("uncertain")),
       attempts: v.number(), updatedAt: v.number(), retryAt: v.optional(v.number()),

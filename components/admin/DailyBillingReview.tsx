@@ -74,7 +74,7 @@ function ReviewDay({ date }: { date: string }) {
     {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
     {message && <p role="status" className="text-sm text-slate-600">{message}</p>}
     <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900">
-      The summary is prepared automatically at 6pm. You can approve scheduled lessons before they start or finish.
+      Today’s lessons are prepared automatically just after midnight and refreshed once at 6pm. You can approve them any time before 7pm, including before they start or finish.
       Unapproved lessons are never charged. Approvals saved at or after 7pm wait for a separate charge action.
       Cash accounts stay cash; available credit is applied when payments are queued.
     </div>

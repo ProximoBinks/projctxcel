@@ -38,6 +38,7 @@ async function ensureDay(ctx: MutationCtx, date: string) {
   const id = await ctx.db.insert("billingReviewDays", {
     date, status: "preparing", cursor: null, lessonCount: 0, pendingCount: 0, approvedCount: 0,
     heldCount: 0, submittedCount: 0, totalCents: 0, approvedCents: 0, createdAt: Date.now(), updatedAt: Date.now(),
+    eveningRefreshAt: adelaideTime() >= "18:00" ? Date.now() : undefined,
   });
   await ctx.scheduler.runAfter(0, internal.billingReview.preparePage, { dayId: id });
   return id;
@@ -73,7 +74,8 @@ export const prepareToday = mutation({
     const id = await ensureDay(ctx, adelaideDate());
     const day = (await ctx.db.get(id))!;
     if (day.status === "ready") {
-      await ctx.db.patch(id, { status: "preparing", cursor: null, updatedAt: Date.now() });
+      await ctx.db.patch(id, { status: "preparing", cursor: null, updatedAt: Date.now(),
+        ...(adelaideTime() >= "18:00" ? { eveningRefreshAt: Date.now() } : {}) });
       await ctx.scheduler.runAfter(0, internal.billingReview.preparePage, { dayId: id });
     }
     return id;
@@ -270,11 +272,20 @@ export const chargeApprovedNow = mutation({
 export const tick = internalMutation({
   args: {},
   handler: async (ctx): Promise<void> => {
-    if (adelaideTime() < "18:00") return;
+    // Prepare today's review from the start of the day so lessons can be
+    // approved any time before the 7pm run, not only between 6pm and 7pm.
     const dayId = await ensureDay(ctx, adelaideDate());
     const day = (await ctx.db.get(dayId))!;
-    if (day.status === "preparing") await ctx.scheduler.runAfter(0, internal.billingReview.preparePage, { dayId });
-    else await queueSummary(ctx, dayId);
+    if (day.status === "preparing") {
+      await ctx.scheduler.runAfter(0, internal.billingReview.preparePage, { dayId });
+    } else if (adelaideTime() >= "18:00" && !day.discord && !day.eveningRefreshAt) {
+      // Built earlier in the day: pick up schedule changes once before the 6pm
+      // summary. Unchanged approvals are kept; preparation queues the summary.
+      await ctx.db.patch(dayId, { status: "preparing", cursor: null, eveningRefreshAt: Date.now(), updatedAt: Date.now() });
+      await ctx.scheduler.runAfter(0, internal.billingReview.preparePage, { dayId });
+    } else {
+      await queueSummary(ctx, dayId);
+    }
     if (adelaideTime() >= "19:00" && !day.autoFinishedAt) await ctx.scheduler.runAfter(0, internal.billingReview.dispatchPage, { dayId });
   },
 });

@@ -53,14 +53,47 @@ describe("daily billing review", () => {
     expect(adelaideTime(new Date(timestamp))).toBe("19:00");
   });
 
-  it("prepares the summary from 6pm, without contacting Stripe", async () => {
+  it("prepares the summary from the start of the day, without contacting Stripe", async () => {
     const t = convexTest(schema, modules);
-    at("17:59"); await t.mutation(internal.billingReview.tick, {});
-    expect(await t.run(ctx => ctx.db.query("billingReviewDays").collect())).toHaveLength(0);
-    at("18:00"); await t.mutation(internal.billingReview.tick, {});
+    at("00:05"); await t.mutation(internal.billingReview.tick, {});
     await t.mutation(internal.billingReview.tick, {});
     expect(await t.run(ctx => ctx.db.query("billingReviewDays").collect())).toHaveLength(1);
     expect(stripe.create).not.toHaveBeenCalled();
+  });
+
+  it("lets a morning approval charge at 7pm and refreshes once at 6pm for the day's changes", async () => {
+    at("08:00");
+    const { t, admin, dayId, selections, studentId, rows } = await setup();
+    at("10:00");
+    await admin.mutation(api.billingReview.approve, { reviews: selections });
+    expect((await t.run(ctx => ctx.db.get(rows[0]._id)))).toMatchObject({ status: "approved", autoChargeEligible: true });
+    // A lesson added in the afternoon is not in the morning's list yet.
+    await t.run(async ctx => {
+      const classId = await ctx.db.insert("classes", { name: "Added later", subject: "Maths", yearLevel: "Year 12", dayOfWeek: "Monday", startTime: "17:00", endTime: "18:00", hourlyRateCents: 3000, active: true, createdAt: Date.now() });
+      await ctx.db.insert("classStudents", { classId, studentId, active: true, assignedAt: Date.now() });
+    });
+    at("17:55"); await t.mutation(internal.billingReview.tick, {});
+    const beforeSix = (await t.run(ctx => ctx.db.get(dayId)))!;
+    expect(beforeSix.status).toBe("ready");
+    expect(beforeSix.eveningRefreshAt).toBeUndefined();
+
+    at("18:00"); await t.mutation(internal.billingReview.tick, {});
+    expect(await t.run(ctx => ctx.db.get(dayId))).toMatchObject({ status: "preparing" });
+    await t.mutation(internal.billingReview.preparePage, { dayId });
+    const refreshed = (await admin.query(api.billingReview.lessons, pageArgs)).page;
+    expect(refreshed).toHaveLength(2);
+    expect(refreshed.find(row => row._id === rows[0]._id)).toMatchObject({ status: "approved", autoChargeEligible: true });
+    expect(refreshed.find(row => row.className === "Added later")).toMatchObject({ status: "pending" });
+    expect(await t.run(ctx => ctx.db.get(dayId))).toMatchObject({ status: "ready", discord: { status: "queued" } });
+
+    // Later ticks do not refresh again.
+    at("18:05"); await t.mutation(internal.billingReview.tick, {});
+    expect(await t.run(ctx => ctx.db.get(dayId))).toMatchObject({ status: "ready" });
+
+    at("19:00"); await t.mutation(internal.billingReview.dispatchPage, { dayId });
+    const ops = await t.run(ctx => ctx.db.query("billingOperations").collect());
+    expect(ops).toHaveLength(1);
+    expect(ops[0]).toMatchObject({ amountCents: 3000 });
   });
 
   it("requires an active admin for the summary and every approval action", async () => {
