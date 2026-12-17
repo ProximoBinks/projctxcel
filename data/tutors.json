@@ -9,7 +9,7 @@
     "stats": [
       { "label": "ATAR", "value": "99.95" },
       { "label": "percentile UCAT", "value": "99th" },
-      { "label": "Med Student", "value": "1st Year" }
+      { "label": "Med Student", "value": "2nd Year" }
     ],
     "active": true,
     "sortOrder": 1
@@ -24,7 +24,7 @@
     "stats": [
       { "label": "ATAR", "value": "99.95" },
       { "label": "percentile UCAT", "value": "97th" },
-      { "label": "Med Student", "value": "1st Year" }
+      { "label": "Med Student", "value": "2nd Year" }
     ],
     "active": true,
     "sortOrder": 2
@@ -39,7 +39,7 @@
     "stats": [
       { "label": "ATAR", "value": "99.95" },
       { "label": "SACE Merits", "value": "5" },
-      { "label": "Engineering & Maths Student", "value": "2nd Year" }
+      { "label": "Engineering & Maths Student", "value": "3rd Year" }
     ],
     "active": true,
     "sortOrder": 3
@@ -54,7 +54,7 @@
     "stats": [
       { "label": "ATAR", "value": "99.85" },
       { "label": "percentile UCAT", "value": "99th" },
-      { "label": "Med Student", "value": "1st Year" }
+      { "label": "Med Student", "value": "2nd Year" }
     ],
     "active": true,
     "sortOrder": 4
@@ -69,7 +69,7 @@
     "stats": [
       { "label": "ATAR", "value": "99.80" },
       { "label": "SACE Merits", "value": "2" },
-      { "label": "Engineering Student", "value": "1st Year" }
+      { "label": "Engineering Student", "value": "2nd Year" }
     ],
     "active": false,
     "sortOrder": 11
@@ -85,7 +85,7 @@
     "stats": [
       { "label": "ATAR", "value": "99.75" },
       { "label": "percentile UCAT", "value": "90th" },
-      { "label": "Med Student", "value": "2nd Year" }
+      { "label": "Med Student", "value": "3rd Year" }
     ],
     "active": true,
     "sortOrder": 5
@@ -102,7 +102,7 @@
       { "label": "percentile UCAT", "value": "94th" },
       { "label": "All Subjects", "value": "A+" }
     ],
-    "active": true,
+    "active": false,
     "sortOrder": 6
   },
   {
@@ -175,7 +175,7 @@
     "stats": [
       { "label": "ATAR", "value": "99.55" },
       { "label": "percentile UCAT", "value": "90th" },
-      { "label": "Med Student", "value": "1st Year" }
+      { "label": "Med Student", "value": "2nd Year" }
     ],
     "active": true,
     "sortOrder": 8
