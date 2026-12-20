@@ -34,6 +34,7 @@ import type * as googleSheets from "../googleSheets.js";
 import type * as http from "../http.js";
 import type * as identity from "../identity.js";
 import type * as migrations from "../migrations.js";
+import type * as passwordHashing from "../passwordHashing.js";
 import type * as passwords from "../passwords.js";
 import type * as rateLimit from "../rateLimit.js";
 import type * as seed from "../seed.js";
@@ -78,6 +79,7 @@ declare const fullApi: ApiFromModules<{
   http: typeof http;
   identity: typeof identity;
   migrations: typeof migrations;
+  passwordHashing: typeof passwordHashing;
   passwords: typeof passwords;
   rateLimit: typeof rateLimit;
   seed: typeof seed;
