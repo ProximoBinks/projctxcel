@@ -115,14 +115,34 @@ export const verifyInviteCode = query({
 });
 
 // Student: Signup with invite code
-export const signupWithCode = mutation({
+// bcrypt hashing takes longer than the 1s Convex mutation limit, so every
+// function that sets a password is an action that hashes first, then hands the
+// hash to an internal mutation for the database work.
+const simpleResult = v.object({ success: v.boolean(), error: v.optional(v.string()) });
+
+export const signupWithCode = action({
   args: {
     code: v.string(),
     email: v.string(),
     password: v.string(),
   },
-  returns: v.object({ success: v.boolean(), error: v.optional(v.string()) }),
-  handler: async (ctx, { code, email, password }) => {
+  returns: simpleResult,
+  handler: async (ctx, { password, ...rest }): Promise<Infer<typeof simpleResult>> => {
+    return await ctx.runMutation(internal.studentDashboard.insertStudentAccountWithCode, {
+      ...rest,
+      passwordHash: hashPassword(password),
+    });
+  },
+});
+
+export const insertStudentAccountWithCode = internalMutation({
+  args: {
+    code: v.string(),
+    email: v.string(),
+    passwordHash: v.string(),
+  },
+  returns: simpleResult,
+  handler: async (ctx, { code, email, passwordHash }) => {
     const invite = await ctx.db
       .query("studentInviteCodes")
       .withIndex("by_code", (q) => q.eq("code", code.toUpperCase()))
@@ -142,7 +162,6 @@ export const signupWithCode = mutation({
     }
 
     // Create student account
-    const passwordHash = hashPassword(password);
     await ctx.db.insert("studentAccounts", {
       studentId: invite.studentId,
       email: email.toLowerCase(),
@@ -554,14 +573,29 @@ export const deleteResource = mutation({
 });
 
 // Student: Self-signup (no invite code required)
-export const signupStudent = mutation({
+export const signupStudent = action({
   args: {
     name: v.string(),
     email: v.string(),
     password: v.string(),
   },
-  returns: v.object({ success: v.boolean(), error: v.optional(v.string()) }),
-  handler: async (ctx, { name, email, password }) => {
+  returns: simpleResult,
+  handler: async (ctx, { password, ...rest }): Promise<Infer<typeof simpleResult>> => {
+    return await ctx.runMutation(internal.studentDashboard.insertStudentSignup, {
+      ...rest,
+      passwordHash: hashPassword(password),
+    });
+  },
+});
+
+export const insertStudentSignup = internalMutation({
+  args: {
+    name: v.string(),
+    email: v.string(),
+    passwordHash: v.string(),
+  },
+  returns: simpleResult,
+  handler: async (ctx, { name, email, passwordHash }) => {
     const normalizedEmail = email.toLowerCase().trim();
 
     // Check if email already in use in studentAccounts
@@ -584,7 +618,6 @@ export const signupStudent = mutation({
     });
 
     // Create student account (unverified until email confirmed)
-    const passwordHash = hashPassword(password);
     await ctx.db.insert("studentAccounts", {
       studentId,
       email: normalizedEmail,
@@ -677,11 +710,22 @@ export const createPasswordResetToken = mutation({
   },
 });
 
-export const resetPassword = mutation({
+export const resetPassword = action({
   args: { tokenHash: v.string(), newPassword: v.string(), serverSecret: v.string() },
-  returns: v.object({ success: v.boolean(), error: v.optional(v.string()) }),
-  handler: async (ctx, { tokenHash, newPassword, serverSecret }) => {
+  returns: simpleResult,
+  handler: async (ctx, { tokenHash, newPassword, serverSecret }): Promise<Infer<typeof simpleResult>> => {
     assertServerSecret(serverSecret);
+    return await ctx.runMutation(internal.studentDashboard.applyPasswordReset, {
+      tokenHash,
+      passwordHash: hashPassword(newPassword),
+    });
+  },
+});
+
+export const applyPasswordReset = internalMutation({
+  args: { tokenHash: v.string(), passwordHash: v.string() },
+  returns: simpleResult,
+  handler: async (ctx, { tokenHash, passwordHash }) => {
     const token = await ctx.db
       .query("passwordResetTokens")
       .withIndex("by_tokenHash", (q) => q.eq("tokenHash", tokenHash))
@@ -706,7 +750,7 @@ export const resetPassword = mutation({
       return { success: false, error: "Account not found." };
     }
 
-    await ctx.db.patch(account._id, { passwordHash: hashPassword(newPassword) });
+    await ctx.db.patch(account._id, { passwordHash });
     await ctx.db.patch(token._id, { used: true });
 
     return { success: true };

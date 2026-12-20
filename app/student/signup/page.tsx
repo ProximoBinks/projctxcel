@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useMutation } from "convex/react";
+import { useAction } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 
 export default function StudentSignupPage() {
-  const signup = useMutation(api.studentDashboard.signupStudent);
+  const signup = useAction(api.studentDashboard.signupStudent);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");

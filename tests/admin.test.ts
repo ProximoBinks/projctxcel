@@ -53,7 +53,7 @@ describe("admin authorization and account safety", () => {
   it("rejects a non-admin even if they supply an admin's id", async () => {
     const { tutor, adminId, tutorId } = await setup();
     await expect(tutor.query(api.admin.listStudents, { adminId })).rejects.toThrow(/Forbidden/);
-    await expect(tutor.mutation(api.admin.updateTutorAccount, { adminId, tutorId, roles: ["admin"] })).rejects.toThrow(/Forbidden/);
+    await expect(tutor.action(api.admin.updateTutorAccount, { adminId, tutorId, roles: ["admin"] })).rejects.toThrow(/Forbidden/);
   });
 
   it("revokes existing admin sessions on deactivation, including the action authorization query", async () => {
@@ -68,7 +68,7 @@ describe("admin authorization and account safety", () => {
     const { t, admin, adminId, tutorId } = await setup();
     expect(await admin.mutation(api.admin.deleteTutorAccount, { adminId: tutorId, tutorId: adminId })).toMatchObject({ success: false });
     for (const updates of [{ active: false }, { roles: ["tutor"] }]) {
-      expect(await admin.mutation(api.admin.updateTutorAccount, { adminId: tutorId, tutorId: adminId, ...updates })).toMatchObject({ success: false });
+      expect(await admin.action(api.admin.updateTutorAccount, { adminId: tutorId, tutorId: adminId, ...updates })).toMatchObject({ success: false });
     }
     expect(await t.run(ctx => ctx.db.get(adminId))).toMatchObject({ active: true, roles: ["admin", "tutor"] });
   });
@@ -76,7 +76,7 @@ describe("admin authorization and account safety", () => {
   it("resets passwords with bcrypt compatible with tutor login", async () => {
     const { t, admin, adminId, tutorId } = await setup();
     const password = "correct horse battery staple";
-    expect(await admin.mutation(api.admin.updateTutorAccount, { adminId, tutorId, password })).toMatchObject({ success: true });
+    expect(await admin.action(api.admin.updateTutorAccount, { adminId, tutorId, password })).toMatchObject({ success: true });
     const row = await t.run(ctx => ctx.db.get(tutorId));
     expect(row!.passwordHash).toMatch(/^\$2/);
     expect((await verifyPasswordAndMaybeUpgrade(password, row!.passwordHash, "tutorSalted")).valid).toBe(true);
@@ -92,14 +92,14 @@ describe("admin authorization and account safety", () => {
 
   it("normalizes changed emails and rejects normalized duplicates", async () => {
     const { t, admin, adminId, tutorId } = await setup();
-    expect(await admin.mutation(api.admin.updateTutorAccount, { adminId, tutorId, email: " ADMIN@EXAMPLE.COM " })).toMatchObject({ success: false });
-    expect(await admin.mutation(api.admin.updateTutorAccount, { adminId, tutorId, email: " NEW@EXAMPLE.COM " })).toMatchObject({ success: true });
+    expect(await admin.action(api.admin.updateTutorAccount, { adminId, tutorId, email: " ADMIN@EXAMPLE.COM " })).toMatchObject({ success: false });
+    expect(await admin.action(api.admin.updateTutorAccount, { adminId, tutorId, email: " NEW@EXAMPLE.COM " })).toMatchObject({ success: true });
     expect((await t.run(ctx => ctx.db.get(tutorId)))?.email).toBe("new@example.com");
   });
 
   it.each([-1, 1.5, NaN, Infinity])("rejects invalid hourly rates: %s", async hourlyRate => {
     const { admin, adminId, tutorId } = await setup();
-    await expect(admin.mutation(api.admin.updateTutorAccount, { adminId, tutorId, hourlyRate })).rejects.toThrow();
+    await expect(admin.action(api.admin.updateTutorAccount, { adminId, tutorId, hourlyRate })).rejects.toThrow();
   });
 
   it("preserves students and billing history when deletion is requested", async () => {

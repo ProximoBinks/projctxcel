@@ -35,7 +35,7 @@ export async function POST(req: Request) {
 
     const tokenHash = hashToken(token);
 
-    const result = await convex.mutation(api.auth.resetTutorPassword, {
+    const result = await convex.action(api.auth.resetTutorPassword, {
       tokenHash,
       newPassword,
       serverSecret: getServerSecret(),

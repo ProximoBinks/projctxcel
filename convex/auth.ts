@@ -1,4 +1,4 @@
-import { action, internalMutation, internalQuery, mutation, query } from "./_generated/server";
+import { action, internalAction, internalMutation, internalQuery, mutation, query } from "./_generated/server";
 import type { ActionCtx } from "./_generated/server";
 import { internal } from "./_generated/api";
 import { v, type Infer } from "convex/values";
@@ -128,10 +128,38 @@ export const loginAdmin = action({
 });
 
 // Create tutor account (verified admin or trusted signup server).
-export const createTutorAccount = mutation({
+//
+// bcrypt hashing takes longer than the 1s Convex mutation limit, so every
+// function that sets a password is an action: it hashes here, then hands the
+// hash to an internal mutation that does the database work.
+const createTutorAccountResult = v.union(
+  v.object({ success: v.literal(true), tutorId: v.id("tutorAccounts") }),
+  v.object({ success: v.literal(false), error: v.string() })
+);
+
+export const createTutorAccount = action({
   args: {
     email: v.string(),
     password: v.string(),
+    name: v.string(),
+    tutorSlug: v.optional(v.string()),
+    hourlyRate: v.number(),
+    adminId: v.optional(v.id("tutorAccounts")),
+    serverSecret: v.optional(v.string()),
+  },
+  returns: createTutorAccountResult,
+  handler: async (ctx, { password, ...rest }): Promise<Infer<typeof createTutorAccountResult>> => {
+    if (rest.serverSecret !== undefined && !rest.adminId) assertServerSecret(rest.serverSecret);
+    if (rest.adminId) validPassword(password);
+    const passwordHash = hashPassword(password);
+    return await ctx.runMutation(internal.auth.insertTutorAccount, { ...rest, passwordHash });
+  },
+});
+
+export const insertTutorAccount = internalMutation({
+  args: {
+    email: v.string(),
+    passwordHash: v.string(),
     name: v.string(),
     tutorSlug: v.optional(v.string()),
     hourlyRate: v.number(),
@@ -144,7 +172,7 @@ export const createTutorAccount = mutation({
     v.object({ success: v.literal(true), tutorId: v.id("tutorAccounts") }),
     v.object({ success: v.literal(false), error: v.string() })
   ),
-  handler: async (ctx, { email, password, name, tutorSlug, hourlyRate, adminId, serverSecret }) => {
+  handler: async (ctx, { email, passwordHash, name, tutorSlug, hourlyRate, adminId, serverSecret }) => {
     if (adminId) {
       await assertAdmin(ctx, adminId);
     } else if (serverSecret !== undefined) {
@@ -165,8 +193,6 @@ export const createTutorAccount = mutation({
     email = validEmail(email);
     name = requiredText(name, "Name");
     validCents(hourlyRate);
-    if (adminId) validPassword(password);
-    const passwordHash = hashPassword(password);
 
     const tutorId = await ctx.db.insert("tutorAccounts", {
       email: normalizeEmail(email),
@@ -224,7 +250,7 @@ export const createTutorAccountWithHash = internalMutation({
 // Internal-only: invoke from a seed/migration or `npx convex run`, never from a
 // client. (Previously this was a public mutation that would mint a full admin
 // to anyone who called it.)
-export const createAdminAccount = internalMutation({
+export const createAdminAccount = internalAction({
   args: {
     email: v.string(),
     password: v.string(),
@@ -234,7 +260,27 @@ export const createAdminAccount = internalMutation({
     v.object({ success: v.literal(true), adminId: v.id("tutorAccounts") }),
     v.object({ success: v.literal(false), error: v.string() })
   ),
-  handler: async (ctx, { email, password, name }) => {
+  handler: async (ctx, { password, ...rest }): Promise<
+    { success: true; adminId: Id<"tutorAccounts"> } | { success: false; error: string }
+  > => {
+    return await ctx.runMutation(internal.auth.insertAdminAccount, {
+      ...rest,
+      passwordHash: hashPassword(password),
+    });
+  },
+});
+
+export const insertAdminAccount = internalMutation({
+  args: {
+    email: v.string(),
+    passwordHash: v.string(),
+    name: v.string(),
+  },
+  returns: v.union(
+    v.object({ success: v.literal(true), adminId: v.id("tutorAccounts") }),
+    v.object({ success: v.literal(false), error: v.string() })
+  ),
+  handler: async (ctx, { email, passwordHash, name }) => {
     const existing = await ctx.db
       .query("tutorAccounts")
       .withIndex("by_email", (q) => q.eq("email", normalizeEmail(email)))
@@ -243,8 +289,6 @@ export const createAdminAccount = internalMutation({
     if (existing) {
       return { success: false as const, error: "Email already exists" };
     }
-
-    const passwordHash = hashPassword(password);
 
     const adminId = await ctx.db.insert("tutorAccounts", {
       email: normalizeEmail(email),
@@ -288,11 +332,24 @@ export const createTutorPasswordResetToken = mutation({
   },
 });
 
-export const resetTutorPassword = mutation({
+const resetResult = v.object({ success: v.boolean(), error: v.optional(v.string()) });
+
+export const resetTutorPassword = action({
   args: { tokenHash: v.string(), newPassword: v.string(), serverSecret: v.string() },
-  returns: v.object({ success: v.boolean(), error: v.optional(v.string()) }),
-  handler: async (ctx, { tokenHash, newPassword, serverSecret }) => {
+  returns: resetResult,
+  handler: async (ctx, { tokenHash, newPassword, serverSecret }): Promise<Infer<typeof resetResult>> => {
     assertServerSecret(serverSecret);
+    return await ctx.runMutation(internal.auth.applyTutorPasswordReset, {
+      tokenHash,
+      passwordHash: hashPassword(newPassword),
+    });
+  },
+});
+
+export const applyTutorPasswordReset = internalMutation({
+  args: { tokenHash: v.string(), passwordHash: v.string() },
+  returns: resetResult,
+  handler: async (ctx, { tokenHash, passwordHash }) => {
     const token = await ctx.db
       .query("passwordResetTokens")
       .withIndex("by_tokenHash", (q) => q.eq("tokenHash", tokenHash))
@@ -317,7 +374,7 @@ export const resetTutorPassword = mutation({
       return { success: false, error: "Account not found." };
     }
 
-    await ctx.db.patch(account._id, { passwordHash: hashPassword(newPassword) });
+    await ctx.db.patch(account._id, { passwordHash });
     await ctx.db.patch(token._id, { used: true });
 
     return { success: true };

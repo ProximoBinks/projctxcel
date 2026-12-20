@@ -1,5 +1,6 @@
-import { mutation, query } from "./_generated/server";
-import { ConvexError, v } from "convex/values";
+import { action, internalMutation, mutation, query } from "./_generated/server";
+import { internal } from "./_generated/api";
+import { ConvexError, v, type Infer } from "convex/values";
 import type { QueryCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
 import { requireAdmin } from "./identity";
@@ -41,8 +42,12 @@ export const listTutorAccounts = query({
   },
 });
 
-// Update tutor account
-export const updateTutorAccount = mutation({
+// Update tutor account.
+// An action because hashing a new password (bcrypt) takes longer than the 1s
+// Convex mutation limit; the database work happens in applyTutorAccountUpdate.
+const updateTutorAccountResult = v.object({ success: v.boolean(), error: v.optional(v.string()) });
+
+export const updateTutorAccount = action({
   args: {
     adminId: v.id("tutorAccounts"),
     tutorId: v.id("tutorAccounts"),
@@ -54,7 +59,30 @@ export const updateTutorAccount = mutation({
     active: v.optional(v.boolean()),
     roles: v.optional(v.array(v.string())),
   },
-  returns: v.object({ success: v.boolean(), error: v.optional(v.string()) }),
+  returns: updateTutorAccountResult,
+  handler: async (ctx, { password, ...rest }): Promise<Infer<typeof updateTutorAccountResult>> => {
+    let passwordHash: string | undefined;
+    if (password !== undefined) {
+      validPassword(password);
+      passwordHash = hashPassword(password);
+    }
+    return await ctx.runMutation(internal.admin.applyTutorAccountUpdate, { ...rest, passwordHash });
+  },
+});
+
+export const applyTutorAccountUpdate = internalMutation({
+  args: {
+    adminId: v.id("tutorAccounts"),
+    tutorId: v.id("tutorAccounts"),
+    name: v.optional(v.string()),
+    email: v.optional(v.string()),
+    passwordHash: v.optional(v.string()),
+    hourlyRate: v.optional(v.number()),
+    tutorSlug: v.optional(v.string()),
+    active: v.optional(v.boolean()),
+    roles: v.optional(v.array(v.string())),
+  },
+  returns: updateTutorAccountResult,
   handler: async (ctx, { adminId, tutorId, ...updates }) => {
     const actorId = await assertAdmin(ctx, adminId);
     const tutor = await ctx.db.get(tutorId);
@@ -63,7 +91,6 @@ export const updateTutorAccount = mutation({
     if (updates.name !== undefined) updates.name = requiredText(updates.name, "Name");
     if (updates.email !== undefined) updates.email = validEmail(updates.email);
     if (updates.hourlyRate !== undefined) validCents(updates.hourlyRate);
-    if (updates.password !== undefined) validPassword(updates.password);
     if (updates.roles !== undefined) {
       if (!updates.roles.length || updates.roles.some(role => !["admin", "tutor"].includes(role))) {
         return { success: false, error: "Choose a valid account role" };
@@ -88,7 +115,7 @@ export const updateTutorAccount = mutation({
     const patch: Partial<typeof tutor> = {};
     if (updates.name !== undefined) patch.name = updates.name;
     if (updates.email !== undefined) patch.email = updates.email;
-    if (updates.password !== undefined) patch.passwordHash = hashPassword(updates.password);
+    if (updates.passwordHash !== undefined) patch.passwordHash = updates.passwordHash;
     if (updates.hourlyRate !== undefined) patch.hourlyRate = updates.hourlyRate;
     if (updates.tutorSlug !== undefined) patch.tutorSlug = updates.tutorSlug;
     if (updates.active !== undefined) patch.active = updates.active;

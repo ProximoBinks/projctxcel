@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useQuery } from "convex/react";
-import { useMutation } from "convex/react";
+import { useAction, useMutation } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import type { Id } from "../../convex/_generated/dataModel";
 import AdminDialog from "./AdminDialog";
@@ -22,7 +22,7 @@ export function TutorsTab({
   >;
   type TutorRow = TutorList[number];
 
-  const updateTutor = useMutation(api.admin.updateTutorAccount);
+  const updateTutor = useAction(api.admin.updateTutorAccount);
   const deleteTutor = useMutation(api.admin.deleteTutorAccount);
   const [editingRate, setEditingRate] = useState<string | null>(null);
   const [rateValue, setRateValue] = useState("");
@@ -225,7 +225,7 @@ export function TutorsTab({
 }
 
 export function AddTutorModal({ adminId, onClose }: { adminId: Id<"tutorAccounts">; onClose: () => void }) {
-  const createTutor = useMutation(api.auth.createTutorAccount);
+  const createTutor = useAction(api.auth.createTutorAccount);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -355,7 +355,7 @@ export function EditTutorModal({
   };
   onClose: () => void;
 }) {
-  const updateTutor = useMutation(api.admin.updateTutorAccount);
+  const updateTutor = useAction(api.admin.updateTutorAccount);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 

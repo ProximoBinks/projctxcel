@@ -62,7 +62,7 @@ export async function POST(req: Request) {
     );
   }
 
-  const result = await convex.mutation(api.auth.createTutorAccount, {
+  const result = await convex.action(api.auth.createTutorAccount, {
     name,
     email,
     password,
