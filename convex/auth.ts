@@ -1,6 +1,8 @@
-import { internalMutation, internalQuery, mutation, query } from "./_generated/server";
-import { v } from "convex/values";
-import type { Id } from "./_generated/dataModel";
+import { action, internalMutation, internalQuery, mutation, query } from "./_generated/server";
+import type { ActionCtx } from "./_generated/server";
+import { internal } from "./_generated/api";
+import { v, type Infer } from "convex/values";
+import type { Doc, Id } from "./_generated/dataModel";
 import {
   hashPassword,
   normalizeEmail,
@@ -16,117 +18,112 @@ async function assertAdmin(ctx: any, _adminId: Id<"tutorAccounts">) {
   await requireAdmin(ctx);
 }
 
-// Tutor authentication
-export const loginTutor = mutation({
-  args: {
+// Tutor/admin authentication.
+//
+// bcrypt verification (cost 12, pure JS) takes longer than the 1s limit on
+// Convex mutations, so login runs as an action: read the account in a query,
+// verify the password here, then write any legacy-hash upgrade in a mutation.
+const loginResult = v.union(
+  v.object({
+    success: v.literal(true),
+    id: v.id("tutorAccounts"),
+    name: v.string(),
     email: v.string(),
-    password: v.string(),
-    serverSecret: v.string(),
-  },
-  returns: v.union(
-    v.object({
-      success: v.literal(true),
-      tutorId: v.id("tutorAccounts"),
-      name: v.string(),
-      email: v.string(),
-      roles: v.array(v.string()),
-    }),
-    v.object({
-      success: v.literal(false),
-      error: v.string(),
-    })
-  ),
-  handler: async (ctx, { email, password, serverSecret }) => {
-    assertServerSecret(serverSecret);
-    const tutor = await ctx.db
+    roles: v.array(v.string()),
+  }),
+  v.object({
+    success: v.literal(false),
+    error: v.string(),
+  })
+);
+
+type LoginResult = Infer<typeof loginResult>;
+
+export const getTutorAccountForLogin = internalQuery({
+  args: { email: v.string() },
+  handler: async (ctx, { email }) => {
+    return await ctx.db
       .query("tutorAccounts")
       .withIndex("by_email", (q) => q.eq("email", normalizeEmail(email)))
       .unique();
-
-    if (!tutor) {
-      return { success: false as const, error: "Invalid email or password" };
-    }
-
-    if (!tutor.active) {
-      return { success: false as const, error: "Account is inactive" };
-    }
-
-    const { valid, newHash } = await verifyPasswordAndMaybeUpgrade(
-      password,
-      tutor.passwordHash,
-      "tutorSalted"
-    );
-    if (!valid) {
-      return { success: false as const, error: "Invalid email or password" };
-    }
-    if (newHash) {
-      await ctx.db.patch(tutor._id, { passwordHash: newHash });
-    }
-
-    return {
-      success: true as const,
-      tutorId: tutor._id,
-      name: tutor.name,
-      email: tutor.email,
-      roles: tutor.roles ?? ["tutor"],
-    };
   },
 });
 
-// Admin authentication
-export const loginAdmin = mutation({
+export const upgradeTutorPasswordHash = internalMutation({
+  args: { accountId: v.id("tutorAccounts"), oldHash: v.string(), newHash: v.string() },
+  returns: v.null(),
+  handler: async (ctx, { accountId, oldHash, newHash }) => {
+    const account = await ctx.db.get(accountId);
+    // Skip if the password changed between the read and this write.
+    if (account && account.passwordHash === oldHash) {
+      await ctx.db.patch(accountId, { passwordHash: newHash });
+    }
+    return null;
+  },
+});
+
+async function verifyTutorLogin(
+  ctx: ActionCtx,
+  email: string,
+  password: string,
+  requireAdminRole: boolean
+): Promise<LoginResult> {
+  const account: Doc<"tutorAccounts"> | null = await ctx.runQuery(internal.auth.getTutorAccountForLogin, { email });
+  if (!account || (requireAdminRole && !account.roles?.includes("admin"))) {
+    return { success: false as const, error: "Invalid email or password" };
+  }
+  if (!account.active) {
+    return { success: false as const, error: "Account is inactive" };
+  }
+
+  const { valid, newHash } = await verifyPasswordAndMaybeUpgrade(
+    password,
+    account.passwordHash,
+    "tutorSalted"
+  );
+  if (!valid) {
+    return { success: false as const, error: "Invalid email or password" };
+  }
+  if (newHash) {
+    await ctx.runMutation(internal.auth.upgradeTutorPasswordHash, {
+      accountId: account._id,
+      oldHash: account.passwordHash,
+      newHash,
+    });
+  }
+
+  return {
+    success: true as const,
+    id: account._id,
+    name: account.name,
+    email: account.email,
+    roles: account.roles ?? ["tutor"],
+  };
+}
+
+export const loginTutor = action({
   args: {
     email: v.string(),
     password: v.string(),
     serverSecret: v.string(),
   },
-  returns: v.union(
-    v.object({
-      success: v.literal(true),
-      adminId: v.id("tutorAccounts"),
-      name: v.string(),
-      email: v.string(),
-      roles: v.array(v.string()),
-    }),
-    v.object({
-      success: v.literal(false),
-      error: v.string(),
-    })
-  ),
-  handler: async (ctx, { email, password, serverSecret }) => {
+  returns: loginResult,
+  handler: async (ctx, { email, password, serverSecret }): Promise<LoginResult> => {
     assertServerSecret(serverSecret);
-    const admin = await ctx.db
-      .query("tutorAccounts")
-      .withIndex("by_email", (q) => q.eq("email", normalizeEmail(email)))
-      .unique();
+    return await verifyTutorLogin(ctx, email, password, false);
+  },
+});
 
-    if (!admin || !admin.roles?.includes("admin")) {
-      return { success: false as const, error: "Invalid email or password" };
-    }
-
-    if (!admin.active) {
-      return { success: false as const, error: "Account is inactive" };
-    }
-
-    const { valid, newHash } = await verifyPasswordAndMaybeUpgrade(
-      password,
-      admin.passwordHash,
-      "tutorSalted"
-    );
-    if (!valid) {
-      return { success: false as const, error: "Invalid email or password" };
-    }
-    if (newHash) {
-      await ctx.db.patch(admin._id, { passwordHash: newHash });
-    }
-
-    return {
-      success: true as const,
-      adminId: admin._id,
-      name: admin.name,
-      email: admin.email,
-      roles: admin.roles ?? ["tutor"],
-    };
+export const loginAdmin = action({
+  args: {
+    email: v.string(),
+    password: v.string(),
+    serverSecret: v.string(),
+  },
+  returns: loginResult,
+  handler: async (ctx, { email, password, serverSecret }): Promise<LoginResult> => {
+    assertServerSecret(serverSecret);
+    return await verifyTutorLogin(ctx, email, password, true);
   },
 });
 

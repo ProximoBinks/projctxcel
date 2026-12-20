@@ -1,6 +1,6 @@
-import { mutation, query } from "./_generated/server";
-import { v } from "convex/values";
-import type { Id } from "./_generated/dataModel";
+import { action, internalMutation, internalQuery, mutation, query } from "./_generated/server";
+import { v, type Infer } from "convex/values";
+import type { Doc, Id } from "./_generated/dataModel";
 import { internal } from "./_generated/api";
 import { hashPassword, verifyPasswordAndMaybeUpgrade } from "./passwords";
 import { assertServerSecret } from "./serverOnly";
@@ -168,28 +168,55 @@ export const signupWithCode = mutation({
 });
 
 // Student: Login
-export const login = mutation({
-  args: {
-    email: v.string(),
-    password: v.string(),
-  },
-  returns: v.object({
-    success: v.boolean(),
-    studentAccountId: v.optional(v.id("studentAccounts")),
-    studentId: v.optional(v.id("students")),
-    name: v.optional(v.string()),
-    error: v.optional(v.string()),
-    unverified: v.optional(v.boolean()),
-  }),
-  handler: async (ctx, { email, password }) => {
+//
+// Runs as an action because bcrypt verification takes longer than the 1s
+// Convex mutation limit (see auth.ts loginTutor).
+export const getStudentAccountForLogin = internalQuery({
+  args: { email: v.string() },
+  handler: async (ctx, { email }) => {
     const account = await ctx.db
       .query("studentAccounts")
       .withIndex("by_email", (q) => q.eq("email", email.toLowerCase()))
       .first();
+    if (!account) return null;
+    const student = await ctx.db.get(account.studentId);
+    return { account, studentName: student?.name };
+  },
+});
 
-    if (!account) {
+export const upgradeStudentPasswordHash = internalMutation({
+  args: { accountId: v.id("studentAccounts"), oldHash: v.string(), newHash: v.string() },
+  returns: v.null(),
+  handler: async (ctx, { accountId, oldHash, newHash }) => {
+    const account = await ctx.db.get(accountId);
+    if (account && account.passwordHash === oldHash) {
+      await ctx.db.patch(accountId, { passwordHash: newHash });
+    }
+    return null;
+  },
+});
+
+const studentLoginResult = v.object({
+  success: v.boolean(),
+  studentAccountId: v.optional(v.id("studentAccounts")),
+  studentId: v.optional(v.id("students")),
+  name: v.optional(v.string()),
+  error: v.optional(v.string()),
+  unverified: v.optional(v.boolean()),
+});
+
+export const login = action({
+  args: {
+    email: v.string(),
+    password: v.string(),
+  },
+  returns: studentLoginResult,
+  handler: async (ctx, { email, password }): Promise<Infer<typeof studentLoginResult>> => {
+    const found: { account: Doc<"studentAccounts">; studentName?: string } | null = await ctx.runQuery(internal.studentDashboard.getStudentAccountForLogin, { email });
+    if (!found) {
       return { success: false, error: "Invalid email or password" };
     }
+    const { account, studentName } = found;
 
     if (!account.active) {
       return { success: false, error: "Account is deactivated" };
@@ -204,7 +231,11 @@ export const login = mutation({
       return { success: false, error: "Invalid email or password" };
     }
     if (newHash) {
-      await ctx.db.patch(account._id, { passwordHash: newHash });
+      await ctx.runMutation(internal.studentDashboard.upgradeStudentPasswordHash, {
+        accountId: account._id,
+        oldHash: account.passwordHash,
+        newHash,
+      });
     }
 
     if (account.emailVerified === false) {
@@ -215,13 +246,11 @@ export const login = mutation({
       };
     }
 
-    const student = await ctx.db.get(account.studentId);
-
     return {
       success: true,
       studentAccountId: account._id,
       studentId: account.studentId,
-      name: student?.name,
+      name: studentName,
     };
   },
 });

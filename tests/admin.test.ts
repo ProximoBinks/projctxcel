@@ -80,13 +80,13 @@ describe("admin authorization and account safety", () => {
     const row = await t.run(ctx => ctx.db.get(tutorId));
     expect(row!.passwordHash).toMatch(/^\$2/);
     expect((await verifyPasswordAndMaybeUpgrade(password, row!.passwordHash, "tutorSalted")).valid).toBe(true);
-    expect(await t.mutation(api.auth.loginTutor, { email: "tutor@example.com", password, serverSecret: "test-server-secret" })).toMatchObject({ success: true });
+    expect(await t.action(api.auth.loginTutor, { email: "tutor@example.com", password, serverSecret: "test-server-secret" })).toMatchObject({ success: true });
   });
 
   it("prevents bypassing the HTTP login rate limiter via public Convex login", async () => {
     const { t } = await setup();
     for (const fn of [api.auth.loginAdmin, api.auth.loginTutor]) {
-      await expect(t.mutation(fn, { email: "admin@example.com", password: "anything", serverSecret: "wrong" })).rejects.toThrow(/Unauthorized/);
+      await expect(t.action(fn, { email: "admin@example.com", password: "anything", serverSecret: "wrong" })).rejects.toThrow(/Unauthorized/);
     }
   });
 

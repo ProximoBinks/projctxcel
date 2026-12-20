@@ -34,7 +34,7 @@ export async function POST(req: Request) {
 
   const { email, password, role } = payload;
   if (role === "admin") {
-    const adminResult = await convex.mutation(api.auth.loginAdmin, {
+    const adminResult = await convex.action(api.auth.loginAdmin, {
       serverSecret: getServerSecret(),
       email,
       password,
@@ -48,7 +48,7 @@ export async function POST(req: Request) {
 
     const session: AuthSession = {
       type: "admin",
-      id: adminResult.adminId,
+      id: adminResult.id,
       name: adminResult.name,
       email: adminResult.email,
       roles: adminResult.roles,
@@ -60,7 +60,7 @@ export async function POST(req: Request) {
   }
 
   if (role === "tutor") {
-    const tutorResult = await convex.mutation(api.auth.loginTutor, {
+    const tutorResult = await convex.action(api.auth.loginTutor, {
       serverSecret: getServerSecret(),
       email,
       password,
@@ -74,7 +74,7 @@ export async function POST(req: Request) {
 
     const session: AuthSession = {
       type: "tutor",
-      id: tutorResult.tutorId,
+      id: tutorResult.id,
       name: tutorResult.name,
       email: tutorResult.email,
       roles: tutorResult.roles,
@@ -86,7 +86,7 @@ export async function POST(req: Request) {
   }
 
   if (role === "student") {
-    const studentResult = await convex.mutation(api.studentDashboard.login, {
+    const studentResult = await convex.action(api.studentDashboard.login, {
       email,
       password,
     });
