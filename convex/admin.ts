@@ -4,7 +4,6 @@ import { ConvexError, v, type Infer } from "convex/values";
 import type { QueryCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
 import { requireAdmin } from "./identity";
-import { hashPassword } from "./passwords";
 import { requiredText, validCents, validEmail, validPassword } from "./adminValidation";
 
 // Authorize via the verified ctx.auth identity. The adminId arg is retained for
@@ -64,7 +63,7 @@ export const updateTutorAccount = action({
     let passwordHash: string | undefined;
     if (password !== undefined) {
       validPassword(password);
-      passwordHash = hashPassword(password);
+      passwordHash = await ctx.runAction(internal.passwordHashing.hash, { password });
     }
     return await ctx.runMutation(internal.admin.applyTutorAccountUpdate, { ...rest, passwordHash });
   },

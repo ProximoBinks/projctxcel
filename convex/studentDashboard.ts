@@ -2,7 +2,6 @@ import { action, internalMutation, internalQuery, mutation, query } from "./_gen
 import { v, type Infer } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
 import { internal } from "./_generated/api";
-import { hashPassword, verifyPasswordAndMaybeUpgrade } from "./passwords";
 import { assertServerSecret } from "./serverOnly";
 import { requireAdmin, requireStudentSelfOrAdmin, requireTutor } from "./identity";
 
@@ -130,7 +129,7 @@ export const signupWithCode = action({
   handler: async (ctx, { password, ...rest }): Promise<Infer<typeof simpleResult>> => {
     return await ctx.runMutation(internal.studentDashboard.insertStudentAccountWithCode, {
       ...rest,
-      passwordHash: hashPassword(password),
+      passwordHash: await ctx.runAction(internal.passwordHashing.hash, { password }),
     });
   },
 });
@@ -241,11 +240,11 @@ export const login = action({
       return { success: false, error: "Account is deactivated" };
     }
 
-    const { valid, newHash } = await verifyPasswordAndMaybeUpgrade(
-      password,
-      account.passwordHash,
-      "studentPlain",
-    );
+    const { valid, newHash } = await ctx.runAction(internal.passwordHashing.verify, {
+    password: password,
+    currentHash: account.passwordHash,
+    legacy: "studentPlain",
+  });
     if (!valid) {
       return { success: false, error: "Invalid email or password" };
     }
@@ -583,7 +582,7 @@ export const signupStudent = action({
   handler: async (ctx, { password, ...rest }): Promise<Infer<typeof simpleResult>> => {
     return await ctx.runMutation(internal.studentDashboard.insertStudentSignup, {
       ...rest,
-      passwordHash: hashPassword(password),
+      passwordHash: await ctx.runAction(internal.passwordHashing.hash, { password }),
     });
   },
 });
@@ -717,7 +716,7 @@ export const resetPassword = action({
     assertServerSecret(serverSecret);
     return await ctx.runMutation(internal.studentDashboard.applyPasswordReset, {
       tokenHash,
-      passwordHash: hashPassword(newPassword),
+      passwordHash: await ctx.runAction(internal.passwordHashing.hash, { password: newPassword }),
     });
   },
 });

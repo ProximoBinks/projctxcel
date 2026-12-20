@@ -3,11 +3,7 @@ import type { ActionCtx } from "./_generated/server";
 import { internal } from "./_generated/api";
 import { v, type Infer } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
-import {
-  hashPassword,
-  normalizeEmail,
-  verifyPasswordAndMaybeUpgrade,
-} from "./passwords";
+import { normalizeEmail } from "./passwords";
 import { assertServerSecret } from "./serverOnly";
 import { requireAdmin } from "./identity";
 import { requiredText, validCents, validEmail, validPassword } from "./adminValidation";
@@ -22,7 +18,7 @@ async function assertAdmin(ctx: any, _adminId: Id<"tutorAccounts">) {
 //
 // bcrypt verification (cost 12, pure JS) takes longer than the 1s limit on
 // Convex mutations, so login runs as an action: read the account in a query,
-// verify the password here, then write any legacy-hash upgrade in a mutation.
+// verify the password in the Node runtime (passwordHashing.ts), then write any legacy-hash upgrade in a mutation.
 const loginResult = v.union(
   v.object({
     success: v.literal(true),
@@ -76,11 +72,11 @@ async function verifyTutorLogin(
     return { success: false as const, error: "Account is inactive" };
   }
 
-  const { valid, newHash } = await verifyPasswordAndMaybeUpgrade(
-    password,
-    account.passwordHash,
-    "tutorSalted"
-  );
+  const { valid, newHash } = await ctx.runAction(internal.passwordHashing.verify, {
+    password: password,
+    currentHash: account.passwordHash,
+    legacy: "tutorSalted",
+  });
   if (!valid) {
     return { success: false as const, error: "Invalid email or password" };
   }
@@ -151,7 +147,7 @@ export const createTutorAccount = action({
   handler: async (ctx, { password, ...rest }): Promise<Infer<typeof createTutorAccountResult>> => {
     if (rest.serverSecret !== undefined && !rest.adminId) assertServerSecret(rest.serverSecret);
     if (rest.adminId) validPassword(password);
-    const passwordHash = hashPassword(password);
+    const passwordHash = await ctx.runAction(internal.passwordHashing.hash, { password });
     return await ctx.runMutation(internal.auth.insertTutorAccount, { ...rest, passwordHash });
   },
 });
@@ -265,7 +261,7 @@ export const createAdminAccount = internalAction({
   > => {
     return await ctx.runMutation(internal.auth.insertAdminAccount, {
       ...rest,
-      passwordHash: hashPassword(password),
+      passwordHash: await ctx.runAction(internal.passwordHashing.hash, { password }),
     });
   },
 });
@@ -341,7 +337,7 @@ export const resetTutorPassword = action({
     assertServerSecret(serverSecret);
     return await ctx.runMutation(internal.auth.applyTutorPasswordReset, {
       tokenHash,
-      passwordHash: hashPassword(newPassword),
+      passwordHash: await ctx.runAction(internal.passwordHashing.hash, { password: newPassword }),
     });
   },
 });
