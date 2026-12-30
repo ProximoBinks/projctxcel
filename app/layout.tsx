@@ -162,7 +162,7 @@ export default function RootLayout({
           </>
         ) : null}
       </head>
-      <body className={`${inter.variable} bg-white font-sans text-slate-950 antialiased`}>
+      <body className={`${inter.variable} bg-canvas font-sans text-slate-950 antialiased`}>
         <Providers>{children}</Providers>
       </body>
     </html>

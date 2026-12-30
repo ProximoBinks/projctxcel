@@ -7,12 +7,12 @@ export default function Footer() {
   const { t } = useTranslation();
 
   return (
-    <footer className="relative border-t border-slate-100 bg-white py-12">
+    <footer className="relative border-t border-slate-100 bg-canvas py-12">
       <div className="noise-overlay" aria-hidden="true" />
       {/* Same `xl` cutoff as the header's desktop layout. Below it the links
           and the icons sit under the copyright as two groups pinned to either
           edge; from it they share the copyright's line, right-aligned. */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col gap-4 px-6 text-sm text-slate-500 sm:px-10 xl:flex-row xl:items-center xl:justify-between">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col gap-4 px-6 text-sm text-slate-500 sm:px-10 lg:max-w-none lg:px-(--page-gutter) xl:flex-row xl:items-center xl:justify-between">
         <p className="text-balance">
           © {new Date().getFullYear()} Simple Tuition. {t("footer.rights")}
         </p>

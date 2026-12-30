@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function InterviewSuccessPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-slate-50" />}>
+    <Suspense fallback={<div className="min-h-screen bg-canvas" />}>
       <SuccessClient />
     </Suspense>
   );

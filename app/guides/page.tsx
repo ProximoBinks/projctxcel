@@ -68,7 +68,7 @@ export default function BlogIndexPage() {
     <>
       <JsonLd data={breadcrumbSchema} />
 
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-canvas">
         <Header />
 
         <nav

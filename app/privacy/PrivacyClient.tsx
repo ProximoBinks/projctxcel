@@ -10,7 +10,7 @@ export default function PrivacyClient() {
   const sections = tArray<{ heading: string; body: string }>("privacy.sections");
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-canvas">
       <Header />
 
       <main className="mx-auto w-full max-w-3xl px-6 py-16 sm:px-10">

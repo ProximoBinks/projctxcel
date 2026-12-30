@@ -130,7 +130,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={articleSchema} />
 
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-canvas">
         <Header />
 
         <nav

@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 
 export default function UcatSignupPage() {
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-canvas">
       <Header />
 
       <main className="mx-auto w-full max-w-4xl px-6 py-16 sm:px-10">

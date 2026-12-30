@@ -7,6 +7,12 @@
       "active": true
     },
     {
+      "quote": "I cannot stress enough how much I have learnt throughout the workshop and the insight I have gained.",
+      "name": "Hayeon K.",
+      "context": "Interview Crash Course",
+      "active": true
+    },
+    {
       "quote": "The team at Simple was very supportive and helped me graduate in Year 11 with an ATAR of 99.80 and get into Adelaide Med that same year.",
       "name": "Devansh S.",
       "context": "2025 Graduate",
@@ -16,6 +22,12 @@
       "quote": "My child is finally starting to excel and be engaged in the subjects he was never interested in.",
       "name": "Yuen L.",
       "context": "Parent",
+      "active": true
+    },
+    {
+      "quote": "Simple's crash course was extremely comprehensive; I now feel much better equipped and confident to enter the interview stage!",
+      "name": "Kez",
+      "context": "Interview Crash Course",
       "active": true
     },
     {
@@ -39,6 +51,12 @@
       "active": true
     },
     {
+      "quote": "I found the mock interview especially helpful as it simulated a real life interview. Tutors were also encouraging and understanding, which helped me to better frame my answers.",
+      "name": "Aditi M.",
+      "context": "Interview Crash Course",
+      "active": true
+    },
+    {
       "quote": "Simple Tuition helped me understand science and maths at a young age, and they tailored my lessons to my learning ability.",
       "name": "Lucas C.",
       "context": "Year 9 Student",
@@ -51,6 +69,12 @@
       "active": true
     },
     {
+      "quote": "Even though the workshop was only four days, I feel like I learnt a lot in a short time. I'd definitely recommend it to anyone preparing for their first medical interview.",
+      "name": "Clement",
+      "context": "Interview Crash Course",
+      "active": true
+    },
+    {
       "quote": "Very professional, especially with their UCAT course. It was exactly what we were looking for.",
       "name": "Priya S.",
       "context": "Parent",
@@ -60,6 +84,12 @@
       "quote": "After the first lesson, I've greatly enjoyed working with my tutor. My work has became understandable thanks to his clear explanations and guidance.",
       "name": "Ben T.",
       "context": "Year 10 Student",
+      "active": true
+    },
+    {
+      "quote": "Super helpful! Taught me things I never would've known otherwise and the official practice questions provided are something I've never found anywhere else.",
+      "name": "Tian W.",
+      "context": "Interview Crash Course",
       "active": true
     }
   ]

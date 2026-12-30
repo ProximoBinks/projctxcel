@@ -1,29 +1,35 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  BookOpenText,
-  ChalkboardTeacher,
-  ChartLineUp,
-  ChatsCircle,
-  Desktop,
-  Stethoscope,
-  type Icon as PhosphorIcon,
-} from "@phosphor-icons/react";
+import type { ComponentType, SVGProps } from "react";
 import MotionInView from "../components/MotionInView";
 import Section from "../components/Section";
 import TutorCard from "../components/TutorCard";
 import EnquiryForm from "../components/EnquiryForm";
 import Icon from "../components/Icon";
 import Header from "../components/Header";
+import {
+  ChalkboardIcon,
+  ConversationIcon,
+  GrowthChartIcon,
+  MonitorIcon,
+  OpenBookIcon,
+  StethoscopeIcon,
+} from "../components/ProgramIcons";
+import {
+  HeroCareerProvider,
+  HeroFilms,
+  useHeroCareer,
+} from "../components/HeroCareers";
+import SectionRail from "../components/SectionRail";
 import Footer from "../components/Footer";
 import {
   type CSSProperties,
   type MouseEvent,
   useCallback,
   useEffect,
-  useState,
 } from "react";
 import tutorsData from "../data/tutors.json";
 import testimonialsData from "../data/testimonials.json";
@@ -32,26 +38,65 @@ import { keepLastWordsTogether } from "../lib/typography";
 import { runAfterSmoothScroll, smoothScrollToElement } from "../lib/smoothScroll";
 import { whenIdle } from "../lib/whenIdle";
 
-const serviceIcons: readonly PhosphorIcon[] = [
-  ChartLineUp,
-  BookOpenText,
-  Stethoscope,
+type ProgramIcon = ComponentType<SVGProps<SVGSVGElement>>;
+
+const serviceIcons: readonly ProgramIcon[] = [
+  GrowthChartIcon,
+  OpenBookIcon,
+  StethoscopeIcon,
 ];
 const serviceLinks = ["/programs/accelerate", "/programs/sace", "/programs/medicine"];
-const groupIcons: readonly PhosphorIcon[] = [
-  ChalkboardTeacher,
-  Desktop,
-  ChatsCircle,
+// Cards with a still from the hero films use it in place of the line icon.
+const serviceImages: readonly (string | null)[] = [
+  "/images/programs/pen-ruler-clean.jpg",
+  "/images/programs/books-v2.jpg",
+  "/images/programs/stethoscope.jpg",
+];
+// Per-card position tweaks for objects that sit better a little off the corner.
+// Use margins, not transforms: a transform here would isolate the photo and
+// stop `mix-blend-multiply` hiding its white background.
+const serviceImageNudges: readonly string[] = ["mr-4", "", ""];
+const groupIcons: readonly ProgramIcon[] = [
+  ChalkboardIcon,
+  MonitorIcon,
+  ConversationIcon,
 ];
 const groupLinks = ["/programs/classes", "/programs/ucat", "/interview"];
+const groupImages: readonly (string | null)[] = [
+  "/images/programs/whiteboard.jpg",
+  "/images/programs/stopwatch-v2.jpg",
+  "/images/programs/chairs-v2.jpg",
+];
 
-const CAREER_ROTATE_MS = 2600;
-
-function ServiceCardIcon({ icon: IconGraphic }: { icon: PhosphorIcon }) {
+// A large line-art icon tucked into the card's bottom-right corner and cropped
+// by the card edge. It sits behind the text and grows and tilts slightly as
+// the card lifts on hover.
+// A grainy 3D object in the hero's style, filling the space below the title in
+// the card's bottom-right corner. The frame starts under the title and runs to
+// the card's bottom edge, and the image is fitted inside it, so it can never
+// rise beside the title however wide the card gets. `mix-blend-multiply` drops
+// the still's white background into the card colour, so only the object shows.
+function ProgramCardPhoto({ src, nudge = "" }: { src: string; nudge?: string }) {
   return (
-    <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E8F0FF] text-[#2455C2]">
-      <IconGraphic aria-hidden="true" size={24} weight="duotone" />
-    </span>
+    <div
+      className={`pointer-events-none absolute -bottom-6 -right-6 top-0 w-[50%] sm:-bottom-7 sm:-right-8 ${nudge}`}
+    >
+      <Image
+        src={src}
+        alt=""
+        fill
+        sizes="(min-width: 1024px) 300px, 70vw"
+        className="object-contain object-right-bottom mix-blend-multiply transition duration-500 ease-out group-hover:scale-[1.04]"
+      />
+    </div>
+  );
+}
+
+function ProgramCardBackdrop({ icon: IconGraphic }: { icon: ProgramIcon }) {
+  return (
+    <IconGraphic
+      className="pointer-events-none absolute -bottom-10 -right-8 h-44 w-44 text-[#2455C2] opacity-[0.17] transition duration-500 ease-out group-hover:-rotate-6 group-hover:scale-110 sm:h-48 sm:w-48"
+    />
   );
 }
 
@@ -59,32 +104,16 @@ function ServiceCardIcon({ icon: IconGraphic }: { icon: PhosphorIcon }) {
  * The career word in the headline, cycling on a timer.
  *
  * The word leads the headline's last line, so its width is free to change: the
- * line re-centres on each swap, which happens while the word is faded out. The
- * outgoing word slides left while the incoming word enters from the right.
+ * line re-centres on each swap below `lg`, while the word is faded out. From
+ * `lg` the headline is left-aligned. The outgoing word slides left
+ * while the incoming word enters from the right.
  */
 function RotatingCareer({
   words,
 }: {
   words: string[];
 }) {
-  const [index, setIndex] = useState(0);
-  const [visible, setVisible] = useState(true);
-
-  useEffect(() => {
-    if (words.length <= 1) return;
-    let transitionId: number | undefined;
-    const id = setInterval(() => {
-      setVisible(false);
-      transitionId = window.setTimeout(() => {
-        setIndex((i) => (i + 1) % words.length);
-        setVisible(true);
-      }, 220);
-    }, CAREER_ROTATE_MS);
-    return () => {
-      clearInterval(id);
-      if (transitionId !== undefined) clearTimeout(transitionId);
-    };
-  }, [words.length]);
+  const { index, visible } = useHeroCareer();
 
   if (words.length === 0) return null;
 
@@ -97,7 +126,7 @@ function RotatingCareer({
       <span className="sr-only">{words[0]}</span>
       <span
         aria-hidden="true"
-        className={`gradient-text col-start-1 row-start-1 whitespace-nowrap transition duration-300 ease-out motion-reduce:transition-none ${
+        className={`gradient-text animate-none bg-[linear-gradient(135deg,#05086d,#1232c3)] bg-size-[100%_100%] col-start-1 row-start-1 whitespace-nowrap transition duration-300 ease-out motion-reduce:transition-none ${
           visible ? "translate-x-0 opacity-100 blur-0" : "-translate-x-3 opacity-0 blur-sm"
         }`}
       >
@@ -183,6 +212,11 @@ export default function HomePage() {
     ...testimonialsRowTwo,
     ...testimonialsRowTwo,
   ];
+  // Scale each row's loop time with its card count, so both rows glide at the
+  // same steady pace however many reviews they hold (about 33px a second).
+  const TESTIMONIAL_SECONDS_PER_CARD = 10.5;
+  const rowOneDuration = `${testimonialsRowOne.length * TESTIMONIAL_SECONDS_PER_CARD}s`;
+  const rowTwoDuration = `${testimonialsRowTwo.length * TESTIMONIAL_SECONDS_PER_CARD}s`;
 
   const translatedTestimonialsRow1 = tArray<{ quote: string; context: string }>("testimonials.row1");
   const translatedTestimonialsRow2 = tArray<{ quote: string; context: string }>("testimonials.row2");
@@ -227,6 +261,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen">
       <Header />
+      <SectionRail onJump={scrollToId} />
 
       <main className="tidy-wrap">
         {/* Hero: the headline carries the page. One proof row beneath it, built
@@ -234,8 +269,14 @@ export default function HomePage() {
         {/* Fills the viewport below the sticky header, so the next section only
             appears once you actually scroll. `svh` rather than `vh` so mobile
             browser chrome doesn't push the fold off-screen. */}
-        <section className="relative flex min-h-[calc(100svh-var(--header-h))] items-center bg-white py-14 [--header-h:5.75rem] sm:[--header-h:7rem] sm:py-18">
-        <div className="relative z-10 mx-auto w-full max-w-[1120px] -translate-y-8 px-6 text-center sm:-translate-y-16 sm:px-10">
+        <HeroCareerProvider count={careers.length}>
+        <section className="relative flex min-h-[calc(100svh-var(--header-h))] items-center bg-canvas py-14 [--header-h:5.75rem] sm:[--header-h:7rem] sm:py-18">
+        <HeroFilms />
+        {/* From `lg` the copy sits left, leaving the right for the 3D films,
+            which keep a set distance from anything marked `data-hero-copy`.
+            The lift eases off on short screens so the headline never reaches
+            the header. */}
+        <div className="relative z-10 mx-auto w-full max-w-[1120px] -translate-y-8 px-6 text-center sm:-translate-y-16 sm:px-10 lg:max-w-none lg:-translate-y-[clamp(4.5rem,45svh-15.75rem,9rem)] lg:px-(--page-gutter) lg:text-left">
             {/* Three lines at every width, with the career word always leading
                 the last one. The size tracks viewport width so the lines keep
                 the same proportions from a small phone up to the desktop cap.
@@ -243,7 +284,8 @@ export default function HomePage() {
                 fills the whole text column, gutter to gutter, so the headline
                 dominates. */}
             <h1
-              className="hero-enter mx-auto max-w-4xl text-[calc((100vw-3rem)/8.7)] font-semibold leading-[1.02] tracking-[-0.035em] text-slate-950 sm:text-[min(9vw,5.25rem)]"
+              data-hero-copy
+              className="hero-enter mx-auto max-w-4xl lg:mx-0 text-[calc((100vw-3rem)/8.7)] font-semibold leading-[1.02] tracking-[-0.035em] text-slate-950 sm:text-[min(9vw,5.25rem)]"
             >
               <span className="block">{t("hero.title")}</span>
               <span className="block">{t("hero.tailoredPrefix")}</span>
@@ -260,7 +302,8 @@ export default function HomePage() {
                 a space restored unless the line ended on a hyphen. Copy without
                 breaks (zh) wraps normally. */}
             <p
-              className={`hero-enter hero-enter-delay-1 mx-auto mt-4 max-w-[38rem] leading-relaxed text-slate-600 sm:text-lg ${
+              data-hero-copy
+              className={`hero-enter hero-enter-delay-1 mx-auto mt-4 max-w-[38rem] lg:mx-0 leading-relaxed text-slate-600 sm:text-lg ${
                 subtitleLines.length > 1
                   ? "text-[min(1rem,calc((100vw-3rem)/22.3))]"
                   : "text-base"
@@ -282,7 +325,7 @@ export default function HomePage() {
             </p>
 
             <div
-              className="hero-enter hero-enter-delay-2 mt-11 flex flex-wrap items-center justify-center gap-4"
+              className="hero-enter hero-enter-delay-2 mt-11 flex flex-wrap items-center justify-center gap-4 lg:justify-start"
             >
               <div className="transition duration-200 hover:-translate-y-0.5 active:scale-[0.98]">
                 <Link
@@ -303,27 +346,27 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+        </HeroCareerProvider>
 
         <section
           id="services"
-          className="scroll-mt-28 flex min-h-[calc(100svh-var(--header-h))] flex-col justify-center bg-white py-6 [--header-h:5.75rem] sm:[--header-h:7rem] sm:py-10"
+          className="scroll-mt-28 flex min-h-[calc(100svh-var(--header-h))] flex-col justify-center bg-canvas py-6 [--header-h:5.75rem] sm:[--header-h:7rem] sm:py-10"
         >
-          <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col px-3 sm:px-6">
-            <div className="flex flex-1 flex-col justify-center rounded-[2rem] bg-[#2455C2] px-6 py-8 sm:rounded-[3rem] sm:px-12 sm:py-12 lg:px-14">
-              <div className="mx-auto w-full max-w-[1280px]">
+          <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col px-3 sm:px-6 lg:max-w-none lg:px-(--page-gutter)">
+            <div className="flex flex-1 flex-col justify-center rounded-[2rem] bg-[#4F86F7] px-6 pb-8 pt-6 sm:rounded-[3rem] sm:px-12 sm:pb-12 sm:pt-8 lg:px-14">
+              <div className="mx-auto w-full max-w-[1280px] lg:max-w-none">
                 <MotionInView className="@container">
-                  <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">
+                  <h2 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.05]">
                     {t("services.title")}
                   </h2>
-                  {/* Phones balance to "…medical school / admissions. …"
-                      (24.2em); tablets break at the full stop, where the
-                      first sentence is 30em; desktop is one 46em line. */}
+                  {/* One sentence with no "\n", so it wraps normally; the fit
+                      sizes only apply if a line break is added back. */}
                   <TwoLineSubtitle
                     text={t("services.subtitle")}
                     phoneFitEm={24.6}
                     wideFitEm={30.4}
                     desktopFitEm={46.4}
-                    className="mt-3 max-w-4xl text-blue-50/85"
+                    className="mt-3 max-w-4xl text-white"
                   />
                 </MotionInView>
 
@@ -340,17 +383,35 @@ export default function HomePage() {
                         className="block h-full rounded-[1.4rem] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                       >
                         <div
-                          className="h-full min-h-[200px] rounded-[1.4rem] border border-white/70 bg-[#F7FAFF] p-6 shadow-[0_12px_28px_rgba(10,33,89,0.1)] transition duration-300 hover:-translate-y-[5px] hover:border-blue-200 hover:shadow-[0_22px_45px_rgba(10,33,89,0.18)] sm:p-7"
+                          className="group relative h-full min-h-[220px] overflow-hidden rounded-[1.4rem] border border-white/70 bg-[#F7FAFF] p-6 shadow-[0_12px_28px_rgba(10,33,89,0.1)] transition duration-300 hover:-translate-y-[5px] hover:border-blue-200 hover:shadow-[0_22px_45px_rgba(10,33,89,0.18)] sm:p-7"
                         >
-                          <ServiceCardIcon
-                            icon={serviceIcons[index] ?? ChartLineUp}
-                          />
-                          <h3 className="mt-4 text-xl font-semibold tracking-tight text-slate-950">
-                            {service.title}
-                          </h3>
-                          <p className="mt-3 text-base leading-relaxed text-slate-600">
-                            {keepLastWordsTogether(service.copy)}
-                          </p>
+                          {serviceImages[index] ? null : (
+                            <ProgramCardBackdrop
+                              icon={serviceIcons[index] ?? GrowthChartIcon}
+                            />
+                          )}
+                          <div className="relative flex h-full flex-col">
+                            <h3 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-[1.75rem] sm:leading-tight">
+                              {service.title}
+                            </h3>
+                            {/* Everything below the title. With a photo, the copy
+                                keeps to the left and the photo fills the right. */}
+                            <div className="relative mt-3 flex-1">
+                              {serviceImages[index] ? (
+                                <ProgramCardPhoto
+                                  src={serviceImages[index]}
+                                  nudge={serviceImageNudges[index]}
+                                />
+                              ) : null}
+                              <p
+                                className={`relative text-base leading-relaxed text-slate-600 ${
+                                  serviceImages[index] ? "max-w-[66%]" : ""
+                                }`}
+                              >
+                                {keepLastWordsTogether(service.copy)}
+                              </p>
+                            </div>
+                          </div>
                         </div>
                       </Link>
                     </MotionInView>
@@ -359,10 +420,10 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="mt-4 flex flex-1 flex-col justify-center rounded-[2rem] bg-[#EDF4FF] px-6 py-8 sm:mt-5 sm:rounded-[3rem] sm:px-12 sm:py-12 lg:px-14">
-              <div className="mx-auto w-full max-w-[1280px]">
+            <div className="mt-4 flex flex-1 flex-col justify-center rounded-[2rem] bg-[#2455C2] px-6 pb-8 pt-6 sm:mt-5 sm:rounded-[3rem] sm:px-12 sm:pb-12 sm:pt-8 lg:px-14">
+              <div className="mx-auto w-full max-w-[1280px] lg:max-w-none">
                 <MotionInView className="@container">
-                  <h3 className="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl lg:text-[2.75rem]">
+                  <h3 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.05]">
                     {t("services.groupTitle")}
                   </h3>
                   {/* Phones balance to the same break as tablets; the longer
@@ -372,7 +433,7 @@ export default function HomePage() {
                     phoneFitEm={23.2}
                     wideFitEm={23.2}
                     desktopFitEm={41.8}
-                    className="mt-3 max-w-4xl text-slate-600"
+                    className="mt-3 max-w-4xl text-blue-50/85"
                   />
                 </MotionInView>
 
@@ -386,20 +447,33 @@ export default function HomePage() {
                       <Link
                         href={groupLinks[index] ?? "/programs"}
                         prefetch={false}
-                        className="block h-full rounded-[1.4rem] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2455C2]"
+                        className="block h-full rounded-[1.4rem] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                       >
                         <div
-                          className="h-full min-h-[190px] rounded-[1.4rem] border border-blue-200/80 bg-white/90 p-6 shadow-[0_10px_24px_rgba(35,66,130,0.07)] transition duration-300 hover:-translate-y-[5px] hover:shadow-[0_22px_45px_rgba(35,66,130,0.12)] sm:p-7"
+                          className="group relative h-full min-h-[220px] overflow-hidden rounded-[1.4rem] border border-white/70 bg-[#F7FAFF] p-6 shadow-[0_12px_28px_rgba(10,33,89,0.1)] transition duration-300 hover:-translate-y-[5px] hover:border-blue-200 hover:shadow-[0_22px_45px_rgba(10,33,89,0.18)] sm:p-7"
                         >
-                          <ServiceCardIcon
-                            icon={groupIcons[index] ?? ChalkboardTeacher}
-                          />
-                          <h3 className="mt-4 text-xl font-semibold tracking-tight text-slate-950">
-                            {item.title}
-                          </h3>
-                          <p className="mt-3 text-base leading-relaxed text-slate-600">
-                            {keepLastWordsTogether(item.copy)}
-                          </p>
+                          {groupImages[index] ? null : (
+                            <ProgramCardBackdrop
+                              icon={groupIcons[index] ?? ChalkboardIcon}
+                            />
+                          )}
+                          <div className="relative flex h-full flex-col">
+                            <h3 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-[1.75rem] sm:leading-tight">
+                              {item.title}
+                            </h3>
+                            <div className="relative mt-3 flex-1">
+                              {groupImages[index] ? (
+                                <ProgramCardPhoto src={groupImages[index]} />
+                              ) : null}
+                              <p
+                                className={`relative text-base leading-relaxed text-slate-600 ${
+                                  groupImages[index] ? "max-w-[66%]" : ""
+                                }`}
+                              >
+                                {keepLastWordsTogether(item.copy)}
+                              </p>
+                            </div>
+                          </div>
                         </div>
                       </Link>
                     </MotionInView>
@@ -412,7 +486,7 @@ export default function HomePage() {
 
         <Section
           id="tutors"
-          className="bg-slate-50"
+          className="bg-canvas"
           eyebrow={t("tutorsSection.eyebrow")}
           title={t("tutorsSection.title")}
           subtitleClassName="text-justify"
@@ -455,16 +529,19 @@ export default function HomePage() {
         >
           <div className="space-y-6">
             <div className="carousel-row carousel-fade">
-              <div className="carousel-track">
+              <div
+                className="carousel-track"
+                style={{ animationDuration: rowOneDuration }}
+              >
                 {testimonialsRowOneLoop.map((testimonial, index) => {
                   const realIndex = index % testimonialsRowOne.length;
                   const translated = translatedTestimonialsRow1[realIndex];
                   return (
                     <div
                       key={`${testimonial.name}-top-${index}`}
-                      className="relative flex h-[220px] w-[320px] shrink-0 flex-col overflow-hidden rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm"
+                      className="relative flex h-[260px] w-[320px] shrink-0 flex-col overflow-hidden rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm"
                     >
-                      <Icon name="quote" className="bg-[#e6edff] text-[#1232c3]" />
+                      <Icon name="quote" className="shrink-0 bg-[#e6edff] text-[#1232c3]" />
                       <p className="mt-4 flex-1 text-sm text-slate-600">
                         {keepLastWordsTogether(translated?.quote ?? testimonial.quote)}
                       </p>
@@ -486,7 +563,7 @@ export default function HomePage() {
             <div className="carousel-row carousel-fade">
               <div
                 className="carousel-track carousel-track-reverse"
-                style={{ animationDelay: "-18s" }}
+                style={{ animationDuration: rowTwoDuration, animationDelay: "-18s" }}
               >
                 {testimonialsRowTwoLoop.map((testimonial, index) => {
                   const realIndex = index % testimonialsRowTwo.length;
@@ -494,9 +571,9 @@ export default function HomePage() {
                   return (
                     <div
                       key={`${testimonial.name}-bottom-${index}`}
-                      className="relative flex h-[220px] w-[320px] shrink-0 flex-col overflow-hidden rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm"
+                      className="relative flex h-[260px] w-[320px] shrink-0 flex-col overflow-hidden rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm"
                     >
-                      <Icon name="quote" className="bg-[#e6edff] text-[#1232c3]" />
+                      <Icon name="quote" className="shrink-0 bg-[#e6edff] text-[#1232c3]" />
                       <p className="mt-4 flex-1 text-sm text-slate-600">
                         {keepLastWordsTogether(translated?.quote ?? testimonial.quote)}
                       </p>
@@ -520,7 +597,7 @@ export default function HomePage() {
 
         <Section
           id="how-it-works"
-          className="bg-slate-50"
+          className="bg-canvas"
           eyebrow={t("howItWorks.eyebrow")}
           title={t("howItWorks.title")}
           subtitle={keepLastWordsTogether(t("howItWorks.subtitle"))}

@@ -1,10 +1,14 @@
 {
   "nav": {
     "services": "Services",
+    "oneOnOne": "One-on-one",
+    "smallGroup": "Small group",
     "tutors": "Tutors",
     "testimonials": "Testimonials",
     "howItWorks": "How it works",
     "enquire": "Enquire",
+    "onThisPage": "On this page",
+    "backToTop": "Back to top",
     "backToSite": "Back to site",
     "blog": "Guides"
   },
@@ -20,10 +24,10 @@
   },
   "focusAreas": {},
   "services": {
-    "title": "One-on-one programs for every stage",
-    "subtitle": "From primary school foundations to medical school admissions.\nClick on the cards to find out more.",
+    "title": "One-on-one programs",
+    "subtitle": "From primary school foundations to medical school admissions.",
     "items": [
-      { "title": "Year 4–10 Acceleration Program", "copy": "Strong foundations across core subjects, built through tailored mentoring to set students up for academic success." },
+      { "title": "Year 4–10 Acceleration", "copy": "Strong foundations across core subjects, built through tailored mentoring to set students up for\u00a0academic success." },
       { "title": "SACE Program", "copy": "Targeted support for Year 11–12 students across all SACE subjects, focused on maximising ATAR results." },
       { "title": "UCAT & Interview Program", "copy": "Specialist preparation for UCAT and interview prep, guided by tutors who've earned several medical offers themselves." }
     ],
@@ -31,22 +35,22 @@
     "groupSubtitle": "Structured sessions designed to prepare\nstudents for every step of their learning journey.",
     "groupItems": [
       { "title": "Subject Classes", "copy": "Intensive group classes aimed at rapidly build understanding and exam readiness in a short timeframe." },
-      { "title": "Meducate UCAT Program", "copy": "Led by two 99th-percentile scorers, excel in all UCAT sections with strategy workshops and custom mocks to maximise your score." },
+      { "title": "Meducate UCAT Class", "copy": "Led by two 99th-percentile scorers, excel in all UCAT sections with strategy workshops and custom mocks to maximise your score." },
       { "title": "Interview Crash Course 2026", "copy": "A four-day Medicine & Dentistry interview intensive, coached by students who proved the interview matters more than ATAR or UCAT." }
     ]
   },
   "tutorsSection": {
     "eyebrow": "Tutors",
     "title": "Learn from the best",
-    "subtitle": "A handpicked team who've been through the same systems. Our tutors are all",
+    "subtitle": "A handpicked team that knows what it takes to excel. Our tutors are all",
     "subtitleBold": "top 1% ATAR achievers",
-    "subtitleEnd": ", with many earning subject merits and ranking among the best in the state, helping them gain entry into their dream degree programs.",
+    "subtitleEnd": ", with many earning subject merits and ranking among the best in the state, helping them gain entry into their dream degrees.",
     "missingSubject": "Don't see your subject listed (e.g. Economics or Business Innovation)? Let us know in the",
     "signupForm": "enquiry form",
     "missingSubjectEnd": "and we can match you with a tutor who teaches that subject.",
     "wwcc": "All our tutors hold a valid Working with Children Check."
   },
-  "testimonials": { "eyebrow": "Testimonials", "title": "Trusted by students and parents", "subtitle": "Personalised support with outcomes that last.", "row1": [], "row2": [] },
+  "testimonials": { "eyebrow": "Testimonials", "title": "Trusted by students and parents", "subtitle": "Hear what they have to say.", "row1": [], "row2": [] },
   "howItWorks": {
     "eyebrow": "How it works",
     "title": "A simple, proven process",

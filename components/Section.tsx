@@ -31,7 +31,7 @@ export default function Section({
       id={id}
       className={`scroll-mt-24 py-16 sm:py-24 lg:py-28 ${className ?? ""}`}
     >
-      <div className="mx-auto w-full max-w-[1200px] px-6 sm:px-10">
+      <div className="mx-auto w-full max-w-[1200px] px-6 sm:px-10 lg:max-w-none lg:px-(--page-gutter)">
         {anchorId ? (
           <span
             id={anchorId}

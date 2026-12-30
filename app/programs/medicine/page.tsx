@@ -130,7 +130,7 @@ export default function MedicinePathwayPage() {
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={faqSchema} />
 
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-canvas">
         <Header />
 
         {/* Breadcrumbs */}

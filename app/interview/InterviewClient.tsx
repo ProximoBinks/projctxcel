@@ -214,12 +214,12 @@ export default function InterviewClient() {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-canvas">
       <Header />
 
       <main>
         {/* Hero */}
-        <section className="relative overflow-hidden bg-white pb-20 pt-32 sm:pb-28 sm:pt-40">
+        <section className="relative overflow-hidden bg-canvas pb-20 pt-32 sm:pb-28 sm:pt-40">
           <div className="noise-overlay" aria-hidden="true" />
           {/* @container so the type below can size off the text column's
               width (cqw) rather than the viewport, which would also count the
@@ -362,7 +362,7 @@ export default function InterviewClient() {
         </section>
 
         {/* What the week covers */}
-        <section className="bg-white py-16 sm:py-24">
+        <section className="bg-canvas py-16 sm:py-24">
           <div className="mx-auto w-full max-w-[1200px] px-6 sm:px-10">
             <MotionInView>
               <h2 className="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">

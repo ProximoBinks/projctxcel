@@ -3,6 +3,8 @@
 @theme {
     --color-primary: #1232c3;
     --color-primary-content: #ffffff;
+    /* Page background for the public site. Cards and inputs stay white on it. */
+    --color-canvas: #f5f5f7;
 }
 
 /* `inline` so `font-sans` emits this stack directly instead of
@@ -14,13 +16,26 @@
         'Noto Color Emoji';
 }
 
+/* Left and right page margin from `lg` up. The header, hero, homepage sections
+   and footer all use it, so their edges line up. From `xl` it is halfway between
+   a 5vw page edge and a centred 1200px column. */
+:root {
+    --page-gutter: 2.5rem;
+}
+
+@media (width >= 80rem) {
+    :root {
+        --page-gutter: calc(27.5vw - 17.5rem);
+    }
+}
+
 @layer base {
     html {
         scroll-behavior: smooth;
     }
 
     body {
-        @apply bg-white text-slate-950;
+        @apply bg-canvas text-slate-950;
     }
 
     h1 {
