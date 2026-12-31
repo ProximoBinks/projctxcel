@@ -250,7 +250,7 @@ export default function UcatSignupForm() {
 
       {/* Optional message */}
       <label className="grid gap-2 text-sm font-medium text-slate-700">
-        <span>Anything else you&apos;d like us to know? <span className="font-normal text-slate-400">(optional)</span></span>
+        <span>Anything else you&apos;d like us to know? <span className="font-normal text-slate-500">(optional)</span></span>
         <textarea
           className="input min-h-[100px] resize-y"
           value={form.message}

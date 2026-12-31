@@ -43,7 +43,7 @@ export default function Section({
           {eyebrow && (
             <p
               className={`text-xs font-bold uppercase tracking-[0.3em] ${
-                dark ? "text-blue-300" : "text-blue-500"
+                dark ? "text-blue-300" : "text-blue-700"
               }`}
             >
               {eyebrow}

@@ -132,7 +132,7 @@ export default function TutorCard({
               <p className="text-base font-semibold text-slate-900">
                 {stat.value}
               </p>
-              <p className="text-xs text-slate-400">{getStatLabel(stat.label)}</p>
+              <p className="text-xs text-slate-600">{getStatLabel(stat.label)}</p>
             </div>
           ))}
         </div>

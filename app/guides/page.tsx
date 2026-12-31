@@ -75,7 +75,7 @@ export default function BlogIndexPage() {
           className="mx-auto w-full max-w-[1200px] px-6 pt-6 sm:px-10"
           aria-label="Breadcrumb"
         >
-          <ol className="flex items-center gap-2 text-xs text-slate-500">
+          <ol className="flex items-center gap-2 text-xs text-slate-600">
             <li>
               <Link href="/" className="hover:text-blue-600">
                 Home
@@ -88,7 +88,7 @@ export default function BlogIndexPage() {
 
         <main id="main-content" className="mx-auto w-full max-w-[1200px] px-6 sm:px-10">
           <section className="py-16 sm:py-20">
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-blue-500">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-blue-700">
               Guides
             </p>
             <h1 className="mt-4 text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">

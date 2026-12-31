@@ -43,7 +43,7 @@ export default function Header() {
     titles: { title: string }[],
   ) => (
     <div>
-      <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+      <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
         {heading}
       </p>
       <ul className="flex flex-col gap-0.5">

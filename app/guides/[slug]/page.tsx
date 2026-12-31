@@ -137,7 +137,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
           className="mx-auto w-full max-w-[1200px] px-6 pt-6 sm:px-10"
           aria-label="Breadcrumb"
         >
-          <ol className="flex items-center gap-2 text-xs text-slate-500">
+          <ol className="flex items-center gap-2 text-xs text-slate-600">
             <li>
               <Link href="/" className="hover:text-blue-600">
                 Home
@@ -164,7 +164,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
             <h1 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl lg:text-5xl">
               {post.title}
             </h1>
-            <p className="mt-4 text-sm text-slate-400">
+            <p className="mt-4 text-sm text-slate-600">
               {post.date} &middot; {post.readingTime}
             </p>
           </header>

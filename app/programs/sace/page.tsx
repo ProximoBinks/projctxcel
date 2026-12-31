@@ -179,7 +179,7 @@ export default function SACEProgramPage() {
           className="mx-auto w-full max-w-[1200px] px-6 pt-6 sm:px-10"
           aria-label="Breadcrumb"
         >
-          <ol className="flex items-center gap-2 text-xs text-slate-500">
+          <ol className="flex items-center gap-2 text-xs text-slate-600">
             <li>
               <Link href="/" className="hover:text-blue-600">
                 Home
@@ -187,7 +187,7 @@ export default function SACEProgramPage() {
             </li>
             <li aria-hidden="true">/</li>
             <li>
-              <span className="text-slate-400">Programs</span>
+              <span className="text-slate-600">Programs</span>
             </li>
             <li aria-hidden="true">/</li>
             <li className="font-semibold text-slate-700">SACE Program</li>
@@ -197,7 +197,7 @@ export default function SACEProgramPage() {
         <main id="main-content" className="mx-auto w-full max-w-[1200px] px-6 sm:px-10">
           {/* Hero */}
           <section className="py-16 sm:py-20">
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-blue-500">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-blue-700">
               Our services
             </p>
             <h1 className="mt-4 text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">
@@ -322,7 +322,7 @@ export default function SACEProgramPage() {
                 Meet our tutors
               </Link>
             </div>
-            <p className="mt-4 text-xs text-slate-400">
+            <p className="mt-4 text-xs text-slate-600">
               All our tutors hold a valid Working with Children Check.
             </p>
           </section>

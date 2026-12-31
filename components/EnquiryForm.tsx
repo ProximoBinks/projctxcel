@@ -646,7 +646,7 @@ export default function EnquiryForm() {
         <>
           <div className="grid gap-3">
             <p
-              className="text-xs font-bold uppercase tracking-[0.16em] text-blue-500"
+              className="text-xs font-bold uppercase tracking-[0.16em] text-blue-700"
               aria-live="polite"
             >
               {stepLabel}
@@ -705,7 +705,7 @@ export default function EnquiryForm() {
               </button>
               <div className="ml-auto flex items-center gap-3">
                 {!isLastStep ? (
-                  <span className="hidden text-xs text-slate-400 sm:inline">
+                  <span className="hidden text-xs text-slate-500 sm:inline">
                     {t("form.enterHint")}
                   </span>
                 ) : null}

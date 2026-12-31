@@ -531,7 +531,7 @@ export default function InterviewClient() {
         >
           <div className="grid gap-10 lg:grid-cols-[0.9fr,1.1fr] lg:items-start">
             <MotionInView>
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-blue-500">
+              <p className="text-xs font-bold uppercase tracking-[0.3em] text-blue-700">
                 {t("interview.pricingTitle")}
               </p>
               <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">

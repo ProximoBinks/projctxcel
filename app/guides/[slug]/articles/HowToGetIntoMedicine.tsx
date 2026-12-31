@@ -709,7 +709,7 @@ export default function HowToGetIntoMedicine() {
       {/* Sticky TOC sidebar */}
       <aside className="hidden w-64 flex-shrink-0 lg:block">
         <nav className="sticky top-24">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-600">
             On this page
           </p>
           <ul className="mt-4 space-y-2 border-l border-slate-200">

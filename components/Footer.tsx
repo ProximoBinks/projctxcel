@@ -26,7 +26,7 @@ export default function Footer() {
               href="https://www.facebook.com/simpletuition.au"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-slate-400 transition hover:text-slate-600"
+              className="text-slate-500 transition hover:text-slate-700"
               aria-label="Facebook"
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">
@@ -37,7 +37,7 @@ export default function Footer() {
               href="https://www.instagram.com/simpletuition.com.au/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-slate-400 transition hover:text-slate-600"
+              className="text-slate-500 transition hover:text-slate-700"
               aria-label="Instagram"
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">
@@ -48,7 +48,7 @@ export default function Footer() {
               href="https://www.tiktok.com/@simpletuition.au"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-slate-400 transition hover:text-slate-600"
+              className="text-slate-500 transition hover:text-slate-700"
               aria-label="TikTok"
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">

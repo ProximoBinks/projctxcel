@@ -31,7 +31,7 @@ export default function BlogCard({
       <p className="mt-2 text-sm leading-relaxed text-slate-600 line-clamp-3">
         {excerpt}
       </p>
-      <p className="mt-4 text-xs text-slate-400">
+      <p className="mt-4 text-xs text-slate-600">
         {date} &middot; {readingTime}
       </p>
     </Link>

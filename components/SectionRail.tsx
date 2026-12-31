@@ -176,7 +176,7 @@ export default function SectionRail({ onJump }: { onJump: (id: string) => void }
                       ? "bg-[#2455C2] text-white"
                       : isPassed
                         ? "text-[#2455C2] group-hover:bg-[#E8F0FF]"
-                        : "text-slate-400 group-hover:bg-slate-100 group-hover:text-slate-700"
+                        : "text-slate-500 group-hover:bg-slate-100 group-hover:text-slate-700"
                   }`}
                 >
                   <SectionIcon aria-hidden="true" size={18} weight={isActive ? "fill" : "regular"} />

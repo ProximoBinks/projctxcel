@@ -570,7 +570,7 @@ export default function HomePage() {
           className="relative scroll-mt-28 flex min-h-[calc(100svh-var(--header-h))] flex-col justify-center pb-6 pt-2 [--header-h:5.75rem] sm:[--header-h:7rem] sm:py-10"
         >
           <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col px-3 sm:px-6 lg:max-w-none lg:px-(--page-gutter)">
-            <div className="flex flex-1 flex-col justify-center rounded-[2rem] bg-[#4F86F7] px-6 pb-8 pt-6 sm:rounded-[3rem] sm:px-12 sm:pb-12 sm:pt-8 lg:px-14">
+            <div className="flex flex-1 flex-col justify-center rounded-[2rem] bg-[#296CF5] px-6 pb-8 pt-6 sm:rounded-[3rem] sm:px-12 sm:pb-12 sm:pt-8 lg:px-14">
               <div className="mx-auto w-full max-w-[1280px] lg:max-w-none">
                 <MotionInView className="@container">
                   <h2 className="text-[length:min(2.25rem,calc(100cqw/9.8))] font-semibold leading-tight tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.05]">
@@ -763,7 +763,7 @@ export default function HomePage() {
               <TutorCard key={tutor.slug} tutor={tutor} />
             ))}
           </div>
-          <p className="mt-10 text-sm text-slate-500">
+          <p className="mt-10 text-sm text-slate-600">
             {t("tutorsSection.missingSubject")}{" "}
             <Link
               href="#enquire"
@@ -774,7 +774,7 @@ export default function HomePage() {
             </Link>{" "}
             {keepLastWordsTogether(t("tutorsSection.missingSubjectEnd"))}
           </p>
-          <p className="mt-2 text-xs text-slate-400">
+          <p className="mt-2 text-xs text-slate-600">
             {t("tutorsSection.wwcc")}
           </p>
         </Section>

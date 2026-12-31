@@ -14,7 +14,7 @@ const VARIANTS = {
   general: {
     bg: "bg-amber-50 border-amber-200/70",
     badge: "bg-amber-100 text-amber-700",
-    btn: "bg-amber-600 hover:bg-amber-700 text-white",
+    btn: "bg-amber-700 hover:bg-amber-800 text-white",
   },
 } as const;
 
