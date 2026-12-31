@@ -11,6 +11,7 @@
       { "label": "percentile UCAT", "value": "99th" },
       { "label": "Med Student", "value": "2nd Year" }
     ],
+    "ucatScore": "2540",
     "active": true,
     "sortOrder": 1
   },
@@ -56,6 +57,7 @@
       { "label": "percentile UCAT", "value": "99th" },
       { "label": "Med Student", "value": "2nd Year" }
     ],
+    "ucatScore": "2620",
     "active": true,
     "sortOrder": 4
   },

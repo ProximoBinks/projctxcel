@@ -5,6 +5,20 @@ import { JsonLd } from "../../../components/JsonLd";
 import Header from "../../../components/Header";
 import Footer from "../../../components/Footer";
 import RelatedGuides from "../../../components/RelatedGuides";
+import { getTutor, tutorStat } from "../../../lib/tutors";
+
+// Names, photos, roles, results and uni year come from data/tutors.json; only
+// the UCAT-specific blurb lives here.
+const UCAT_TUTORS = [
+  {
+    slug: "lochie-siow",
+    bio: "Lochie scored 2540 on the UCAT, placing him in the 99th percentile among the 16,950 candidates who took the UCAT in 2025. He is now a medical student at the University of Adelaide.",
+  },
+  {
+    slug: "joey-fitzgerald",
+    bio: "Joey scored 2620 out of 2700 on the UCAT, dropping just 80 points across the entire test and placing in the 99th percentile. He is now a medical student at the University of Adelaide.",
+  },
+];
 
 /* ── SEO Metadata ──────────────────────────────────────────── */
 
@@ -187,75 +201,47 @@ export default function UCATPage() {
               Meet your UCAT tutors
             </h2>
             <div className="mt-8 grid gap-6 sm:grid-cols-2">
-              {/* Lochie Siow */}
-              <div className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
-                <div className="flex items-center gap-4">
-                  <Image
-                    src="/images/tutors/lochie-siow.jpg"
-                    alt="Lochie Siow"
-                    width={64}
-                    height={64}
-                    sizes="64px"
-                    className="h-16 w-16 rounded-full object-cover"
-                  />
-                  <div>
-                    <h3 className="text-lg font-semibold text-slate-950">Lochie Siow</h3>
-                    <p className="text-sm text-slate-500">Head Tutor</p>
+              {UCAT_TUTORS.map(({ slug, bio }) => {
+                const tutor = getTutor(slug);
+                const stats = [
+                  { value: tutorStat(tutor, "percentile UCAT"), label: "percentile UCAT" },
+                  { value: tutor.ucatScore, label: "UCAT score" },
+                  { value: tutorStat(tutor, "Med Student"), label: "Med Student" },
+                ].filter((stat) => stat.value);
+                return (
+                  <div
+                    key={slug}
+                    className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm"
+                  >
+                    <div className="flex items-center gap-4">
+                      <Image
+                        src={`/images/tutors/${tutor.photoFile}`}
+                        alt={tutor.name}
+                        width={64}
+                        height={64}
+                        sizes="64px"
+                        className="h-16 w-16 rounded-full object-cover"
+                      />
+                      <div>
+                        <h3 className="text-lg font-semibold text-slate-950">{tutor.name}</h3>
+                        <p className="text-sm text-slate-600">{tutor.headline}</p>
+                      </div>
+                    </div>
+                    <div className="mt-5 flex gap-3">
+                      {stats.map((stat) => (
+                        <div
+                          key={stat.label}
+                          className="flex-1 rounded-xl bg-slate-50 px-4 py-3 text-center"
+                        >
+                          <p className="text-xl font-bold text-slate-950">{stat.value}</p>
+                          <p className="mt-0.5 text-xs text-slate-600">{stat.label}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="mt-4 text-sm leading-relaxed text-slate-600">{bio}</p>
                   </div>
-                </div>
-                <div className="mt-5 flex gap-3">
-                  <div className="flex-1 rounded-xl bg-slate-50 px-4 py-3 text-center">
-                    <p className="text-xl font-bold text-slate-950">99th</p>
-                    <p className="mt-0.5 text-xs text-slate-500">percentile UCAT</p>
-                  </div>
-                  <div className="flex-1 rounded-xl bg-slate-50 px-4 py-3 text-center">
-                    <p className="text-xl font-bold text-slate-950">2540</p>
-                    <p className="mt-0.5 text-xs text-slate-500">UCAT score</p>
-                  </div>
-                  <div className="flex-1 rounded-xl bg-slate-50 px-4 py-3 text-center">
-                    <p className="text-xl font-bold text-slate-950">1st yr</p>
-                    <p className="mt-0.5 text-xs text-slate-500">Med Student</p>
-                  </div>
-                </div>
-                <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                  Lochie scored 2540 on the UCAT, placing him in the 99th percentile among the 16,950 candidates who took the UCAT in 2025. He is now a medical student at the University of Adelaide.
-                </p>
-              </div>
-
-              {/* Joey Fitzgerald */}
-              <div className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
-                <div className="flex items-center gap-4">
-                  <Image
-                    src="/images/tutors/joey-fitzgerald.webp"
-                    alt="Joey Fitzgerald"
-                    width={64}
-                    height={64}
-                    sizes="64px"
-                    className="h-16 w-16 rounded-full object-cover"
-                  />
-                  <div>
-                    <h3 className="text-lg font-semibold text-slate-950">Joey Fitzgerald</h3>
-                    <p className="text-sm text-slate-500">Tutor</p>
-                  </div>
-                </div>
-                <div className="mt-5 flex gap-3">
-                  <div className="flex-1 rounded-xl bg-slate-50 px-4 py-3 text-center">
-                    <p className="text-xl font-bold text-slate-950">99th</p>
-                    <p className="mt-0.5 text-xs text-slate-500">percentile UCAT</p>
-                  </div>
-                  <div className="flex-1 rounded-xl bg-slate-50 px-4 py-3 text-center">
-                    <p className="text-xl font-bold text-slate-950">2620</p>
-                    <p className="mt-0.5 text-xs text-slate-500">UCAT score</p>
-                  </div>
-                  <div className="flex-1 rounded-xl bg-slate-50 px-4 py-3 text-center">
-                    <p className="text-xl font-bold text-slate-950">1st yr</p>
-                    <p className="mt-0.5 text-xs text-slate-500">Med Student</p>
-                  </div>
-                </div>
-                <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                  Joey scored 2620 out of 2700 on the UCAT, dropping just 80 points across the entire test and placing in the 99th percentile. He is now a medical student at the University of Adelaide.
-                </p>
-              </div>
+                );
+              })}
             </div>
           </section>
 
