@@ -1,6 +1,15 @@
 import { NextResponse } from "next/server";
 import { verifyAuthToken } from "./lib/auth";
 
+// Tutor pages a signed-out tutor has to reach: signing in, signing up and
+// resetting a forgotten password (the reset email links to /tutor/reset-password).
+const PUBLIC_TUTOR_PATHS = new Set([
+  "/tutor/login",
+  "/tutor/signup",
+  "/tutor/forgot-password",
+  "/tutor/reset-password",
+]);
+
 export async function proxy(request) {
   const response = NextResponse.next();
 
@@ -9,10 +18,10 @@ export async function proxy(request) {
   const pathname = request.nextUrl.pathname;
 
   const needsAdmin = pathname.startsWith("/admin") && pathname !== "/admin/login";
-  const needsTutor =
-    pathname.startsWith("/tutor") &&
-    pathname !== "/tutor/login" &&
-    pathname !== "/tutor/signup";
+  // Match the /tutor section only, not paths that merely start with the same
+  // letters (the old public /tutors/* profile URLs used to redirect here).
+  const inTutorSection = pathname === "/tutor" || pathname.startsWith("/tutor/");
+  const needsTutor = inTutorSection && !PUBLIC_TUTOR_PATHS.has(pathname);
 
   if (needsAdmin || needsTutor) {
     return await handleProtectedRoute(request, { needsAdmin, needsTutor });

@@ -1,12 +1,6 @@
 import type { MetadataRoute } from "next";
-import tutorsData from "../data/tutors.json";
 import blogPosts from "../data/blog-posts.json";
 import { SITE_URL } from "../lib/site";
-
-type TutorRecord = {
-  slug: string;
-  active: boolean;
-};
 
 type BlogPostRecord = {
   slug: string;
@@ -28,15 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.8,
-    }));
-
-  const tutorPages = (tutorsData as TutorRecord[])
-    .filter((tutor) => tutor.active)
-    .map((tutor) => ({
-      url: `${SITE_URL}/tutors/${tutor.slug}`,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
     }));
 
   return [
@@ -108,6 +93,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     ...blogPages,
-    ...tutorPages,
   ];
 }
