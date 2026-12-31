@@ -132,11 +132,11 @@
     }
   },
   "interview": {
-    "eyebrow": "Interview Program 2026",
+    "eyebrow": "Interview Program",
     "title": "Your ATAR and UCAT",
     "titleLine2": "don't have to be perfect.",
     "titleAccent": "Your interview does.",
-    "subhead": "A four-day Medicine & Dentistry intensive | 6–9 October 2026 | Online on Google Meet, like the real thing",
+    "subhead": "A four-day Medicine & Dentistry intensive | Online on Google Meet, like the real thing | Next intake dates coming soon",
     "offersTitle": "Imagine waking up to this.",
     "offersSubtitle": "Knowing all your hard work paid off.",
     "offersCaption": "",
@@ -166,13 +166,13 @@
       { "question": "Which universities does this course cover?", "answer": "The course is built around the MMI format, which most Australian medical and dental schools use, including Adelaide, Monash, UNSW, Western Sydney and University of Queensland. We teach the method rather than school-specific preparation since universities don't publish their station formats or exact scoring metrics." },
       { "question": "Where is the course located?", "answer": "The course runs online on Google Meet and is open to students anywhere in Australia." },
       { "question": "Is there 1-on-1 time, and how many students are there?", "answer": "The group is capped at 30. In the final session, the cohort is split into small groups with a tutor each, giving each student the chance to simulate a mock interview and get personalised feedback on their own answers. Dedicated 1-on-1 sessions are available separately." },
-      { "question": "What time do the sessions run, and are they recorded?", "answer": "10:30am to 12:30pm Adelaide time on all four days. Every session is recorded and can be sent to you if you miss one." }
+      { "question": "What time do the sessions run, and are they recorded?", "answer": "The October 2026 course ran from 10:30am to 12:30pm Adelaide time on all four days, and every session was recorded. We'll confirm times for the next intake before enrolments open." }
     ],
-    "pricingTitle": "Pricing",
-    "priceName": "Simple Tuition Interview Crash Course 2026",
+    "pricingTitle": "Next intake",
+    "priceName": "Simple Tuition Interview Crash Course",
     "priceAmount": "$399",
-    "priceIncludes": "4 live sessions, mock MMI stations, group feedback, session recordings.",
-    "formTitle": "Please fill in your details",
+    "priceIncludes": "The October 2026 course included four live sessions, mock MMI stations, group feedback and session recordings.",
+    "formTitle": "Get notified when enrolments open",
     "fullName": "Full name*",
     "email": "Email*",
     "phone": "Phone number*",
@@ -180,18 +180,23 @@
     "programMedicine": "Medicine",
     "programDentistry": "Dentistry",
     "programBoth": "Both",
-    "consent": "I agree to the",
-    "consentLinkText": "terms and conditions",
+    "consent": "I agree to Simple Tuition contacting me about the next intake, and to the",
+    "consentLinkText": "privacy policy",
     "flexibilityShort": "Can't make a session? Every session is recorded, and your spot is transferable.",
-    "closingCta": "Reserve Your Spot",
+    "closingCta": "Join the waitlist",
+    "joining": "Joining...",
+    "waitlistTitle": "Join the waitlist for the next intake",
+    "waitlistBody": "The October 2026 course has finished. Leave your details and we'll email you as soon as dates for the next intake are set. It's free to join and there's no commitment.",
+    "waitlistSuccessTitle": "You're on the waitlist.",
+    "waitlistSuccessBody": "We'll email you as soon as dates for the next intake are set.",
     "redirecting": "Redirecting to secure checkout...",
     "errorRequired": "Please complete all required fields and agree to the terms.",
     "errorGeneric": "Something went wrong. Please try again shortly.",
     "cancelled": "Checkout was cancelled — your spot is not yet reserved.",
     "securedByStripe": "Payments are handled securely by Stripe.",
-    "contactPrefix": "Not sure it's the right fit, or worried about the dates? Email",
+    "contactPrefix": "Questions about the course? Email",
     "contactEmail": "admin@simpletuition.com.au",
-    "contactSuffix": "and we'll answer before you book.",
+    "contactSuffix": "and we'll get back to you.",
     "successTitle": "You're enrolled.",
     "successBody": "A confirmation email is on its way. We'll send you a Google Meet link closer to the 6th of October. See you then!",
     "coversHeadSession": "Session",
@@ -199,7 +204,7 @@
     "coversSessions": [
       {
         "label": "Session 1",
-        "date": "Tue 6 Oct",
+        "date": "",
         "title": "Introduction to Multiple Mini Interviews",
         "copy": [
           "What the MMI is, why medical schools use it, and what assessors are looking out for",
@@ -208,7 +213,7 @@
       },
       {
         "label": "Session 2",
-        "date": "Wed 7 Oct",
+        "date": "",
         "title": "The Personal Station",
         "copy": [
           "Explore your why medicine or dentistry",
@@ -217,7 +222,7 @@
       },
       {
         "label": "Session 3",
-        "date": "Thu 8 Oct",
+        "date": "",
         "title": "Scenario Stations",
         "copy": [
           "Ethical dilemmas + model answers",
@@ -229,7 +234,7 @@
       },
       {
         "label": "Session 4",
-        "date": "Fri 9 Oct",  
+        "date": "",  
         "title": "Mock Interviews",
         "copy": [
           "A full mock MMI circuit, run under real timing and pressure - as close to the real thing as it gets",

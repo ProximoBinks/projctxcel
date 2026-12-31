@@ -1,9 +1,7 @@
 "use client";
 
-import { FormEvent, useSyncExternalStore, useState } from "react";
+import { FormEvent, useState } from "react";
 import Link from "next/link";
-import { useAction, useMutation } from "convex/react";
-import { api } from "../../convex/_generated/api";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import MotionInView from "../../components/MotionInView";
@@ -12,7 +10,6 @@ import OfferCarousel, {
 } from "../../components/OfferCarousel";
 import TutorCard from "../../components/TutorCard";
 import { useTranslation } from "../../i18n/LanguageContext";
-import { getMetaAttribution, trackFb } from "../../lib/fbq";
 import tutorsData from "../../data/tutors.json";
 
 const interviewTutorSlugs = [
@@ -101,19 +98,8 @@ function renderFaqAnswer(text: string) {
   );
 }
 
-function subscribeLocation(callback: () => void) {
-  window.addEventListener("popstate", callback);
-  return () => window.removeEventListener("popstate", callback);
-}
-const locationSnapshot = () => window.location.search;
-const serverLocationSnapshot = () => "";
-
 export default function InterviewClient() {
   const { t, tArray } = useTranslation();
-  const createPending = useMutation(api.courseEnrollments.createPending);
-  const createCheckoutSession = useAction(
-    api.courseCheckout.createCheckoutSession
-  );
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -121,10 +107,8 @@ export default function InterviewClient() {
   const [program, setProgram] = useState<Program>("medicine");
   const [consent, setConsent] = useState(false);
   const [company, setCompany] = useState("");
-  const [status, setStatus] = useState<"idle" | "loading">("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "done">("idle");
   const [error, setError] = useState<string | null>(null);
-  const search = useSyncExternalStore(subscribeLocation, locationSnapshot, serverLocationSnapshot);
-  const wasCancelled = new URLSearchParams(search).get("checkout") === "cancelled";
   // Indices the reader has collapsed; everything starts expanded.
   const [closedFaqs, setClosedFaqs] = useState<number[]>([]);
 
@@ -149,16 +133,11 @@ export default function InterviewClient() {
       return;
     }
 
-    // Honeypot: bots fill the hidden field. Show the normal loading state and
-    // stop, so the bot cannot tell it was rejected — and never take payment.
-    if (company) {
-      setStatus("loading");
-      return;
-    }
-
     setStatus("loading");
     try {
-      const sourcePage = `${window.location.pathname}${window.location.search}`;
+      // The October 2026 intake has run and the next has no dates yet, so this
+      // joins a waitlist instead of taking payment. It goes through the normal
+      // enquiry endpoint, which stores it and emails the team.
       const searchParams = new URLSearchParams(window.location.search);
       const utm = {
         source: searchParams.get("utm_source") || undefined,
@@ -167,39 +146,26 @@ export default function InterviewClient() {
         term: searchParams.get("utm_term") || undefined,
         content: searchParams.get("utm_content") || undefined,
       };
+      const programLabel =
+        program === "medicine" ? "Medicine" : program === "dentistry" ? "Dentistry" : "Medicine and Dentistry";
+      const payload = new FormData();
+      payload.append("type", "general");
+      payload.append("name", name);
+      payload.append("email", email);
+      payload.append("phone", phone);
+      payload.append(
+        "message",
+        `Interview Crash Course waitlist: please let me know when the next intake opens (${programLabel}).`
+      );
+      payload.append("consent", "true");
+      payload.append("sourcePage", `${window.location.pathname}${window.location.search}`);
+      if (Object.values(utm).some(Boolean)) payload.append("utm", JSON.stringify(utm));
+      // Honeypot: the endpoint quietly accepts and drops anything that fills it.
+      payload.append("company", company);
 
-      // Read here rather than in the webhook: the Conversions API call is
-      // server-to-server and never sees this visitor's cookies.
-      const meta = getMetaAttribution();
-
-      const enrollmentId = await createPending({
-        name,
-        email,
-        phone,
-        program,
-        consent,
-        sourcePage,
-        utm,
-        metaFbp: meta.fbp,
-        metaFbc: meta.fbc,
-        metaUserAgent: meta.userAgent,
-      });
-
-      const { url } = await createCheckoutSession({
-        enrollmentId,
-        origin: window.location.origin,
-      });
-
-      // Fired before the redirect, while our own page is still loaded — once we
-      // hand off to Stripe's domain the pixel is out of reach.
-      trackFb("InitiateCheckout", {
-        value: 399,
-        currency: "AUD",
-        content_name: "Interview Intensive",
-      });
-
-      // Full navigation, not router.push — Checkout is on Stripe's domain.
-      window.location.assign(url);
+      const response = await fetch("/api/enquiry", { method: "POST", body: payload });
+      if (!response.ok) throw new Error(`Waitlist request failed: ${response.status}`);
+      setStatus("done");
     } catch (err) {
       console.error(err);
       setStatus("idle");
@@ -408,9 +374,11 @@ export default function InterviewClient() {
                           <p className="text-3xl font-semibold text-blue-500/20 sm:text-4xl">
                             {String(index + 1).padStart(2, "0")}
                           </p>
-                          <span className="mt-2 block text-xs font-medium text-slate-500">
-                            {session.date}
-                          </span>
+                          {session.date ? (
+                            <span className="mt-2 block text-xs font-medium text-slate-500">
+                              {session.date}
+                            </span>
+                          ) : null}
                         </th>
                         <td className="py-6 pl-4 pr-5 text-base leading-relaxed text-slate-600 sm:pr-7">
                           <span className="block text-xl font-semibold leading-snug tracking-tight text-slate-950">
@@ -535,23 +503,26 @@ export default function InterviewClient() {
                 {t("interview.pricingTitle")}
               </p>
               <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-                {t("interview.priceName")}
+                {t("interview.waitlistTitle")}
               </h2>
-              <p className="mt-6 flex items-baseline gap-2">
-                <span className="text-5xl font-semibold tracking-tight text-slate-950">
-                  {t("interview.priceAmount")}
-                </span>
-                <span className="text-sm text-slate-500">AUD</span>
-              </p>
+              <p className="mt-6 text-slate-600">{t("interview.waitlistBody")}</p>
               <p className="mt-4 text-slate-600">
                 {t("interview.priceIncludes")}
-              </p>
-              <p className="mt-5 text-xs font-semibold text-[#2455C2] sm:mt-2 sm:text-sm">
-                {t("interview.flexibilityShort")}
               </p>
             </MotionInView>
 
             <MotionInView>
+              {status === "done" ? (
+                <div
+                  role="status"
+                  className="grid gap-3 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+                >
+                  <p className="text-xl font-semibold text-slate-950">
+                    {t("interview.waitlistSuccessTitle")}
+                  </p>
+                  <p className="text-slate-600">{t("interview.waitlistSuccessBody")}</p>
+                </div>
+              ) : (
               <form
                 onSubmit={handleSubmit}
                 className="grid gap-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
@@ -560,17 +531,13 @@ export default function InterviewClient() {
                   {t("interview.formTitle")}
                 </p>
 
-                {wasCancelled ? (
-                  <p className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
-                    {t("interview.cancelled")}
-                  </p>
-                ) : null}
-
                 <div className="grid gap-5 sm:grid-cols-2">
                   <label className="grid gap-2 text-sm font-medium text-slate-700">
                     {t("interview.fullName")}
                     <input
                       className="input"
+                      name="name"
+                      autoComplete="name"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       required
@@ -581,6 +548,8 @@ export default function InterviewClient() {
                     <input
                       type="email"
                       className="input"
+                      name="email"
+                      autoComplete="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       required
@@ -589,7 +558,10 @@ export default function InterviewClient() {
                   <label className="grid gap-2 text-sm font-medium text-slate-700">
                     {t("interview.phone")}
                     <input
+                      type="tel"
                       className="input"
+                      name="phone"
+                      autoComplete="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       required
@@ -634,7 +606,7 @@ export default function InterviewClient() {
                   <span>
                     {t("interview.consent")}{" "}
                     <a
-                      href="/terms"
+                      href="/privacy"
                       target="_blank"
                       rel="noreferrer"
                       className="font-semibold text-slate-700 underline decoration-slate-300 underline-offset-2 transition hover:text-[#2455C2] hover:decoration-[#2455C2]"
@@ -665,16 +637,12 @@ export default function InterviewClient() {
                   className="btn btn-lg w-full justify-center rounded-full"
                 >
                   {status === "loading"
-                    ? t("interview.redirecting")
+                    ? t("interview.joining")
                     : t("interview.closingCta")}
                 </button>
 
-                <p className="text-center text-xs text-slate-400">
-                  {t("interview.securedByStripe")}
-                </p>
-
-                {/* Sits with the payment button on purpose: the doubt about
-                    fit or dates happens here, not in the footer. */}
+                {/* Sits with the button on purpose: the doubt about fit or
+                    dates happens here, not in the footer. */}
                 <p className="border-t border-slate-100 pt-4 text-center text-sm text-slate-500">
                   {t("interview.contactPrefix")}{" "}
                   <a
@@ -686,6 +654,7 @@ export default function InterviewClient() {
                   {t("interview.contactSuffix")}
                 </p>
               </form>
+              )}
             </MotionInView>
           </div>
         </section>

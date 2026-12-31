@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import InterviewClient from "./InterviewClient";
-import PublicConvexProvider from "../convex-provider";
 import { JsonLd } from "../../components/JsonLd";
 import { SITE_URL } from "../../lib/site";
 import en from "../../i18n/en.json";
@@ -73,29 +72,9 @@ const courseSchema = {
     name: "Simple Tuition",
     url: SITE_URL,
   },
-  hasCourseInstance: {
-    "@type": "CourseInstance",
-    name: en.interview.priceName,
-    courseMode: "Online",
-    inLanguage: "en-AU",
-    startDate: "2026-10-06T10:30:00+10:30",
-    endDate: "2026-10-09T12:30:00+10:30",
-    duration: "PT8H",
-    location: {
-      "@type": "VirtualLocation",
-      url: CANONICAL_URL,
-    },
-    instructor: [
-      { "@type": "Person", name: "Yousif Shibeeb" },
-      { "@type": "Person", name: "Lachlan Escort-Hughes" },
-    ],
-    offers: {
-      "@type": "Offer",
-      url: `${CANONICAL_URL}#reserve`,
-      price: "399",
-      priceCurrency: "AUD",
-    },
-  },
+  inLanguage: "en-AU",
+  // No CourseInstance or Offer: the October 2026 intake has run and the next
+  // one has no dates or price yet. Add them back when enrolments reopen.
 };
 
 const breadcrumbSchema = {
@@ -123,9 +102,7 @@ export default function InterviewPage() {
       {en.interview.faq.length > 0 ? <JsonLd data={faqSchema} /> : null}
       <JsonLd data={courseSchema} />
       <JsonLd data={breadcrumbSchema} />
-      <PublicConvexProvider>
-        <InterviewClient />
-      </PublicConvexProvider>
+      <InterviewClient />
     </>
   );
 }

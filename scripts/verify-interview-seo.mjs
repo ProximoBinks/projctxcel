@@ -29,7 +29,7 @@ for (const text of [
   "Introduction to Multiple Mini Interviews",
   "Mock Interviews",
   "Yousif Shibeeb",
-  "$399",
+  "Join the waitlist",
   "Which universities does this course cover?",
 ]) {
   assert.ok(
@@ -63,12 +63,27 @@ assert.ok(
   "/interview must link to relevant Medicine and UCAT pages",
 );
 
+// The October 2026 intake has run: the page must not sell it any more.
+for (const stale of ["6–9 October 2026", "Reserve Your Spot", "handled securely by Stripe"]) {
+  assert.equal(
+    interviewHtml.includes(stale),
+    false,
+    `/interview still shows past-intake copy: ${stale}`,
+  );
+}
+
 const jsonLd = [
   ...interviewHtml.matchAll(
     /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,
   ),
 ].map((match) => JSON.parse(match[1]));
 const schemaTypes = new Set(jsonLd.map((schema) => schema["@type"]));
+const course = jsonLd.find((schema) => schema["@type"] === "Course");
+assert.equal(
+  Boolean(course?.hasCourseInstance || course?.offers),
+  false,
+  "Course structured data must not carry dates or an offer until a new intake is set",
+);
 
 for (const schemaType of [
   "WebSite",
