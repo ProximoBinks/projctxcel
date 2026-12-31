@@ -23,6 +23,15 @@
     --page-gutter: 2.5rem;
 }
 
+/* One design pixel of the desktop hero and header, which are drawn for a
+   1728x1000 window. Smaller windows shrink it, so the headline, film and header
+   keep the same proportions on every laptop. It never grows past 1px. */
+@media (width >= 64rem) {
+    :root {
+        --u: min(100vw / 1728, 100svh / 1000, 1px);
+    }
+}
+
 @media (width >= 80rem) {
     :root {
         --page-gutter: calc(27.5vw - 17.5rem);

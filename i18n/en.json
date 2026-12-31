@@ -27,15 +27,18 @@
     "title": "One-on-one programs",
     "subtitle": "From primary school foundations to medical school admissions.",
     "items": [
-      { "title": "Year 4–10 Acceleration", "copy": "Strong foundations across core subjects, built through tailored mentoring to set students up for\u00a0academic success." },
-      { "title": "SACE Program", "copy": "Targeted support for Year 11–12 students across all SACE subjects, focused on maximising ATAR results." },
+      { "title": "Year 4–10 Acceleration", "copy": "Strong foundations across core subjects, built through tailored mentoring to set students up for academic success." },
+      { "title": "SACE Program", "copy": "Targeted support for Year 11–\u206012 students across all SACE subjects, focused on\u00a0maximising ATAR results." },
       { "title": "UCAT & Interview Program", "copy": "Specialist preparation for UCAT and interview prep, guided by tutors who've earned several medical offers themselves." }
     ],
     "groupTitle": "Small group programs",
     "groupSubtitle": "Structured sessions designed to prepare\nstudents for every step of their learning journey.",
     "groupItems": [
-      { "title": "Subject Classes", "copy": "Intensive group classes aimed at rapidly build understanding and exam readiness in a short timeframe." },
-      { "title": "Meducate UCAT Class", "copy": "Led by two 99th-percentile scorers, excel in all UCAT sections with strategy workshops and custom mocks to maximise your score." },
+      { "title": "Subject Classes", "copy": "Weekly SACE classes of up to 8 students, aimed at building understanding and exam confidence." },
+      { "title": "Meducate UCAT Class", "copy": "Led by two 99th\u2011percentile scorers, excel in all UCAT sections with weekly classes to\u00a0maximise your score." },
+      { "title": "Stage 2 Crash Courses", "copy": "Entering Year 12 in 2027? Get\u00a0a head start on Stage\u00a02 Chemistry and Physics with our January\u00a0crash courses." }
+    ],
+    "savedGroupItems": [
       { "title": "Interview Crash Course 2026", "copy": "A four-day Medicine & Dentistry interview intensive, coached by students who proved the interview matters more than ATAR or UCAT." }
     ]
   },

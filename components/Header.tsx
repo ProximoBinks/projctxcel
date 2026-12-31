@@ -9,7 +9,7 @@ import {
   CaretDown,
   ChalkboardTeacher,
   ChartLineUp,
-  ChatsCircle,
+  Timer,
   Desktop,
   Stethoscope,
   type Icon as PhosphorIcon,
@@ -27,7 +27,7 @@ const oneOnOneMenu: readonly { href: string; icon: PhosphorIcon }[] = [
 const groupMenu: readonly { href: string; icon: PhosphorIcon }[] = [
   { href: "/programs/classes", icon: ChalkboardTeacher },
   { href: "/programs/ucat", icon: Desktop },
-  { href: "/interview", icon: ChatsCircle },
+  { href: "/programs/classes#crash-courses", icon: Timer },
 ];
 
 export default function Header() {
@@ -69,8 +69,15 @@ export default function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setNavCompact(window.scrollY > 40);
+      // The bar is up to 28px shorter when compact, and browsers shift the scroll
+      // position to match. With one threshold it flips back and forth, so the gap
+      // between these two has to stay larger than that.
+      setNavCompact((compact) => window.scrollY > (compact ? 8 : 40));
     };
+    // Check once on mount too. If the header mounts with the page already
+    // scrolled (a hot reload, or a remount without a scroll event), it would
+    // otherwise stay clear over the content until the next scroll.
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -100,7 +107,7 @@ export default function Header() {
   };
 
   const navLinkClass =
-    "rounded-full px-5 py-2.5 transition hover:bg-white hover:text-slate-900 hover:shadow-sm";
+    "rounded-full px-[calc(20*var(--u))] py-[calc(10*var(--u))] transition hover:bg-white hover:text-slate-900 hover:shadow-sm";
 
   // At the top of the homepage the bar is clear, so the hero film shows behind it.
   return (
@@ -117,8 +124,8 @@ export default function Header() {
           could when the nav was absolutely positioned. Below `xl` the nav is
           hidden, so a plain flex row pins the logo left and the actions right. */}
       <div
-        className={`flex w-full items-center justify-between gap-4 px-6 transition-all duration-300 sm:px-10 lg:px-(--page-gutter) xl:grid xl:grid-cols-[1fr_auto_1fr] ${
-          navCompact ? "py-4" : "py-6"
+        className={`flex w-full items-center justify-between gap-4 px-6 transition-[padding-block] duration-300 sm:px-10 lg:px-(--page-gutter) xl:grid xl:grid-cols-[1fr_auto_1fr] ${
+          navCompact ? "py-4 lg:py-[calc(16*var(--u))]" : "py-6 lg:py-[calc(24*var(--u))]"
         }`}
       >
         {/* From `lg` the logo lines up with the homepage headline. The 3px
@@ -135,11 +142,13 @@ export default function Header() {
             height={68}
             priority
             className={`w-auto max-w-full transition-all duration-300 ${
-              navCompact ? "h-9 sm:h-14" : "h-10 sm:h-[68px]"
+              navCompact
+                ? "h-9 sm:h-14 lg:h-[calc(56*var(--u))]"
+                : "h-10 sm:h-[68px] lg:h-[calc(68*var(--u))]"
             }`}
           />
         </Link>
-        <nav className="hidden items-center gap-1 rounded-full bg-slate-50/90 p-1.5 text-base text-slate-600 ring-1 ring-slate-200/60 xl:flex">
+        <nav className="hidden items-center gap-1 rounded-full bg-slate-50/90 p-[calc(6*var(--u))] text-[max(0.875rem,calc(16*var(--u)))] text-slate-600 ring-1 ring-slate-200/60 xl:flex">
           {/* Hover or keyboard focus opens the programs menu. The panel's top
               padding bridges the gap below the pill, so the pointer can travel
               down into it without the menu closing. Clicking "Services" still
@@ -198,19 +207,19 @@ export default function Header() {
             <button
               type="button"
               onClick={toggleLang}
-              className="whitespace-nowrap rounded-full border border-slate-200 px-4 py-3.5 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900"
+              className="whitespace-nowrap rounded-full border border-slate-200 px-[calc(16*var(--u))] py-[calc(14*var(--u))] text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900"
             >
               {lang === "en" ? "中文" : "EN"}
             </button>
             <Link
               href="/student/login"
-              className="rounded-full border border-slate-200 px-6 py-3 text-base font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
+              className="rounded-full border border-slate-200 px-[calc(24*var(--u))] py-[calc(12*var(--u))] text-[max(0.875rem,calc(16*var(--u)))] font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
             >
               Login
             </Link>
             <Link
               href={getNavHref("enquire")}
-              className="btn btn-lg px-7"
+              className="btn btn-lg px-[calc(28*var(--u))] py-[calc(12*var(--u))] text-[max(0.875rem,calc(16*var(--u)))]"
               onClick={isHomePage ? createScrollHandler("enquire") : undefined}
             >
               {t("nav.enquire")}

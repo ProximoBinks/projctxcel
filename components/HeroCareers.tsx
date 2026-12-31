@@ -2,6 +2,7 @@
 
 import {
   createContext,
+  type CSSProperties,
   type ReactNode,
   useContext,
   useEffect,
@@ -24,6 +25,13 @@ const SWAP_MS = 220;
 
 type HeroFilm = {
   src: string;
+  /**
+   * The first frame as a transparent still, for desktop. Only the opening film
+   * needs one: it is in the page's HTML, so it shows before any script has run.
+   */
+  still?: string;
+  /** Share of the frame's width that sits mid-screen on phones, which crop the sides. */
+  centre: number;
   durationMs: number;
   /**
    * The object's left edge from the top of the frame to the bottom, in equal
@@ -34,20 +42,24 @@ type HeroFilm = {
   outline: readonly (number | null)[];
   /** Size against the other films. It grows downwards, so the top stays put. */
   zoom?: number;
-  /** Moves the object right by this many pixels, on top of COPY_GAP_PX. */
-  nudgePx?: number;
+  /** Moves the object right by this much, in `--u`, on top of COPY_GAP. */
+  nudge?: number;
 };
 
 /**
  * The film behind each career, in the order of `hero.careers` in the
  * translations. Each `src` exists as `<src>-av1.mp4` and `<src>.mp4` (H.264, for
- * browsers without AV1). Browsers cache these for a day, so a new cut needs a
+ * browsers without AV1). Below `lg` there is a small `<src>-phone.mp4` and its
+ * still, `<src>-phone-first.webp`, which is all you see if a phone in low power
+ * mode won't play video. Browsers cache these for a day, so a new cut needs a
  * new version in its name. A word with a film stays up for the film's length.
  */
 const HERO_FILMS: readonly (HeroFilm | null)[] = [
   {
     // doctors
     src: "/images/hero/doctors-v5",
+    centre: 0.52,
+    still: "/images/hero/doctors-v5-first.webp",
     durationMs: 6500,
     // prettier-ignore
     outline: [
@@ -65,6 +77,7 @@ const HERO_FILMS: readonly (HeroFilm | null)[] = [
   {
     // dentists
     src: "/images/hero/dentists-v9",
+    centre: 0.55,
     durationMs: 6500,
     // prettier-ignore
     outline: [
@@ -82,6 +95,7 @@ const HERO_FILMS: readonly (HeroFilm | null)[] = [
   {
     // engineers
     src: "/images/hero/engineers-v6",
+    centre: 0.5,
     durationMs: 6500,
     // prettier-ignore
     outline: [
@@ -99,6 +113,7 @@ const HERO_FILMS: readonly (HeroFilm | null)[] = [
   {
     // lawyers
     src: "/images/hero/lawyers-v4",
+    centre: 0.56,
     durationMs: 6500,
     // prettier-ignore
     outline: [
@@ -116,9 +131,10 @@ const HERO_FILMS: readonly (HeroFilm | null)[] = [
   {
     // scientists
     src: "/images/hero/scientists-v8",
+    centre: 0.5,
     durationMs: 6500,
     zoom: 1.08,
-    nudgePx: 48,
+    nudge: 48,
     // prettier-ignore
     outline: [
       null, null, null, null, null, null, null, null, null, 0.494, 0.473, 0.467,
@@ -135,8 +151,9 @@ const HERO_FILMS: readonly (HeroFilm | null)[] = [
   {
     // teachers
     src: "/images/hero/teachers-v11",
+    centre: 0.52,
     durationMs: 6500,
-    nudgePx: 48,
+    nudge: 48,
     // prettier-ignore
     outline: [
       null, null, null, null, null, null, null, null, null, null, null, null, null,
@@ -203,31 +220,37 @@ function useMediaQuery(query: string) {
 }
 
 /**
- * The film for the current career, to the right of the hero's copy. Desktop
- * only: phones and tablets never download it.
+ * The film for the current career: faint behind the hero's copy on phones and
+ * tablets, to its right from `lg`. Any stronger and the small text over it gets
+ * hard to read. There it runs on behind the next section's card, which hides where
+ * the object is cut off.
  *
- * The films are dark grey on white, so `multiply` drops the white out and leaves
- * the page background. The frame runs up behind the header and down to the
- * bottom of the hero, which is the bottom of the window until you scroll.
+ * The films are dark grey on white. Each is drawn on a canvas that drops the
+ * white out, leaving the page background. The frame runs up behind the header and
+ * down to the bottom of the hero, which is the bottom of the window until you
+ * scroll. The server renders the opening film's still, for HeroFilmStart to place.
  */
 export function HeroFilms() {
-  const isDesktop = useMediaQuery("(min-width: 64rem)");
+  // The server renders the opening film alone. The rest can wait for React.
+  const inBrowser = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
   const { index, visible } = useHeroCareer();
-  if (!isDesktop) return null;
-
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-0 h-[min(100svh,66.5vw)] overflow-clip mix-blend-multiply motion-reduce:[mask-image:linear-gradient(to_top,transparent,black_18%)]"
+      className="pointer-events-none absolute inset-x-0 -bottom-9 h-[calc(var(--screen)*1.04+2.25rem)] overflow-clip opacity-[0.22] max-lg:[mask-image:linear-gradient(to_top,transparent,black_2rem)] lg:bottom-0 lg:h-[min(100svh,66.5vw)] lg:opacity-100 lg:motion-reduce:[mask-image:linear-gradient(to_top,transparent,black_18%)]"
     >
       {HERO_FILMS.map((film, i) =>
-        film ? (
+        film && (inBrowser || i === 0) ? (
           <Film
             key={film.src}
             film={film}
             active={visible && i === index}
             // Fetched one word ahead, not all at once.
-            near={i === index || i === (index + 1) % HERO_FILMS.length}
+            near={i === index || (inBrowser && i === (index + 1) % HERO_FILMS.length)}
           />
         ) : null,
       )}
@@ -235,14 +258,17 @@ export function HeroFilms() {
   );
 }
 
-/** Space between the hero's copy and the object at their closest, in pixels. */
-const COPY_GAP_PX = 200;
+/** Space between the hero's copy and the object at their closest, in `--u`. */
+const COPY_GAP = 200;
 
 /**
- * How far from the left to put `frame` so the object clears the copy by exactly
- * COPY_GAP_PX. Every line of text is compared with the part of the outline beside
- * it, and the tightest line decides. So the gap holds at any screen size, in
- * either language, and wherever the lines happen to fall.
+ * How far from the left to put `frame` so the object just touches the copy. The
+ * gap is added to this. Every line of text is compared with the part of the
+ * outline beside it, and the tightest line decides. So the gap holds at any screen
+ * size, in either language, and wherever the lines happen to fall.
+ *
+ * HeroFilmStart copies this function's source into the page, so it can't use
+ * anything declared outside it.
  */
 function tetheredLeft(frame: HTMLElement, hero: HTMLElement, outline: HeroFilm["outline"]) {
   const { top, width, height } = frame.getBoundingClientRect();
@@ -251,6 +277,8 @@ function tetheredLeft(frame: HTMLElement, hero: HTMLElement, outline: HeroFilm["
   let left = -Infinity;
 
   for (const block of hero.querySelectorAll("[data-hero-copy]")) {
+    // Where the text will settle, if it is still sliding in.
+    const slide = new DOMMatrix(getComputedStyle(block).transform).f;
     const texts = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
     while (texts.nextNode()) {
       range.selectNodeContents(texts.currentNode);
@@ -259,15 +287,67 @@ function tetheredLeft(frame: HTMLElement, hero: HTMLElement, outline: HeroFilm["
         if (line.width < 2) continue;
         // Text boxes include blank space above and below the letters.
         const trim = line.height * 0.15;
-        const first = Math.max(0, Math.floor((line.top + trim - top) / band));
-        const last = Math.floor((line.bottom - trim - top) / band);
+        const first = Math.max(0, Math.floor((line.top - slide + trim - top) / band));
+        const last = Math.floor((line.bottom - slide - trim - top) / band);
         for (const edge of outline.slice(first, Math.max(0, last + 1))) {
-          if (edge !== null) left = Math.max(left, line.right + COPY_GAP_PX - edge * width);
+          if (edge !== null) left = Math.max(left, line.right - edge * width);
         }
       }
     }
   }
   return Number.isFinite(left) ? left : null;
+}
+
+const filmLeft = (touching: number, nudge: number) =>
+  `calc(${touching}px + ${COPY_GAP + nudge} * var(--u))`;
+
+/**
+ * Gives a film its file: the small one below `lg`, otherwise AV1, then H.264 if
+ * that won't play. Done here because iPhone Safari can ignore `media` on a video's
+ * <source> and fetch the desktop file, which is four times the size.
+ *
+ * HeroFilmStart copies this one into the page too.
+ */
+function loadFilm(video: HTMLVideoElement, src: string) {
+  if (video.hasAttribute("src")) return;
+  if (!window.matchMedia("(min-width: 64rem)").matches) {
+    video.src = `${src}-phone.mp4`;
+  } else if (video.canPlayType('video/mp4; codecs="av01.0.08M.08"')) {
+    const fallBack = () => {
+      const playing = !video.paused;
+      video.src = `${src}.mp4`;
+      if (playing) video.play().catch(() => {});
+    };
+    video.addEventListener("error", fallBack, { once: true });
+    video.src = `${src}-av1.mp4`;
+  } else {
+    video.src = `${src}.mp4`;
+  }
+}
+
+/**
+ * Starts loading the opening film, and places it, while the page is still being
+ * read in, rather than once React is running. Goes after the hero's copy, which
+ * it measures.
+ */
+export function HeroFilmStart() {
+  // Only in the server's HTML. The browser doesn't run a script React adds later.
+  const fromServer = useSyncExternalStore(
+    () => () => {},
+    () => false,
+    () => true,
+  );
+  const film = HERO_FILMS[0];
+  if (!fromServer || !film) return null;
+
+  const script = `(function(){
+var hero=document.currentScript.closest("section"),frame=hero.querySelector("[data-hero-film]");
+if(!frame)return;
+(${loadFilm.toString()})(frame.querySelector("video"),${JSON.stringify(film.src)});
+var left=(${tetheredLeft.toString()})(frame,hero,${JSON.stringify(film.outline)});
+if(left!==null)frame.style.setProperty("--left",${JSON.stringify(filmLeft(0, film.nudge ?? 0))}.replace("0px",left+"px"));
+})()`;
+  return <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: script }} />;
 }
 
 /** Share of the hero's height you scroll through before the film is all grains. */
@@ -284,21 +364,29 @@ function Film({
   active: boolean;
   near: boolean;
 }) {
-  const { src, outline, zoom = 1, nudgePx = 0 } = film;
+  const { src, still, centre, outline, zoom = 1, nudge = 0 } = film;
   const frameRef = useRef<HTMLDivElement>(null);
+  const stillRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  /** Built on first scroll and kept. Null where WebGL can't do it. */
-  const dissolveRef = useRef<HeroDissolve | null | undefined>(undefined);
+  /** Undefined until it is built. Null where WebGL can't do it. */
+  const [dissolve, setDissolve] = useState<HeroDissolve | null | undefined>(undefined);
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
 
+  // Before the effect that plays it, as a new file stops playback.
+  useEffect(() => {
+    if (near && videoRef.current) loadFilm(videoRef.current, src);
+  }, [near, src]);
+
+  // Waits for the canvas, so the film moves off from the still without a jump.
+  const ready = dissolve !== undefined;
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !active) return;
+    if (!video || !active || !ready) return;
     video.currentTime = 0;
     // With reduced motion the first frame stands in for the film.
     if (!reducedMotion) video.play().catch(() => {});
-  }, [active, reducedMotion]);
+  }, [active, ready, reducedMotion]);
 
   // Placed before it fades in, and again whenever the copy could have moved.
   useLayoutEffect(() => {
@@ -307,35 +395,59 @@ function Film({
     if (!frame || !hero || !active) return;
     const place = () => {
       const left = tetheredLeft(frame, hero, outline);
-      if (left !== null) frame.style.left = `${left + nudgePx}px`;
+      if (left !== null) frame.style.setProperty("--left", filmLeft(left, nudge));
     };
     place();
     const observer = new ResizeObserver(place);
     observer.observe(hero);
     document.fonts.ready.then(place);
     return () => observer.disconnect();
-  }, [active, outline, nudgePx]);
+  }, [active, outline, nudge]);
 
-  // Scrolling away from the hero breaks the film into grains, and scrolling back
-  // puts it together again. The canvas only runs while that is happening.
+  // Building compiles shaders, which blocks the page for well over 100ms, so each
+  // is done one word ahead while the browser is idle. The opening film can't wait.
   useEffect(() => {
     const video = videoRef.current;
     const canvas = canvasRef.current;
-    if (!video || !canvas || !active) return;
-    const hero = video.closest("section");
-    if (!hero) return;
+    if (!video || !canvas || !near || dissolve !== undefined) return;
+    const build = () => setDissolve(createHeroDissolve(canvas, video));
+    if (!active) return whenIdle(build);
+    const id = window.setTimeout(build);
+    return () => window.clearTimeout(id);
+  }, [active, near, dissolve]);
 
-    let progress = 0;
-    let crumble = 0;
-    let frame = 0;
+  // The canvas shows the film, frame by frame. Scrolling away from the hero
+  // breaks it into grains, and scrolling back puts it together again.
+  useEffect(() => {
+    const video = videoRef.current;
+    const canvas = canvasRef.current;
+    const hero = video?.closest("section");
+    if (!video || !canvas || !hero || !active || dissolve === undefined) return;
 
+    // How much of the hero starts below the fold, on short phones. Let that come
+    // into view before anything breaks up.
+    const below = () =>
+      Math.max(0, hero.offsetTop + hero.offsetHeight - window.innerHeight);
     const target = () => {
       const travel = hero.offsetHeight * DISSOLVE_TRAVEL;
-      const share = Math.min(1, Math.max(0, window.scrollY / travel));
+      const share = Math.min(1, Math.max(0, (window.scrollY - below()) / travel));
       // Front-loaded, so the first grains lift as soon as you start scrolling.
       return share ** 0.7;
     };
-    const crumbleTarget = () => Math.min(1, Math.max(0, window.scrollY / CRUMBLE_PX));
+    const crumbleTarget = () => 
+      Math.min(1, Math.max(0, (window.scrollY - below()) / CRUMBLE_PX));
+    // Start in step with the page, for a film that begins after scrolling.
+    let progress = target();
+    let crumble = crumbleTarget();
+    let blank = false;
+    let frame = 0;
+    let videoFrame = 0;
+    const tellsFrames: boolean = "requestVideoFrameCallback" in video;
+
+    const hideStill = () => {
+      if (stillRef.current) stillRef.current.style.display = "none";
+    };
+
     const step = (now: number) => {
       frame = 0;
       const goal = target();
@@ -346,79 +458,93 @@ function Film({
       crumble += (crumbleGoal - crumble) * 0.22;
       if (Math.abs(crumbleGoal - crumble) < 0.002) crumble = crumbleGoal;
 
-      const whole = progress === 0 && crumble === 0;
-      if (!whole && !reducedMotion && dissolveRef.current === undefined) {
-        dissolveRef.current = createHeroDissolve(canvas, video);
+      if (!dissolve || reducedMotion) {
+        // A plain fade in place of the grains.
+        (dissolve ? canvas : video).style.opacity = String(1 - progress);
+        if (dissolve?.draw(0, 0, 0)) hideStill();
+      } else if (progress < 1 || !blank) {
+        // Once the film is all gone, one blank picture lasts until you return.
+        const drawn = dissolve.draw(progress, crumble, now / 1000);
+        if (drawn) hideStill();
+        blank = drawn && progress === 1;
       }
-      const drawn =
-        !whole && !reducedMotion && !!dissolveRef.current?.draw(progress, crumble, now / 1000);
-      canvas.style.visibility = drawn ? "visible" : "hidden";
-      // Without the canvas, a plain fade.
-      video.style.opacity = drawn ? "0" : String(1 - progress);
-      // Grains keep floating while part-way. At either end there's nothing to draw.
-      if (progress !== goal || crumble !== crumbleGoal || (drawn && progress < 1)) {
-        frame = requestAnimationFrame(step);
-      }
+      const easing = progress !== goal || crumble !== crumbleGoal;
+      // Grains keep floating while part-way.
+      const floating = !!dissolve && !reducedMotion && progress > 0 && progress < 1;
+      if (easing || floating || (!tellsFrames && !video.paused)) schedule();
     };
     const schedule = () => {
       frame ||= requestAnimationFrame(step);
     };
-    // Building the effect compiles its shaders, and the first draw uploads the
-    // first video frame. Both block the page for well over 100ms, so do them
-    // while the visitor is still reading the hero rather than on the first
-    // scroll, where they showed as a stall at the start of every glide. The
-    // canvas stays hidden, so this warm-up draw is never seen.
-    const warmUp = () => {
-      if (reducedMotion) return;
-      if (dissolveRef.current === undefined) {
-        dissolveRef.current = createHeroDissolve(canvas, video);
-      }
-      if (canvas.style.visibility !== "visible") {
-        dissolveRef.current?.draw(0, 0, 0);
-      }
+    const onVideoFrame = () => {
+      schedule();
+      videoFrame = video.requestVideoFrameCallback(onVideoFrame);
     };
-    const cancelWarmUp = whenIdle(() => {
-      if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) warmUp();
-      else video.addEventListener("loadeddata", warmUp, { once: true });
-    });
+    // Without WebGL the video itself is on show.
+    const onLost = () => setDissolve(null);
 
-    // Start in step with the page, for a film that begins after scrolling.
-    progress = target();
-    crumble = crumbleTarget();
     schedule();
+    if (tellsFrames) videoFrame = video.requestVideoFrameCallback(onVideoFrame);
+    video.addEventListener("loadeddata", schedule);
+    video.addEventListener("seeked", schedule);
+    video.addEventListener("playing", schedule);
+    canvas.addEventListener("webglcontextlost", onLost);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     return () => {
       cancelAnimationFrame(frame);
-      cancelWarmUp();
-      video.removeEventListener("loadeddata", warmUp);
+      if (tellsFrames) video.cancelVideoFrameCallback(videoFrame);
+      video.removeEventListener("loadeddata", schedule);
+      video.removeEventListener("seeked", schedule);
+      video.removeEventListener("playing", schedule);
+      canvas.removeEventListener("webglcontextlost", onLost);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
-  }, [active, reducedMotion]);
+  }, [active, dissolve, reducedMotion]);
 
   return (
     <div
       ref={frameRef}
-      style={{ height: `${zoom * 100}%` }}
-      className={`absolute top-0 aspect-[1728/1350] transition-opacity ease-out ${
+      data-hero-film
+      suppressHydrationWarning
+      style={
+        {
+          "--zoom": `${zoom * 100}%`,
+          "--centre": `${centre * -100}%`,
+          // Out of view until it has been placed beside the copy.
+          "--left": "100%",
+        } as CSSProperties
+      }
+      className={`absolute left-1/2 top-0 h-full translate-x-(--centre) lg:left-(--left) lg:h-(--zoom) lg:translate-x-0 aspect-[1728/1350] transition-opacity ease-out ${
         active ? "opacity-100 duration-1000" : "opacity-0 duration-500"
-      }`}
+      } ${dissolve === null ? "mix-blend-multiply" : ""}`}
     >
+      {near && dissolve !== null ? (
+        <picture ref={stillRef}>
+          <source media="not all and (min-width: 64rem)" srcSet={`${src}-phone-first.webp`} />
+          {still ? <source srcSet={still} /> : null}
+          <img
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+            alt=""
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full"
+          />
+        </picture>
+      ) : null}
       <video
         ref={videoRef}
         muted
         playsInline
-        preload={near ? "auto" : "none"}
+        preload="auto"
         tabIndex={-1}
-        className="absolute inset-0 h-full w-full"
-      >
-        <source src={`${src}-av1.mp4`} type='video/mp4; codecs="av01.0.08M.08"' />
-        <source src={`${src}.mp4`} type="video/mp4" />
-      </video>
+        // HeroFilmStart gives the opening film its file before React runs.
+        suppressHydrationWarning
+        className={`absolute inset-0 h-full w-full ${dissolve === null ? "" : "opacity-0"}`}
+      />
       <canvas
         ref={canvasRef}
-        className="invisible absolute right-0 top-0 h-full"
+        className={`absolute right-0 top-0 h-full ${dissolve === null ? "invisible" : ""}`}
         style={{ width: `${(1 + DISSOLVE_BLEED) * 100}%` }}
       />
     </div>

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Inter } from "next/font/google";
 import "../styles/globals.css";
@@ -16,6 +16,9 @@ const inter = Inter({
   // Inter's tighter display cut.
   axes: ["opsz"],
 });
+
+// Phone browsers colour the strip around the page to match it (`--color-canvas`).
+export const viewport: Viewport = { themeColor: "#f5f5f7" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -78,7 +81,6 @@ const websiteSchema = {
   "@type": "WebSite",
   "@id": `${SITE_URL}/#website`,
   name: "Simple Tuition",
-  alternateName: "Simple Tuition Adelaide",
   url: SITE_URL,
 };
 

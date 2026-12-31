@@ -41,6 +41,9 @@
     "groupItems": [
       { "title": "科目集训班", "copy": "针对特定 SACE 科目的密集小组课程，旨在短时间内快速提升理解力和考试准备。" },
       { "title": "UCAT 课程", "copy": "涵盖所有 UCAT 部分的结构化小组课程，包括限时练习、策略研讨和成绩跟踪，帮助你最大化分数。" },
+      { "title": "Stage 2 Crash Courses", "copy": "Entering Year 12 in 2027? Get\u00a0a head start on Stage 2 Chemistry and Physics with our January crash courses." }
+    ],
+    "savedGroupItems": [
       { "title": "2026 面试冲刺课程", "copy": "为期四天的医学与牙医面试集训，安排在 10 月假期。包含 MMI 全流程解析、伦理情境演练，以及完整的模拟面试日。" }
     ]
   },

@@ -4,7 +4,12 @@
  * The picture is split into small cells. As progress rises each cell drops out
  * of the video, at its own moment, and becomes a grain that takes its shade from
  * that spot and floats away. At 0 the canvas shows the untouched video, at 1 it
- * is blank. It paints on white, for a parent that uses `mix-blend-multiply`.
+ * is blank.
+ *
+ * The videos are grey on white. The canvas paints black at an opacity taken from
+ * how dark the video is, which looks the same as multiplying it onto the page.
+ * `mix-blend-multiply` itself is no good here: Safari drops the blend whenever it
+ * rebuilds its video layers, and the white flashes up.
  */
 
 /** Room for grains to drift left of the video, as a share of its width. */
@@ -58,7 +63,9 @@ varying vec2 uv;
 uniform sampler2D video;
 void main() {
   bool gone = uv.x < 0.0 || life(floor(uv * GRID)) > 0.0;
-  gl_FragColor = vec4(gone ? vec3(1.0) : texture2D(video, uv).rgb, 1.0);
+  // Compression leaves the white a shade off, which would tint the whole frame.
+  float shade = max(0.0, 1.0 - texture2D(video, uv).g - 0.008) / 0.992;
+  gl_FragColor = vec4(vec3(0.0), gone ? 0.0 : shade);
 }`;
 
 const GRAIN_VERTEX = `${RELEASE}
@@ -95,7 +102,7 @@ precision mediump float;
 varying float ink;
 void main() {
   float edge = 1.0 - smoothstep(0.25, 0.5, length(gl_PointCoord - 0.5));
-  gl_FragColor = vec4(vec3(1.0 - ink * edge), 1.0);
+  gl_FragColor = vec4(vec3(0.0), ink * edge);
 }`;
 
 export type HeroDissolve = {
@@ -112,7 +119,7 @@ export function createHeroDissolve(
   canvas: HTMLCanvasElement,
   video: HTMLVideoElement,
 ): HeroDissolve | null {
-  const gl = canvas.getContext("webgl2", { alpha: false, antialias: false });
+  const gl = canvas.getContext("webgl2", { antialias: false });
   if (!gl || gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS) < 1) return null;
 
   const build = (vertex: string, fragment: string) => {
@@ -152,7 +159,7 @@ export function createHeroDissolve(
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   // Keep the darker of the two, so piled-up grains never go darker than the stone.
-  gl.blendEquation(gl.MIN);
+  gl.blendEquation(gl.MAX);
 
   const pass = (
     program: WebGLProgram,
@@ -177,7 +184,8 @@ export function createHeroDissolve(
       if (gl.isContextLost() || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
         return false;
       }
-      const scale = Math.min(window.devicePixelRatio || 1, 1.5);
+      // Phones have sharper screens and a much smaller canvas.
+      const scale = Math.min(window.devicePixelRatio || 1, canvas.clientWidth < 900 ? 2 : 1.5);
       const width = Math.round(canvas.clientWidth * scale);
       const height = Math.round(canvas.clientHeight * scale);
       if (canvas.width !== width || canvas.height !== height) {
@@ -192,6 +200,7 @@ export function createHeroDissolve(
       gl.disable(gl.BLEND);
       pass(picture, "corner", corners, { progress, crumble, bleed: DISSOLVE_BLEED });
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      if (progress === 0 && crumble === 0) return true;
       gl.enable(gl.BLEND);
       pass(grains, "cell", cells, {
         progress,
