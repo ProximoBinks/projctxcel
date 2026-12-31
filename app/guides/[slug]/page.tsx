@@ -156,7 +156,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
           </ol>
         </nav>
 
-        <main className="mx-auto w-full max-w-[1200px] px-6 sm:px-10">
+        <main id="main-content" className="mx-auto w-full max-w-[1200px] px-6 sm:px-10">
           <header className="py-12 sm:py-16">
             <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600">
               {post.category}

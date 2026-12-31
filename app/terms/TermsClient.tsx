@@ -13,7 +13,7 @@ export default function TermsClient() {
     <div className="min-h-screen bg-canvas">
       <Header />
 
-      <main className="mx-auto w-full max-w-3xl px-6 py-16 sm:px-10">
+      <main id="main-content" className="mx-auto w-full max-w-3xl px-6 py-16 sm:px-10">
         <p className="text-xs font-bold uppercase tracking-[0.3em] text-blue-500">
           {t("terms.eyebrow")}
         </p>

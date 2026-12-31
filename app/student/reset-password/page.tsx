@@ -62,7 +62,7 @@ function ResetPasswordContent() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 sm:px-6">
+    <main id="main-content" className="flex min-h-screen items-center justify-center bg-slate-50 px-4 sm:px-6">
       <div className="w-full max-w-md">
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
           <div className="mb-8 text-center">
@@ -98,10 +98,13 @@ function ResetPasswordContent() {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-slate-700">
+                <label htmlFor="student-reset-new-password" className="block text-sm font-medium text-slate-700">
                   New password
                 </label>
                 <input
+                  id="student-reset-new-password"
+                  name="new-password"
+                  autoComplete="new-password"
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -114,10 +117,13 @@ function ResetPasswordContent() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700">
+                <label htmlFor="student-reset-confirm-password" className="block text-sm font-medium text-slate-700">
                   Confirm new password
                 </label>
                 <input
+                  id="student-reset-confirm-password"
+                  name="confirm-password"
+                  autoComplete="new-password"
                   type="password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
@@ -147,6 +153,6 @@ function ResetPasswordContent() {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

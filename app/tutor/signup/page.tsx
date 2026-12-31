@@ -64,7 +64,7 @@ export default function TutorSignupPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
+    <main id="main-content" className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
       <div className="w-full max-w-md">
         <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
           <div className="mb-8 text-center">
@@ -91,10 +91,13 @@ export default function TutorSignupPage() {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-slate-700">
+                <label htmlFor="tutor-signup-name" className="block text-sm font-medium text-slate-700">
                   Full name
                 </label>
                 <input
+                  id="tutor-signup-name"
+                  name="name"
+                  autoComplete="name"
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -104,10 +107,13 @@ export default function TutorSignupPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700">
+                <label htmlFor="tutor-signup-email" className="block text-sm font-medium text-slate-700">
                   Email
                 </label>
                 <input
+                  id="tutor-signup-email"
+                  name="email"
+                  autoComplete="email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -117,11 +123,14 @@ export default function TutorSignupPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700">
+                <label htmlFor="tutor-signup-password" className="block text-sm font-medium text-slate-700">
                   Password
                 </label>
                 <div className="relative mt-1">
                   <input
+                  id="tutor-signup-password"
+                  name="password"
+                  autoComplete="new-password"
                     type={showPassword ? "text" : "password"}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -141,11 +150,14 @@ export default function TutorSignupPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700">
+                <label htmlFor="tutor-signup-confirm-password" className="block text-sm font-medium text-slate-700">
                   Confirm password
                 </label>
                 <div className="relative mt-1">
                   <input
+                  id="tutor-signup-confirm-password"
+                  name="confirm-password"
+                  autoComplete="new-password"
                     type={showConfirmPassword ? "text" : "password"}
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
@@ -165,10 +177,13 @@ export default function TutorSignupPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700">
+                <label htmlFor="tutor-signup-invite-code" className="block text-sm font-medium text-slate-700">
                   Tutor invite code
                 </label>
                 <input
+                  id="tutor-signup-invite-code"
+                  name="invite-code"
+                  autoComplete="off"
                   type="password"
                   value={secretCode}
                   onChange={(e) => setSecretCode(e.target.value)}
@@ -197,6 +212,6 @@ export default function TutorSignupPage() {
           </p>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

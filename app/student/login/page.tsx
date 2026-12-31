@@ -70,7 +70,7 @@ export default function StudentLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 sm:px-6">
+    <main id="main-content" className="flex min-h-screen items-center justify-center bg-slate-50 px-4 sm:px-6">
       <div className="w-full max-w-md">
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
           <div className="mb-8 text-center">
@@ -91,10 +91,13 @@ export default function StudentLoginPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700">
+              <label htmlFor="student-login-email" className="block text-sm font-medium text-slate-700">
                 Email
               </label>
               <input
+                  id="student-login-email"
+                  name="email"
+                  autoComplete="email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -105,7 +108,7 @@ export default function StudentLoginPage() {
 
             <div>
               <div className="flex items-center justify-between">
-                <label className="block text-sm font-medium text-slate-700">
+                <label htmlFor="student-login-password" className="block text-sm font-medium text-slate-700">
                   Password
                 </label>
                 <Link
@@ -116,6 +119,9 @@ export default function StudentLoginPage() {
                 </Link>
               </div>
               <input
+                  id="student-login-password"
+                  name="password"
+                  autoComplete="current-password"
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -169,6 +175,6 @@ export default function StudentLoginPage() {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

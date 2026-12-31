@@ -62,7 +62,7 @@ export default function SuccessClient() {
       <Header />
       <Confetti options={confettiOptions} />
 
-      <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-20 sm:px-10 sm:py-28">
+      <main id="main-content" className="mx-auto w-full max-w-2xl flex-1 px-6 py-20 sm:px-10 sm:py-28">
         <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm sm:p-10">
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-blue-500">
             {t("interview.eyebrow")}

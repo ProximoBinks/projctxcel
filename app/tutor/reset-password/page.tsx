@@ -80,7 +80,7 @@ function TutorResetPasswordContent() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 sm:px-6">
+    <main id="main-content" className="flex min-h-screen items-center justify-center bg-slate-50 px-4 sm:px-6">
       <div className="w-full max-w-md">
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
           <div className="mb-8 text-center">
@@ -116,11 +116,14 @@ function TutorResetPasswordContent() {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-slate-700">
+                <label htmlFor="tutor-reset-new-password" className="block text-sm font-medium text-slate-700">
                   New password
                 </label>
                 <div className="relative mt-1">
                   <input
+                  id="tutor-reset-new-password"
+                  name="new-password"
+                  autoComplete="new-password"
                     type={showPassword ? "text" : "password"}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -142,11 +145,14 @@ function TutorResetPasswordContent() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700">
+                <label htmlFor="tutor-reset-confirm-password" className="block text-sm font-medium text-slate-700">
                   Confirm new password
                 </label>
                 <div className="relative mt-1">
                   <input
+                  id="tutor-reset-confirm-password"
+                  name="confirm-password"
+                  autoComplete="new-password"
                     type={showConfirmPassword ? "text" : "password"}
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
@@ -185,6 +191,6 @@ function TutorResetPasswordContent() {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

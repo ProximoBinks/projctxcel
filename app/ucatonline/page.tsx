@@ -36,7 +36,7 @@ export default function UcatSignupPage() {
     <div className="min-h-screen bg-canvas">
       <Header />
 
-      <main className="mx-auto w-full max-w-4xl px-6 py-16 sm:px-10">
+      <main id="main-content" className="mx-auto w-full max-w-4xl px-6 py-16 sm:px-10">
         {/* Breadcrumbs */}
         <nav className="mb-10" aria-label="Breadcrumb">
           <ol className="flex items-center gap-2 text-xs text-slate-500">

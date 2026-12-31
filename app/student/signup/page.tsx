@@ -58,7 +58,7 @@ export default function StudentSignupPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 sm:px-6">
+    <main id="main-content" className="flex min-h-screen items-center justify-center bg-slate-50 px-4 sm:px-6">
       <div className="w-full max-w-md">
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
           <div className="mb-8 text-center">
@@ -98,10 +98,13 @@ export default function StudentSignupPage() {
             <>
               <form onSubmit={handleSignup} className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700">
+                  <label htmlFor="student-signup-name" className="block text-sm font-medium text-slate-700">
                     Full Name
                   </label>
                   <input
+                  id="student-signup-name"
+                  name="name"
+                  autoComplete="name"
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
@@ -111,10 +114,13 @@ export default function StudentSignupPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700">
+                  <label htmlFor="student-signup-email" className="block text-sm font-medium text-slate-700">
                     Email
                   </label>
                   <input
+                  id="student-signup-email"
+                  name="email"
+                  autoComplete="email"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -124,10 +130,13 @@ export default function StudentSignupPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700">
+                  <label htmlFor="student-signup-password" className="block text-sm font-medium text-slate-700">
                     Password
                   </label>
                   <input
+                  id="student-signup-password"
+                  name="password"
+                  autoComplete="new-password"
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -138,10 +147,13 @@ export default function StudentSignupPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700">
+                  <label htmlFor="student-signup-confirm-password" className="block text-sm font-medium text-slate-700">
                     Confirm Password
                   </label>
                   <input
+                  id="student-signup-confirm-password"
+                  name="confirm-password"
+                  autoComplete="new-password"
                     type="password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
@@ -179,6 +191,6 @@ export default function StudentSignupPage() {
           )}
         </div>
       </div>
-    </div>
+    </main>
   );
 }

@@ -217,7 +217,7 @@ export default function InterviewClient() {
     <div className="min-h-screen bg-canvas">
       <Header />
 
-      <main>
+      <main id="main-content">
         {/* Hero */}
         <section className="relative overflow-hidden bg-canvas pb-20 pt-32 sm:pb-28 sm:pt-40">
           <div className="noise-overlay" aria-hidden="true" />

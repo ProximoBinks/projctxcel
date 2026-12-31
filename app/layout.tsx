@@ -67,13 +67,10 @@ export const metadata: Metadata = {
       "Private tuition in Adelaide from top 1% ATAR achievers. SACE, UCAT, and medicine prep for Year 4-12 students.",
     images: ["/images/banner.webp"],
   },
-  alternates: {
-    canonical: "/",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  // No site-wide canonical or robots here: every page that inherited them
+  // (auth pages, the 404) pointed its canonical at the homepage. Pages set
+  // their own canonical; pages are indexable by default; private sections set
+  // noindex in their own layout.
 };
 
 const websiteSchema = {
@@ -165,6 +162,12 @@ export default function RootLayout({
         ) : null}
       </head>
       <body className={`${inter.variable} bg-canvas font-sans text-slate-950 antialiased`}>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-slate-950 focus:shadow-lg focus:outline-2 focus:outline-blue-700"
+        >
+          Skip to content
+        </a>
         <Providers>{children}</Providers>
       </body>
     </html>

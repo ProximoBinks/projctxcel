@@ -45,7 +45,7 @@ export default function AdminDashboardPage() {
 
   if (!authLoading && session?.type === "admin" && !convexLoading && !convexAuthed) {
     return (
-      <main className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-slate-50 p-6">
+      <main id="main-content" className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-slate-50 p-6">
         <p role="alert">Unable to connect to the admin dashboard. Please sign in again.</p>
         <Link className="rounded-lg bg-slate-900 px-4 py-2 text-white" href="/admin/login">Sign in</Link>
       </main>
@@ -106,7 +106,6 @@ function AdminDashboard({
 
   return (
     <div className="min-h-dvh bg-slate-50 tabular-nums [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-blue-600">
-      <a href="#admin-content" className="sr-only focus:not-sr-only focus:block focus:p-3">Skip to admin content</a>
       {/* Header */}
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
@@ -156,7 +155,7 @@ function AdminDashboard({
       </div>
 
       {/* Content */}
-      <main id="admin-content" className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+      <main id="main-content" className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
         {activeTab === "tutors" && (
           <TutorsTab
             adminId={adminId}

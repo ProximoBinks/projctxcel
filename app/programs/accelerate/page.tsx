@@ -161,7 +161,7 @@ export default function AccelerateProgramPage() {
           </ol>
         </nav>
 
-        <main className="mx-auto w-full max-w-[1200px] px-6 sm:px-10">
+        <main id="main-content" className="mx-auto w-full max-w-[1200px] px-6 sm:px-10">
           {/* Hero */}
           <section className="py-16 sm:py-20">
             <p className="text-xs font-bold uppercase tracking-[0.3em] text-blue-500">
