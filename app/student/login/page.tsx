@@ -113,7 +113,7 @@ export default function StudentLoginPage() {
                 </label>
                 <Link
                   href="/student/forgot-password"
-                  className="text-xs text-blue-600 hover:underline"
+                  className="text-xs text-blue-700 underline underline-offset-2 hover:no-underline"
                 >
                   Forgot password?
                 </Link>
@@ -163,12 +163,12 @@ export default function StudentLoginPage() {
           <div className="mt-6 text-center text-sm text-slate-500">
             <p>
               Need an account?{" "}
-              <Link href="/student/signup" className="text-blue-600 hover:underline">
+              <Link href="/student/signup" className="text-blue-700 underline underline-offset-2 hover:no-underline">
                 Create account
               </Link>
             </p>
             <p className="mt-2">
-              <Link href="/" className="text-blue-600 hover:underline">
+              <Link href="/" className="text-blue-700 underline underline-offset-2 hover:no-underline">
                 Back to website
               </Link>
             </p>

@@ -206,7 +206,7 @@ export default function TutorSignupPage() {
 
           <p className="mt-6 text-center text-sm text-slate-500">
             Already have an account?{" "}
-            <Link href="/tutor/login" className="text-blue-600 hover:underline">
+            <Link href="/tutor/login" className="text-blue-700 underline underline-offset-2 hover:no-underline">
               Sign in
             </Link>
           </p>

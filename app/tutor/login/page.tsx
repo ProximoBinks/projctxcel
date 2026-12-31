@@ -84,7 +84,7 @@ export default function TutorLoginPage() {
                 </label>
                 <Link
                   href="/tutor/forgot-password"
-                  className="text-xs text-blue-600 hover:underline"
+                  className="text-xs text-blue-700 underline underline-offset-2 hover:no-underline"
                 >
                   Forgot password?
                 </Link>
@@ -115,7 +115,7 @@ export default function TutorLoginPage() {
           </form>
 
           <p className="mt-6 text-center text-sm text-slate-500">
-            <Link href="/" className="text-blue-600 hover:underline">
+            <Link href="/" className="text-blue-700 underline underline-offset-2 hover:no-underline">
               Back to website
             </Link>
           </p>

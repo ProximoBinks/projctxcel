@@ -177,12 +177,12 @@ export default function StudentSignupPage() {
               <div className="mt-6 text-center text-sm text-slate-500">
                 <p>
                   Already have an account?{" "}
-                  <Link href="/student/login" className="text-blue-600 hover:underline">
+                  <Link href="/student/login" className="text-blue-700 underline underline-offset-2 hover:no-underline">
                     Sign in
                   </Link>
                 </p>
                 <p className="mt-2">
-                  <Link href="/" className="text-blue-600 hover:underline">
+                  <Link href="/" className="text-blue-700 underline underline-offset-2 hover:no-underline">
                     Back to website
                   </Link>
                 </p>

@@ -102,7 +102,7 @@ export default function TutorForgotPasswordPage() {
           )}
 
           <div className="mt-6 text-center text-sm text-slate-500">
-            <Link href="/tutor/login" className="text-blue-600 hover:underline">
+            <Link href="/tutor/login" className="text-blue-700 underline underline-offset-2 hover:no-underline">
               Back to sign in
             </Link>
           </div>
