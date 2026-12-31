@@ -48,11 +48,15 @@ type HeroFilm = {
    * Phones only (below `sm`): a smaller frame, so more of the object fits on
    * screen. `width` is the frame's width in vw, `centre` the share of its width
    * put mid-screen (the object's middle), and `top` where the object's top sits
-   * in the frame, as a share of its height. The object's top is pinned just
-   * under the header, so it reaches above the headline, and the frame's bottom
-   * fades out, since a smaller frame no longer runs behind the next section.
+   * in the original 1728 x 1350 frame, as a share of its height. The object's top
+   * is pinned just under the header, so it reaches above the headline.
+   *
+   * A frame that small would end above the next section, so `src` names a taller
+   * cut made for it (`<src>-phone.mp4` and `<src>-phone-first.webp`, 1728 x 1790
+   * before scaling): the same render with 440 more rows below, so the object runs
+   * on to the bottom of the hero. Tablets keep the film's usual phone file.
    */
-  phone?: { width: number; centre: number; top: number };
+  phone?: { width: number; centre: number; top: number; src: string };
 };
 
 /**
@@ -69,7 +73,7 @@ const HERO_FILMS: readonly (HeroFilm | null)[] = [
     src: "/images/hero/doctors-v5",
     centre: 0.52,
     // The stethoscope spans 1% to 76% of the frame's width: about 75% of it on screen.
-    phone: { width: 178, centre: 0.385, top: 0.13 },
+    phone: { width: 178, centre: 0.385, top: 0.13, src: "/images/hero/doctors-v5-tall1" },
     still: "/images/hero/doctors-v5-first.webp",
     durationMs: 6500,
     // prettier-ignore
@@ -90,7 +94,7 @@ const HERO_FILMS: readonly (HeroFilm | null)[] = [
     src: "/images/hero/dentists-v9",
     centre: 0.55,
     // The tools span 10% to 77% of the frame's width: about 75% of them on screen.
-    phone: { width: 199, centre: 0.435, top: 0.15 },
+    phone: { width: 199, centre: 0.435, top: 0.15, src: "/images/hero/dentists-v9-tall1" },
     durationMs: 6500,
     // prettier-ignore
     outline: [
@@ -359,9 +363,11 @@ const filmLeft = (touching: number, nudge: number) =>
  *
  * HeroFilmStart copies this one into the page too.
  */
-function loadFilm(video: HTMLVideoElement, src: string) {
+function loadFilm(video: HTMLVideoElement, src: string, tall?: string) {
   if (video.hasAttribute("src")) return;
-  if (!window.matchMedia("(min-width: 64rem)").matches) {
+  if (tall && !window.matchMedia("(min-width: 40rem)").matches) {
+    video.src = `${tall}-phone.mp4`;
+  } else if (!window.matchMedia("(min-width: 64rem)").matches) {
     video.src = `${src}-phone.mp4`;
   } else if (video.canPlayType('video/mp4; codecs="av01.0.08M.08"')) {
     const fallBack = () => {
@@ -394,7 +400,7 @@ export function HeroFilmStart() {
   const script = `(function(){
 var hero=document.currentScript.closest("section"),frame=hero.querySelector("[data-hero-film]");
 if(!frame)return;
-var video=frame.querySelector("video"),load=function(){(${loadFilm.toString()})(video,${JSON.stringify(film.src)})},
+var video=frame.querySelector("video"),load=function(){(${loadFilm.toString()})(video,${JSON.stringify(film.src)},${JSON.stringify(film.phone?.src)})},
 idle=function(){window.requestIdleCallback?requestIdleCallback(load,{timeout:4000}):setTimeout(load,2000)};
 if(document.readyState==="complete")idle();else addEventListener("load",idle,{once:true});
 if(!matchMedia("(min-width: 64rem)").matches)return;
@@ -431,8 +437,8 @@ function Film({
 
   // Before the effect that plays it, as a new file stops playback.
   useEffect(() => {
-    if (near && loaded && videoRef.current) loadFilm(videoRef.current, src);
-  }, [near, loaded, src]);
+    if (near && loaded && videoRef.current) loadFilm(videoRef.current, src, phone?.src);
+  }, [near, loaded, src, phone?.src]);
 
   // Waits for the canvas, so the film moves off from the still without a jump.
   const ready = dissolve !== undefined;
@@ -581,7 +587,7 @@ function Film({
       }
       className={`absolute left-1/2 top-0 h-full translate-x-(--centre) ${
         phone
-          ? "max-sm:top-(--phone-top) max-sm:h-auto max-sm:w-(--phone-w) max-sm:translate-x-(--phone-centre) max-sm:[mask-image:linear-gradient(to_top,transparent,black_25%)]"
+          ? "max-sm:top-(--phone-top) max-sm:h-auto max-sm:w-(--phone-w) max-sm:translate-x-(--phone-centre) max-sm:aspect-[1728/1790]"
           : ""
       } lg:left-(--left) lg:h-(--zoom) lg:translate-x-0 aspect-[1728/1350] transition-opacity ease-out ${
         active ? "opacity-100 duration-1000" : "opacity-0 duration-500"
@@ -589,6 +595,9 @@ function Film({
     >
       {near && dissolve !== null ? (
         <picture ref={stillRef}>
+          {phone ? (
+            <source media="not all and (min-width: 40rem)" srcSet={`${phone.src}-phone-first.webp`} />
+          ) : null}
           <source media="not all and (min-width: 64rem)" srcSet={`${src}-phone-first.webp`} />
           {still ? <source srcSet={still} /> : null}
           <img
