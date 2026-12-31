@@ -404,20 +404,27 @@ export default function HomePage() {
     [scrollToId]
   );
 
-  // Warm linked routes only when the page and the scroll animation are idle.
+  // Warm linked routes only once the page has loaded and the browser and the
+  // scroll animation are idle, so prefetches never compete with first paint.
   const router = useRouter();
   useEffect(() => {
     let cancelAfterScroll = () => {};
     let cancelPrefetchIdle = () => {};
-    const cancelInitialIdle = whenIdle(() => {
+    let cancelInitialIdle = () => {};
+    const start = () => {
+      cancelInitialIdle = whenIdle(() => {
       cancelAfterScroll = runAfterSmoothScroll(() => {
         cancelPrefetchIdle = whenIdle(() => {
           const links = document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]:not([href^="//"])');
           new Set(Array.from(links, (link) => link.pathname)).forEach((path) => router.prefetch(path));
         });
       });
-    });
+      });
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
     return () => {
+      window.removeEventListener("load", start);
       cancelInitialIdle();
       cancelAfterScroll();
       cancelPrefetchIdle();
@@ -492,7 +499,9 @@ export default function HomePage() {
                 dominates. */}
             <h1
               data-hero-copy
-              className="hero-enter mx-auto max-w-4xl lg:mx-0 text-[calc((100vw-3rem)/8.7)] font-semibold leading-[1.02] tracking-[-0.035em] text-slate-950 sm:text-[min(9vw,5.25rem,15svh)] lg:text-[calc(84*var(--u))]"
+              // No entrance animation: the headline is the page's largest text
+              // and must paint with the HTML, not after a fade.
+              className="mx-auto max-w-4xl lg:mx-0 text-[calc((100vw-3rem)/8.7)] font-semibold leading-[1.02] tracking-[-0.035em] text-slate-950 sm:text-[min(9vw,5.25rem,15svh)] lg:text-[calc(84*var(--u))]"
             >
               <span className="block">{t("hero.title")}</span>
               <span className="block">{t("hero.tailoredPrefix")}</span>

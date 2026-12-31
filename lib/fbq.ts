@@ -1,7 +1,8 @@
 /**
  * Meta Pixel helpers.
  *
- * The base script is installed in `app/layout.tsx`. Everything here is a
+ * The stub is inlined by `app/layout.tsx` and the library is loaded later by
+ * `components/Analytics.tsx`. Calls queue until it arrives. Everything here is a
  * no-op until it has loaded, and a no-op forever if the pixel is blocked by
  * an ad blocker or `NEXT_PUBLIC_META_PIXEL_ID` is unset — tracking must never
  * be able to break a page, least of all the checkout flow.

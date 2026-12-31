@@ -1,10 +1,17 @@
 "use client";
 
 import { FormEvent, KeyboardEvent, useMemo, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, LazyMotion, m, useReducedMotion } from "framer-motion";
 import { useTranslation } from "../i18n/LanguageContext";
 import { getSubjectStyle } from "../lib/subjectStyles";
-import Confetti from "./Confetti";
+import dynamic from "next/dynamic";
+
+// canvas-confetti (~11 KB) only matters after a successful send, so it loads then.
+const Confetti = dynamic(() => import("./Confetti"), { ssr: false });
+
+// framer-motion's animation engine (~30 KB) arrives in its own chunk after the
+// page is up; until then the form renders and works without its transitions.
+const loadMotionFeatures = () => import("../lib/motionFeatures").then((mod) => mod.default);
 
 type FormState = {
   type: "student" | "tutor";
@@ -432,7 +439,7 @@ export default function EnquiryForm() {
               </div>
               <AnimatePresence initial={false}>
                 {otherOn ? (
-                  <motion.div
+                  <m.div
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
@@ -450,7 +457,7 @@ export default function EnquiryForm() {
                         placeholder={t("form.otherSubjectPlaceholder")}
                       />
                     </label>
-                  </motion.div>
+                  </m.div>
                 ) : null}
               </AnimatePresence>
             </div>
@@ -561,7 +568,7 @@ export default function EnquiryForm() {
                 </label>
                 <AnimatePresence initial={false}>
                   {form.referralSource === "Other" ? (
-                    <motion.div
+                    <m.div
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
@@ -580,7 +587,7 @@ export default function EnquiryForm() {
                           maxLength={150}
                         />
                       </div>
-                    </motion.div>
+                    </m.div>
                   ) : null}
                 </AnimatePresence>
               </div>
@@ -623,6 +630,7 @@ export default function EnquiryForm() {
   };
 
   return (
+    <LazyMotion features={loadMotionFeatures} strict>
     <form
       onSubmit={handleSubmit}
       onKeyDown={handleKeyDown}
@@ -657,7 +665,7 @@ export default function EnquiryForm() {
 
           <div className="-m-2 overflow-hidden">
             <AnimatePresence mode="wait" custom={direction} initial={false}>
-              <motion.div
+              <m.div
                 key={`${form.type}-${stepKey}`}
                 custom={direction}
                 variants={stepVariants}
@@ -680,7 +688,7 @@ export default function EnquiryForm() {
                   </div>
                 ) : null}
                 {renderStep(stepKey)}
-              </motion.div>
+              </m.div>
             </AnimatePresence>
           </div>
 
@@ -740,5 +748,6 @@ export default function EnquiryForm() {
         />
       </label>
     </form>
+    </LazyMotion>
   );
 }

@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import { Inter } from "next/font/google";
 import "../styles/globals.css";
 import Providers from "./providers";
+import Analytics from "../components/Analytics";
+import { metaPixelStub } from "../lib/analytics";
 import { JsonLd } from "../components/JsonLd";
 import { SITE_URL } from "../lib/site";
 
@@ -118,47 +119,22 @@ export default function RootLayout({
         />
         <JsonLd data={websiteSchema} />
         <JsonLd data={organizationSchema} />
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-J81WF7WXDD"
-          strategy="lazyOnload"
-        />
-        <Script id="google-analytics" strategy="lazyOnload">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-J81WF7WXDD');
-          `}
-        </Script>
-        {/* Meta Pixel. Deliberately `afterInteractive`, unlike the GA4 tags
-            above: paid traffic bounces fast, and `lazyOnload` waits for the
-            window load event, which can miss a visitor entirely. */}
+        {/* Meta Pixel: a few hundred bytes inline so `fbq` exists at once and
+            queues events; <Analytics /> fetches the 100 KB library after the
+            page is up. */}
         {META_PIXEL_ID ? (
-          <>
-            <Script id="meta-pixel" strategy="afterInteractive">
-              {`
-                !function(f,b,e,v,n,t,s)
-                {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-                n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-                if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-                n.queue=[];t=b.createElement(e);t.async=!0;
-                t.src=v;s=b.getElementsByTagName(e)[0];
-                s.parentNode.insertBefore(t,s)}(window,document,'script',
-                'https://connect.facebook.net/en_US/fbevents.js');
-                fbq('init', '${META_PIXEL_ID}');
-                fbq('track', 'PageView');
-              `}
-            </Script>
-            <noscript>
-                  <img
-                height="1"
-                width="1"
-                style={{ display: "none" }}
-                alt=""
-                src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`}
-              />
-            </noscript>
-          </>
+          <script dangerouslySetInnerHTML={{ __html: metaPixelStub(META_PIXEL_ID) }} />
+        ) : null}
+        {META_PIXEL_ID ? (
+          <noscript>
+            <img
+              height="1"
+              width="1"
+              style={{ display: "none" }}
+              alt=""
+              src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`}
+            />
+          </noscript>
         ) : null}
       </head>
       <body className={`${inter.variable} bg-canvas font-sans text-slate-950 antialiased`}>
@@ -169,6 +145,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <Providers>{children}</Providers>
+        <Analytics />
       </body>
     </html>
   );

@@ -171,6 +171,40 @@ const HERO_FILMS: readonly (HeroFilm | null)[] = [
 
 const HeroCareerContext = createContext({ index: 0, visible: true });
 
+/**
+ * True once the window has loaded and the browser has then gone idle. The films,
+ * the next film's still, the WebGL build and the word rotation all wait for it,
+ * so the hero's first paint (the headline and the opening still) never competes
+ * with them for bandwidth or main-thread time. On a busy phone the load event can
+ * fire before the first paint, hence the idle wait. The still stands in until
+ * then. HeroFilmStart's inline script waits the same way.
+ */
+let settled = false;
+let watching = false;
+const settledListeners = new Set<() => void>();
+function watchSettled() {
+  if (settled || watching) return;
+  watching = true;
+  const settle = () => {
+    settled = true;
+    settledListeners.forEach((listener) => listener());
+  };
+  const afterLoad = () => whenIdle(settle);
+  if (document.readyState === "complete") afterLoad();
+  else window.addEventListener("load", afterLoad, { once: true });
+}
+function useAfterLoad() {
+  return useSyncExternalStore(
+    (onChange) => {
+      settledListeners.add(onChange);
+      watchSettled();
+      return () => settledListeners.delete(onChange);
+    },
+    () => settled,
+    () => false,
+  );
+}
+
 export const useHeroCareer = () => useContext(HeroCareerContext);
 
 /** Owns the career timer, so only the word and the film re-render on a swap. */
@@ -183,9 +217,11 @@ export function HeroCareerProvider({
 }) {
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(true);
+  // The opening word is in the server's HTML and stays put until the page loads.
+  const loaded = useAfterLoad();
 
   useEffect(() => {
-    if (count <= 1) return;
+    if (count <= 1 || !loaded) return;
     let swapId: number | undefined;
     const holdId = window.setTimeout(() => {
       setVisible(false);
@@ -198,7 +234,7 @@ export function HeroCareerProvider({
       window.clearTimeout(holdId);
       window.clearTimeout(swapId);
     };
-  }, [count, index]);
+  }, [count, index, loaded]);
 
   return (
     <HeroCareerContext.Provider value={{ index, visible }}>
@@ -238,6 +274,7 @@ export function HeroFilms() {
     () => false,
   );
   const { index, visible } = useHeroCareer();
+  const loaded = useAfterLoad();
   return (
     <div
       aria-hidden="true"
@@ -249,8 +286,9 @@ export function HeroFilms() {
             key={film.src}
             film={film}
             active={visible && i === index}
-            // Fetched one word ahead, not all at once.
-            near={i === index || (inBrowser && i === (index + 1) % HERO_FILMS.length)}
+            loaded={loaded}
+            // Fetched one word ahead, not all at once, and only after load.
+            near={i === index || (loaded && i === (index + 1) % HERO_FILMS.length)}
           />
         ) : null,
       )}
@@ -326,9 +364,9 @@ function loadFilm(video: HTMLVideoElement, src: string) {
 }
 
 /**
- * Starts loading the opening film, and places it, while the page is still being
- * read in, rather than once React is running. Goes after the hero's copy, which
- * it measures.
+ * Places the opening film beside the copy (from `lg`) while the page is still
+ * being read in, rather than once React is running, and gives it its file once
+ * the window has loaded and the browser is idle. Goes after the hero's copy, which it measures.
  */
 export function HeroFilmStart() {
   // Only in the server's HTML. The browser doesn't run a script React adds later.
@@ -343,7 +381,10 @@ export function HeroFilmStart() {
   const script = `(function(){
 var hero=document.currentScript.closest("section"),frame=hero.querySelector("[data-hero-film]");
 if(!frame)return;
-(${loadFilm.toString()})(frame.querySelector("video"),${JSON.stringify(film.src)});
+var video=frame.querySelector("video"),load=function(){(${loadFilm.toString()})(video,${JSON.stringify(film.src)})},
+idle=function(){window.requestIdleCallback?requestIdleCallback(load,{timeout:4000}):setTimeout(load,2000)};
+if(document.readyState==="complete")idle();else addEventListener("load",idle,{once:true});
+if(!matchMedia("(min-width: 64rem)").matches)return;
 var left=(${tetheredLeft.toString()})(frame,hero,${JSON.stringify(film.outline)});
 if(left!==null)frame.style.setProperty("--left",${JSON.stringify(filmLeft(0, film.nudge ?? 0))}.replace("0px",left+"px"));
 })()`;
@@ -358,10 +399,12 @@ const CRUMBLE_PX = 90;
 function Film({
   film,
   active,
+  loaded,
   near,
 }: {
   film: HeroFilm;
   active: boolean;
+  loaded: boolean;
   near: boolean;
 }) {
   const { src, still, centre, outline, zoom = 1, nudge = 0 } = film;
@@ -375,8 +418,8 @@ function Film({
 
   // Before the effect that plays it, as a new file stops playback.
   useEffect(() => {
-    if (near && videoRef.current) loadFilm(videoRef.current, src);
-  }, [near, src]);
+    if (near && loaded && videoRef.current) loadFilm(videoRef.current, src);
+  }, [near, loaded, src]);
 
   // Waits for the canvas, so the film moves off from the still without a jump.
   const ready = dissolve !== undefined;
@@ -405,16 +448,14 @@ function Film({
   }, [active, outline, nudge]);
 
   // Building compiles shaders, which blocks the page for well over 100ms, so each
-  // is done one word ahead while the browser is idle. The opening film can't wait.
+  // is done one word ahead while the browser is idle, and never before the page
+  // has loaded. The opening film's still covers the wait.
   useEffect(() => {
     const video = videoRef.current;
     const canvas = canvasRef.current;
-    if (!video || !canvas || !near || dissolve !== undefined) return;
-    const build = () => setDissolve(createHeroDissolve(canvas, video));
-    if (!active) return whenIdle(build);
-    const id = window.setTimeout(build);
-    return () => window.clearTimeout(id);
-  }, [active, near, dissolve]);
+    if (!video || !canvas || !near || !loaded || dissolve !== undefined) return;
+    return whenIdle(() => setDissolve(createHeroDissolve(canvas, video)));
+  }, [near, loaded, dissolve]);
 
   // The canvas shows the film, frame by frame. Scrolling away from the hero
   // breaks it into grains, and scrolling back puts it together again.

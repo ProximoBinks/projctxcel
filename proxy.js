@@ -81,16 +81,10 @@ function applySecurityHeaders(response) {
   response.headers.set("X-Middleware-Executed", "true");
 }
 
+// Only the sections that need a login check, plus the API. Marketing pages
+// skip the proxy entirely, so Netlify serves them straight from its CDN
+// instead of running an edge function first. Security headers for every route
+// come from next.config.js.
 export const config = {
-  matcher: [
-    /*
-     * Match all request paths except for the ones starting with:
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     * - public files (images, etc.)
-     */
-    "/((?!_next/static|_next/image|favicon.ico|images|.*\\.svg|.*\\.png|.*\\.jpg).*)",
-  ],
+  matcher: ["/admin/:path*", "/tutor/:path*", "/api/:path*", "/quotes/:path*"],
 };
-

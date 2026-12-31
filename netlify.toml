@@ -4,3 +4,25 @@
 
 [build.environment]
   NODE_VERSION = "24"
+
+# One hop from any www or http variant straight to https://simpletuition.com.au
+# (http://www used to go http://www -> https://www -> apex).
+[[redirects]]
+  from = "http://www.simpletuition.com.au/*"
+  to = "https://simpletuition.com.au/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.simpletuition.com.au/*"
+  to = "https://simpletuition.com.au/:splat"
+  status = 301
+  force = true
+
+# Files in public/images are served straight from the CDN, which ignores
+# next.config.js headers (they were going out as max-age=0). Names are
+# versioned, so a changed image needs a new file name.
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
