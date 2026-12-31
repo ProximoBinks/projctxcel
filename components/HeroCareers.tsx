@@ -44,6 +44,15 @@ type HeroFilm = {
   zoom?: number;
   /** Moves the object right by this much, in `--u`, on top of COPY_GAP. */
   nudge?: number;
+  /**
+   * Phones only (below `sm`): a smaller frame, so more of the object fits on
+   * screen. `width` is the frame's width in vw, `centre` the share of its width
+   * put mid-screen (the object's middle), and `top` where the object's top sits
+   * in the frame, as a share of its height. The object's top is pinned just
+   * under the header, so it reaches above the headline, and the frame's bottom
+   * fades out, since a smaller frame no longer runs behind the next section.
+   */
+  phone?: { width: number; centre: number; top: number };
 };
 
 /**
@@ -59,6 +68,8 @@ const HERO_FILMS: readonly (HeroFilm | null)[] = [
     // doctors
     src: "/images/hero/doctors-v5",
     centre: 0.52,
+    // The stethoscope spans 1% to 76% of the frame's width: about 75% of it on screen.
+    phone: { width: 178, centre: 0.385, top: 0.13 },
     still: "/images/hero/doctors-v5-first.webp",
     durationMs: 6500,
     // prettier-ignore
@@ -78,6 +89,8 @@ const HERO_FILMS: readonly (HeroFilm | null)[] = [
     // dentists
     src: "/images/hero/dentists-v9",
     centre: 0.55,
+    // The tools span 10% to 77% of the frame's width: about 75% of them on screen.
+    phone: { width: 199, centre: 0.435, top: 0.15 },
     durationMs: 6500,
     // prettier-ignore
     outline: [
@@ -407,7 +420,7 @@ function Film({
   loaded: boolean;
   near: boolean;
 }) {
-  const { src, still, centre, outline, zoom = 1, nudge = 0 } = film;
+  const { src, still, centre, outline, zoom = 1, nudge = 0, phone } = film;
   const frameRef = useRef<HTMLDivElement>(null);
   const stillRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -553,11 +566,24 @@ function Film({
         {
           "--zoom": `${zoom * 100}%`,
           "--centre": `${centre * -100}%`,
+          ...(phone
+            ? {
+                "--phone-w": `${phone.width}vw`,
+                "--phone-centre": `${phone.centre * -100}%`,
+                // The hero's films box starts 4% of a screen above the page top,
+                // and the header is 5.5rem tall: the object's top lands 8px under it.
+                "--phone-top": `calc(var(--screen) * 0.04 + 5.5rem + 8px - ${phone.top} * ${phone.width}vw * 1350 / 1728)`,
+              }
+            : {}),
           // Out of view until it has been placed beside the copy.
           "--left": "100%",
         } as CSSProperties
       }
-      className={`absolute left-1/2 top-0 h-full translate-x-(--centre) lg:left-(--left) lg:h-(--zoom) lg:translate-x-0 aspect-[1728/1350] transition-opacity ease-out ${
+      className={`absolute left-1/2 top-0 h-full translate-x-(--centre) ${
+        phone
+          ? "max-sm:top-(--phone-top) max-sm:h-auto max-sm:w-(--phone-w) max-sm:translate-x-(--phone-centre) max-sm:[mask-image:linear-gradient(to_top,transparent,black_25%)]"
+          : ""
+      } lg:left-(--left) lg:h-(--zoom) lg:translate-x-0 aspect-[1728/1350] transition-opacity ease-out ${
         active ? "opacity-100 duration-1000" : "opacity-0 duration-500"
       } ${dissolve === null ? "mix-blend-multiply" : ""}`}
     >
