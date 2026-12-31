@@ -92,6 +92,21 @@ const organizationSchema = {
   description:
     "Private tuition in Adelaide from top 1% ATAR achievers for Year 4-12 students. SACE, UCAT, and medicine interview preparation.",
   email: "admin@simpletuition.com.au",
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer service",
+    email: "admin@simpletuition.com.au",
+    url: `${SITE_URL}/enquire`,
+    areaServed: "AU",
+    availableLanguage: "English",
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Adelaide",
+    addressRegion: "SA",
+    addressCountry: "AU",
+  },
+  knowsAbout: ["SACE", "ATAR", "UCAT", "Medicine and dentistry interviews", "Year 4–10 tutoring"],
   sameAs: [
     "https://www.facebook.com/simpletuition.au",
     "https://www.instagram.com/simpletuition.com.au/",

@@ -11,14 +11,14 @@ const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://simpletuition.com.au";
 
 export const metadata: Metadata = {
-  title: "Medicine Pathway Tutoring Adelaide — UCAT & Interview Prep",
+  title: "Medicine Pathway & UCAT Tutoring Adelaide",
   description:
     "Prepare for medical school with Adelaide's top medicine pathway tutors. Expert UCAT preparation, interview coaching, and private tuition in Adelaide. Enquire today.",
   alternates: {
     canonical: "/programs/medicine",
   },
   openGraph: {
-    title: "Medicine Pathway Tutoring Adelaide — UCAT & Interview Prep | Simple Tuition",
+    title: "Medicine Pathway & UCAT Tutoring Adelaide | Simple Tuition",
     description:
       "Prepare for medical school with Adelaide's top medicine pathway tutors. Expert UCAT preparation, interview coaching, and private tuition in Adelaide.",
     url: `${BASE_URL}/programs/medicine`,
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Medicine Pathway Tutoring Adelaide — UCAT & Interview Prep | Simple Tuition",
+    title: "Medicine Pathway & UCAT Tutoring Adelaide | Simple Tuition",
     description:
       "Prepare for medical school with Adelaide's top medicine pathway tutors. Expert UCAT preparation, interview coaching, and private tuition in Adelaide.",
     images: ["/images/banner.webp"],

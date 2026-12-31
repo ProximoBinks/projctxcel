@@ -8,14 +8,14 @@ const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://simpletuition.com.au";
 
 export const metadata: Metadata = {
-  title: "Sign Up — Meducate UCAT Program | Simple Tuition",
+  title: "Meducate UCAT Program Sign Up",
   description:
     "Register for the Meducate UCAT Program. Choose between group classes, 1-on-1 tutoring, or both. Small cohorts, 99th percentile tutors.",
   alternates: {
     canonical: "/ucatonline",
   },
   openGraph: {
-    title: "Sign Up — Meducate UCAT Program | Simple Tuition",
+    title: "Meducate UCAT Program Sign Up | Simple Tuition",
     description:
       "Register for the Meducate UCAT Program. Choose between group classes, 1-on-1 tutoring, or both.",
     url: `${BASE_URL}/ucatonline`,

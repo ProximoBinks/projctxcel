@@ -26,14 +26,14 @@ const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://simpletuition.com.au";
 
 export const metadata: Metadata = {
-  title: "UCAT Tutoring Adelaide — Expert UCAT Preparation",
+  title: "UCAT Tutoring & Preparation in Adelaide",
   description:
     "Maximise your UCAT score with Adelaide's top UCAT tutors. Expert preparation for all four UCAT subtests with proven strategies. Enquire today.",
   alternates: {
     canonical: "/programs/ucat",
   },
   openGraph: {
-    title: "UCAT Tutoring Adelaide — Expert UCAT Preparation | Simple Tuition",
+    title: "UCAT Tutoring & Preparation in Adelaide | Simple Tuition",
     description:
       "Maximise your UCAT score with Adelaide's top UCAT tutors. Expert preparation for all four UCAT subtests with proven strategies.",
     url: `${BASE_URL}/programs/ucat`,
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "UCAT Tutoring Adelaide — Expert UCAT Preparation | Simple Tuition",
+    title: "UCAT Tutoring & Preparation in Adelaide | Simple Tuition",
     description:
       "Maximise your UCAT score with Adelaide's top UCAT tutors. Expert preparation for all four UCAT subtests with proven strategies.",
     images: ["/images/banner.webp"],

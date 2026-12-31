@@ -10,14 +10,14 @@ const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://simpletuition.com.au";
 
 export const metadata: Metadata = {
-  title: "Study & Medicine Guides for Students and Parents",
+  title: "Study & Medicine Guides for Families",
   description:
     "Free guides on ATAR, SACE, UCAT and medicine pathways from Adelaide's top tutors, written for students and parents.",
   alternates: {
     canonical: "/guides",
   },
   openGraph: {
-    title: "Guides — Insights & Guides | Simple Tuition",
+    title: "Study & Medicine Guides for Families | Simple Tuition",
     description:
       "Expert guides on ATAR, UCAT, medicine pathways, and study tips from Adelaide's top tutors.",
     url: `${BASE_URL}/guides`,
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Guides — Insights & Guides | Simple Tuition",
+    title: "Study & Medicine Guides for Families | Simple Tuition",
     description:
       "Expert guides on ATAR, UCAT, medicine pathways, and study tips from Adelaide's top tutors.",
     images: ["/images/banner.webp"],

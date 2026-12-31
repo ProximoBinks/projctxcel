@@ -11,14 +11,14 @@ const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://simpletuition.com.au";
 
 export const metadata: Metadata = {
-  title: "Year 4–10 Tutoring Adelaide — Build Strong Foundations",
+  title: "Year 4–10 Tutoring in Adelaide",
   description:
     "Personalised tuition in Adelaide for Year 4-10 students. Build confidence in maths, science, and English with top-achieving tutors. Enquire today.",
   alternates: {
     canonical: "/programs/accelerate",
   },
   openGraph: {
-    title: "Year 4–10 Tutoring Adelaide — Build Strong Foundations | Simple Tuition",
+    title: "Year 4–10 Tutoring in Adelaide | Simple Tuition",
     description:
       "Personalised tuition in Adelaide for Year 4-10 students. Build confidence in maths, science, and English with top-achieving tutors.",
     url: `${BASE_URL}/programs/accelerate`,
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Year 4–10 Tutoring Adelaide — Build Strong Foundations | Simple Tuition",
+    title: "Year 4–10 Tutoring in Adelaide | Simple Tuition",
     description:
       "Personalised tuition in Adelaide for Year 4-10 students. Build confidence in maths, science, and English with top-achieving tutors.",
     images: ["/images/banner.webp"],

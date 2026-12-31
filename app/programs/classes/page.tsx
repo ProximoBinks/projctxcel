@@ -11,14 +11,14 @@ const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://simpletuition.com.au";
 
 export const metadata: Metadata = {
-  title: "Subject Classes & Crash Courses Adelaide — Intensive Tutoring",
+  title: "SACE Classes & Crash Courses Adelaide",
   description:
     "Join small group subject classes and intensive crash courses in Adelaide. Expert instruction in SACE subjects with flexible scheduling. Enquire today.",
   alternates: {
     canonical: "/programs/classes",
   },
   openGraph: {
-    title: "Subject Classes & Crash Courses Adelaide — Intensive Tutoring | Simple Tuition",
+    title: "SACE Classes & Crash Courses Adelaide | Simple Tuition",
     description:
       "Join small group subject classes and intensive crash courses in Adelaide. Expert instruction in SACE subjects with flexible scheduling.",
     url: `${BASE_URL}/programs/classes`,
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Subject Classes & Crash Courses Adelaide — Intensive Tutoring | Simple Tuition",
+    title: "SACE Classes & Crash Courses Adelaide | Simple Tuition",
     description:
       "Join small group subject classes and intensive crash courses in Adelaide. Expert instruction in SACE subjects with flexible scheduling.",
     images: ["/images/banner.webp"],

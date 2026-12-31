@@ -13,8 +13,12 @@ const BASE_URL =
 type BlogPost = {
   slug: string;
   title: string;
+  /** Shorter <title> for search results; the H1 keeps the full title. */
+  seoTitle?: string;
   excerpt: string;
   date: string;
+  /** Last content change (not style-only edits). Defaults to `date`. */
+  dateModified?: string;
   readingTime: string;
   category: string;
   active: boolean;
@@ -42,7 +46,7 @@ export async function generateMetadata({
   if (!post) return {};
 
   return {
-    title: post.title,
+    title: post.seoTitle ?? post.title,
     description: post.excerpt,
     alternates: {
       canonical: `/guides/${post.slug}`,
@@ -108,7 +112,13 @@ export default async function BlogArticlePage({ params }: PageProps) {
     "@type": "Article",
     headline: post.title,
     description: post.excerpt,
+    image: [`${BASE_URL}/images/banner.webp`],
     datePublished: post.date,
+    dateModified: post.dateModified ?? post.date,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${BASE_URL}/guides/${post.slug}`,
+    },
     author: {
       "@type": "Organization",
       name: "Simple Tuition",

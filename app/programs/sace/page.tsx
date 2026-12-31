@@ -11,14 +11,14 @@ const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://simpletuition.com.au";
 
 export const metadata: Metadata = {
-  title: "SACE Tutoring Adelaide |Tutoring for Year 11–12 students",
+  title: "SACE Tutoring Adelaide for Year 11–12",
   description:
     "Maximise your ATAR with Adelaide's top-performing SACE tutors. Expert support in Maths Methods, Chemistry, Physics, English & more. Enquire today.",
   alternates: {
     canonical: "/programs/sace",
   },
   openGraph: {
-    title: "SACE Tutoring Adelaide |Tutoring for Year 11–12 students",
+    title: "SACE Tutoring Adelaide for Year 11–12 | Simple Tuition",
     description:
       "Maximise your ATAR with Adelaide's top-performing SACE tutors. Expert support in Maths Methods, Chemistry, Physics, English & more.",
     url: `${BASE_URL}/programs/sace`,
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SACE Tutoring Adelaide |Tutoring for Year 11–12 students",
+    title: "SACE Tutoring Adelaide for Year 11–12 | Simple Tuition",
     description:
       "Maximise your ATAR with Adelaide's top-performing SACE tutors. Expert support in Maths Methods, Chemistry, Physics, English & more.",
     images: ["/images/banner.webp"],
