@@ -81,6 +81,10 @@
     "eyebrow": "服务流程",
     "title": "简单且有效的流程",
     "subtitle": "帮助学生保持进度，让家长随时了解情况。",
+    "guideLead": "计划报考医学？",
+    "guideLink": "阅读我们的澳大利亚医学院申请指南",
+    "guideOr": "或浏览",
+    "guidesAll": "全部指南",
     "steps": [
       { "step": "01", "title": "告诉我们您的需求", "copy": "分享您的年级、科目、目标和时间安排——我们会处理好一切。" },
       { "step": "02", "title": "认识您的导师", "copy": "我们根据科目需求、学习风格和时间安排为您匹配最合适的导师。" },
@@ -88,7 +92,7 @@
     ]
   },
   "enquireSection": { "eyebrow": "立即咨询", "title": "告诉我们您孩子的需求", "subtitle": "我们将回复推荐的导师及可用时间。", "contactLinePrefix": "如有一般咨询，请发送邮件至", "loading": "正在加载咨询表格..." },
-  "footer": { "rights": "版权所有。", "privacy": "隐私政策", "terms": "服务条款" },
+  "footer": { "rights": "版权所有。", "programs": "课程项目", "guides": "指南", "privacy": "隐私政策", "terms": "服务条款" },
   "form": {
     "howCanWeHelp": "我们能为您做什么？",
     "typeStudent": "我在寻找导师",
@@ -145,11 +149,11 @@
     }
   },
   "interview": {
-    "eyebrow": "2026 面试项目",
+    "eyebrow": "面试项目",
     "title": "你的 ATAR 和 UCAT",
     "titleLine2": "不必完美。",
     "titleAccent": "但你的面试必须出色。",
-    "subhead": "为期四天的医学与牙医面试集训 —— 📅 2026 年 10 月 6–9 日 · 📍 Google Meet 线上进行，与真实面试一致。",
+    "subhead": "为期四天的医学与牙医面试集训 | 📍 Google Meet 线上进行，与真实面试一致 | 下一期日期即将公布",
     "offersTitle": "想象某天早上醒来，看到的是这些。",
     "offersSubtitle": "接下来你要做的，只是决定接受哪一个。",
     "offersCaption": "",
@@ -173,11 +177,11 @@
     ],
     "coversTitle": "本周内容",
     "coversLead": "一周内四场线上直播课程。",
-    "pricingTitle": "价格",
-    "priceName": "面试集训营",
+    "pricingTitle": "下一期",
+    "priceName": "Simple Tuition 面试集训营",
     "priceAmount": "$399",
-    "priceIncludes": "4 场直播课程、模拟 MMI 站点、小组反馈、课程录像。",
-    "formTitle": "锁定你的名额",
+    "priceIncludes": "2026 年 10 月那一期包含 4 场直播课程、模拟 MMI 站点、小组反馈和课程录像。",
+    "formTitle": "开放报名时通知我",
     "fullName": "姓名*",
     "email": "邮箱*",
     "phone": "电话*",
@@ -185,16 +189,22 @@
     "programMedicine": "医学",
     "programDentistry": "牙医",
     "programBoth": "两者皆报",
-    "consent": "我了解所有付款为最终付款，报名后不予退款。",
-    "closingCta": "锁定我的名额",
+    "consent": "我同意 Simple Tuition 就下一期课程与我联系，并同意",
+    "closingCta": "加入候补名单",
+    "consentLinkText": "隐私政策",
+    "joining": "正在提交…",
+    "waitlistTitle": "加入下一期候补名单",
+    "waitlistBody": "2026 年 10 月的课程已经结束。留下你的联系方式，下一期日期确定后我们会第一时间邮件通知你。加入免费，无需任何承诺。",
+    "waitlistSuccessTitle": "你已加入候补名单。",
+    "waitlistSuccessBody": "下一期日期确定后，我们会第一时间邮件通知你。",
     "redirecting": "正在跳转至安全支付页面…",
     "errorRequired": "请填写所有必填项并同意相关条款。",
     "errorGeneric": "出了点问题，请稍后重试。",
     "cancelled": "支付已取消 —— 你的名额尚未锁定。",
     "securedByStripe": "支付由 Stripe 安全处理。",
-    "contactPrefix": "不确定是否适合，或担心日期冲突？请邮件联系",
+    "contactPrefix": "对课程有疑问？请邮件联系",
     "contactEmail": "admin@simpletuition.com.au",
-    "contactSuffix": "我们会在你报名前答复。",
+    "contactSuffix": "我们会尽快回复你。",
     "successTitle": "报名成功。",
     "successBody": "确认邮件即将发送。我们会在 10 月 6 日前发送 Google Meet 链接。到时见！",
     "coversHeadSession": "课程",
@@ -202,7 +212,7 @@
     "coversSessions": [
       {
         "label": "第 1 场",
-        "date": "10 月 6 日（周二）",
+        "date": "",
         "title": "多站迷你面试（MMI）简介",
         "copy": [
           "MMI 是什么、医学院为什么采用它，以及考官究竟在留意什么",
@@ -211,7 +221,7 @@
       },
       {
         "label": "第 2 场",
-        "date": "10 月 7 日（周三）",
+        "date": "",
         "title": "个人站",
         "copy": [
           "为什么选择医学或牙医，以及你曾考虑过的其他职业",
@@ -223,7 +233,7 @@
       },
       {
         "label": "第 3 场",
-        "date": "10 月 8 日（周四）",
+        "date": "",
         "title": "涵盖所有考站类型",
         "copy": [
           "伦理站：两种责任互相冲突，没有干净的标准答案",
@@ -235,7 +245,7 @@
       },
       {
         "label": "第 4 场",
-        "date": "10 月 9 日（周五）",
+        "date": "",
         "title": "模拟面试",
         "copy": [
           "完整的模拟 MMI 考站循环，按真实计时与压力进行——尽可能贴近真实面试",
