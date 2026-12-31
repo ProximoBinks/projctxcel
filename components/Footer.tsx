@@ -17,7 +17,9 @@ export default function Footer() {
           © {new Date().getFullYear()} Simple Tuition. {t("footer.rights")}
         </p>
         <div className="flex items-center justify-between xl:justify-start xl:gap-8">
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link href="/programs" prefetch={false}>{t("footer.programs")}</Link>
+            <Link href="/guides" prefetch={false}>{t("footer.guides")}</Link>
             <Link href="/privacy" prefetch={false}>{t("footer.privacy")}</Link>
             <Link href="/terms" prefetch={false}>{t("footer.terms")}</Link>
           </div>

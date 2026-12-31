@@ -58,6 +58,10 @@
     "eyebrow": "How it works",
     "title": "A simple, proven process",
     "subtitle": "Designed to keep students on track and parents informed.",
+    "guideLead": "Planning for medicine?",
+    "guideLink": "Read our guide to getting into medicine in Australia",
+    "guideOr": "or browse",
+    "guidesAll": "all guides",
     "steps": [
       { "step": "01", "title": "Tell us what you need", "copy": "Share your year level, subjects, goals, and availability, and we'll take it from there." },
       { "step": "02", "title": "Meet your tutor", "copy": "We connect you with a tutor who fits your subject needs, learning style, and schedule." },
@@ -71,7 +75,7 @@
     "contactLinePrefix": "For general enquiries, please email us at",
     "loading": "Loading enquiry form..."
   },
-  "footer": { "rights": "All rights reserved.", "privacy": "Privacy", "terms": "Terms" },
+  "footer": { "rights": "All rights reserved.", "programs": "Programs", "guides": "Guides", "privacy": "Privacy", "terms": "Terms" },
   "form": {
     "howCanWeHelp": "How can we help you today?",
     "typeStudent": "I am looking for a tutor",

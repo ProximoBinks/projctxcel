@@ -879,6 +879,23 @@ export default function HomePage() {
               </MotionInView>
             ))}
           </div>
+          <p className="mt-10 text-sm text-slate-600">
+            {t("howItWorks.guideLead")}{" "}
+            <Link
+              href="/guides/how-to-get-into-medicine"
+              className="font-semibold text-blue-700 underline decoration-current/30 underline-offset-2 hover:decoration-current"
+            >
+              {t("howItWorks.guideLink")}
+            </Link>{" "}
+            {t("howItWorks.guideOr")}{" "}
+            <Link
+              href="/guides"
+              className="font-semibold text-blue-700 underline decoration-current/30 underline-offset-2 hover:decoration-current"
+            >
+              {t("howItWorks.guidesAll")}
+            </Link>
+            .
+          </p>
         </Section>
 
         <Section

@@ -25,9 +25,9 @@ export default function BlogCard({
       <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600">
         {category}
       </span>
-      <h2 className="mt-4 text-lg font-semibold text-slate-950 group-hover:text-blue-600 transition-colors">
+      <h3 className="mt-4 text-lg font-semibold text-slate-950 group-hover:text-blue-600 transition-colors">
         {title}
-      </h2>
+      </h3>
       <p className="mt-2 text-sm leading-relaxed text-slate-600 line-clamp-3">
         {excerpt}
       </p>

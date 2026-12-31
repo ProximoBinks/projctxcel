@@ -3,6 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "../../../components/JsonLd";
 import Header from "../../../components/Header";
 import Footer from "../../../components/Footer";
+import RelatedGuides from "../../../components/RelatedGuides";
 
 /* ── SEO Metadata ──────────────────────────────────────────── */
 
@@ -154,7 +155,9 @@ export default function AccelerateProgramPage() {
             </li>
             <li aria-hidden="true">/</li>
             <li>
-              <span className="text-slate-600">Programs</span>
+              <Link href="/programs" className="hover:text-blue-600">
+                Programs
+              </Link>
             </li>
             <li aria-hidden="true">/</li>
             <li className="font-semibold text-slate-700">Accelerate Program</li>
@@ -285,6 +288,8 @@ export default function AccelerateProgramPage() {
               </div>
             </div>
           </section>
+
+          <RelatedGuides categories={["Year 4–10", "Study"]} />
 
           {/* FAQ */}
           <section className="border-t border-slate-100 py-16">
