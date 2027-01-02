@@ -250,16 +250,19 @@ export function HeroCareerProvider({
   // the moment the film moves, not from when the word appeared: the opening film
   // can take seconds to get going (its file and WebGL wait for the page to load),
   // and counting from the word cut it off part-way, straight into the next film.
-  const [started, setStarted] = useState(-1);
-  const filmStarted = useCallback((i: number) => setStarted(i), []);
+  // A new object on every start, so a film that starts after the wait below has
+  // given up (Safari falling back from the AV1 file can take 10s on a first visit)
+  // still restarts the count and plays out in full.
+  const [started, setStarted] = useState<{ index: number }>({ index: -1 });
+  const filmStarted = useCallback((i: number) => setStarted({ index: i }), []);
   // The opening word is in the server's HTML and stays put until the page loads.
   const loaded = useAfterLoad();
 
   useEffect(() => {
     if (count <= 1 || !loaded) return;
     const film = HERO_FILMS[index];
-    if (film && started !== index) {
-      const waitId = window.setTimeout(() => setStarted(index), FILM_START_WAIT_MS);
+    if (film && started.index !== index) {
+      const waitId = window.setTimeout(() => setStarted({ index }), FILM_START_WAIT_MS);
       return () => window.clearTimeout(waitId);
     }
     let swapId: number | undefined;
