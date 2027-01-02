@@ -39,6 +39,13 @@ const securityHeaders = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactCompiler: true,
+  experimental: {
+    // Netlify restores .next/cache between builds, and Turbopack's on-disk build
+    // cache then served a stale styles/globals.css: the 31 Dec deploy went out
+    // without --u, --page-gutter or the canvas colour, which collapsed the
+    // desktop hero and header. Build from scratch every time.
+    turbopackFileSystemCacheForBuild: false,
+  },
   poweredByHeader: false,
   outputFileTracingIncludes: { "/api/admin/email": ["./emails/*.html"] },
   images: {
