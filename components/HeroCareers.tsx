@@ -4,6 +4,7 @@ import {
   createContext,
   type CSSProperties,
   type ReactNode,
+  useCallback,
   useContext,
   useEffect,
   useLayoutEffect,
@@ -186,7 +187,18 @@ const HERO_FILMS: readonly (HeroFilm | null)[] = [
   },
 ];
 
-const HeroCareerContext = createContext({ index: 0, visible: true });
+const HeroCareerContext = createContext<{
+  index: number;
+  visible: boolean;
+  /** The film for word `index` has started moving (or stands still for good). */
+  filmStarted: (index: number) => void;
+}>({ index: 0, visible: true, filmStarted: () => {} });
+
+/**
+ * How long a word waits for its film to start before it counts from then anyway:
+ * a phone in low power mode never plays it, and the words should still turn over.
+ */
+const FILM_START_WAIT_MS = 4000;
 
 /**
  * True once the window has loaded and the browser has then gone idle. The films,
@@ -234,11 +246,22 @@ export function HeroCareerProvider({
 }) {
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(true);
+  // Which word's film has started. A word holds for its film's full length from
+  // the moment the film moves, not from when the word appeared: the opening film
+  // can take seconds to get going (its file and WebGL wait for the page to load),
+  // and counting from the word cut it off part-way, straight into the next film.
+  const [started, setStarted] = useState(-1);
+  const filmStarted = useCallback((i: number) => setStarted(i), []);
   // The opening word is in the server's HTML and stays put until the page loads.
   const loaded = useAfterLoad();
 
   useEffect(() => {
     if (count <= 1 || !loaded) return;
+    const film = HERO_FILMS[index];
+    if (film && started !== index) {
+      const waitId = window.setTimeout(() => setStarted(index), FILM_START_WAIT_MS);
+      return () => window.clearTimeout(waitId);
+    }
     let swapId: number | undefined;
     const holdId = window.setTimeout(() => {
       setVisible(false);
@@ -246,15 +269,15 @@ export function HeroCareerProvider({
         setIndex((i) => (i + 1) % count);
         setVisible(true);
       }, SWAP_MS);
-    }, HERO_FILMS[index]?.durationMs ?? CAREER_ROTATE_MS);
+    }, film?.durationMs ?? CAREER_ROTATE_MS);
     return () => {
       window.clearTimeout(holdId);
       window.clearTimeout(swapId);
     };
-  }, [count, index, loaded]);
+  }, [count, index, loaded, started]);
 
   return (
-    <HeroCareerContext.Provider value={{ index, visible }}>
+    <HeroCareerContext.Provider value={{ index, visible, filmStarted }}>
       {children}
     </HeroCareerContext.Provider>
   );
@@ -290,7 +313,7 @@ export function HeroFilms() {
     () => true,
     () => false,
   );
-  const { index, visible } = useHeroCareer();
+  const { index, visible, filmStarted } = useHeroCareer();
   const loaded = useAfterLoad();
   return (
     <div
@@ -303,6 +326,7 @@ export function HeroFilms() {
             key={film.src}
             film={film}
             active={visible && i === index}
+            onStart={() => filmStarted(i)}
             loaded={loaded}
             // Fetched one word ahead, not all at once, and only after load.
             near={i === index || (loaded && i === (index + 1) % HERO_FILMS.length)}
@@ -428,11 +452,14 @@ const CRUMBLE_PX = 90;
 function Film({
   film,
   active,
+  onStart,
   loaded,
   near,
 }: {
   film: HeroFilm;
   active: boolean;
+  /** Called once the film is moving, so its word holds for the film's length from then. */
+  onStart: () => void;
   loaded: boolean;
   near: boolean;
 }) {
@@ -462,12 +489,24 @@ function Film({
 
   // Waits for the canvas, so the film moves off from the still without a jump.
   const ready = dissolve !== undefined;
+  const onStartRef = useRef(onStart);
+  useEffect(() => {
+    onStartRef.current = onStart;
+  });
   useEffect(() => {
     const video = videoRef.current;
     if (!video || !active || !ready) return;
     video.currentTime = 0;
-    // With reduced motion the first frame stands in for the film.
-    if (!reducedMotion) video.play().catch(() => {});
+    // With reduced motion the first frame stands in for the film, so its word
+    // can count from now. Otherwise from the first frame that actually moves.
+    if (reducedMotion) {
+      onStartRef.current();
+      return;
+    }
+    const started = () => onStartRef.current();
+    video.addEventListener("playing", started, { once: true });
+    video.play().catch(() => {});
+    return () => video.removeEventListener("playing", started);
   }, [active, ready, reducedMotion]);
 
   // Placed before it fades in, and again whenever the copy could have moved.
