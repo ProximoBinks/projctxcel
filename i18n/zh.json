@@ -5,8 +5,7 @@
     "testimonials": "学生反馈",
     "howItWorks": "服务流程",
     "enquire": "立即咨询",
-    "backToSite": "返回主页",
-    "blog": "指南"
+    "backToSite": "返回主页"
   },
   "hero": {
     "eyebrow": "Years 4-12 私人辅导",
@@ -81,10 +80,6 @@
     "eyebrow": "服务流程",
     "title": "简单且有效的流程",
     "subtitle": "帮助学生保持进度，让家长随时了解情况。",
-    "guideLead": "计划报考医学？",
-    "guideLink": "阅读我们的澳大利亚医学院申请指南",
-    "guideOr": "或浏览",
-    "guidesAll": "全部指南",
     "steps": [
       { "step": "01", "title": "告诉我们您的需求", "copy": "分享您的年级、科目、目标和时间安排——我们会处理好一切。" },
       { "step": "02", "title": "认识您的导师", "copy": "我们根据科目需求、学习风格和时间安排为您匹配最合适的导师。" },
