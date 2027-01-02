@@ -58,8 +58,8 @@ assert.ok(
   "meaningful offer images need descriptive alt text",
 );
 assert.ok(
-  interviewHtml.includes('href="/programs/medicine"') &&
-    interviewHtml.includes('href="/programs/ucat"'),
+  interviewHtml.includes('href="/medicine"') &&
+    interviewHtml.includes('href="/ucat"'),
   "/interview must link to relevant Medicine and UCAT pages",
 );
 

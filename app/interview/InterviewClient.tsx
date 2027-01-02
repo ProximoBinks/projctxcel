@@ -70,8 +70,8 @@ const OFFER_IMAGES: OfferImage[] = [
 type Program = "medicine" | "dentistry" | "both";
 
 const FAQ_INTERNAL_LINKS = [
-  { phrase: "medical and dental schools", href: "/programs/medicine" },
-  { phrase: "UCAT", href: "/programs/ucat" },
+  { phrase: "medical and dental schools", href: "/medicine" },
+  { phrase: "UCAT", href: "/ucat" },
 ];
 
 function renderFaqAnswer(text: string) {

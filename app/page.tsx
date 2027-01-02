@@ -12,34 +12,34 @@ export const metadata: Metadata = {
 // program pages; there are no prices because pricing is by enquiry.
 const services = [
   {
-    path: "/programs/accelerate",
+    path: "/accelerate",
     name: "Year 4–10 Acceleration",
     description:
       "One-on-one tutoring for Year 4–10 students that builds strong foundations across core subjects.",
     audience: "Year 4–10 students and parents",
   },
   {
-    path: "/programs/sace",
+    path: "/sace",
     name: "SACE Program",
     description:
       "One-on-one tutoring for Year 11–12 students across SACE subjects, focused on maximising ATAR results.",
     audience: "Year 11–12 students and parents",
   },
   {
-    path: "/programs/medicine",
+    path: "/medicine",
     name: "Medicine Pathway (UCAT & Interview Program)",
     description:
       "One-on-one UCAT preparation and medicine interview coaching from tutors who are current medical students.",
     audience: "Students applying for medicine and dentistry",
   },
   {
-    path: "/programs/classes",
+    path: "/classes",
     name: "Subject Classes + Crash Courses",
     description: "Small group SACE subject classes and intensive crash courses.",
     audience: "Year 11–12 students",
   },
   {
-    path: "/programs/ucat",
+    path: "/ucat",
     name: "Meducate UCAT Program",
     description: "Weekly small group UCAT classes covering every subtest.",
     audience: "Year 11–12 students preparing for the UCAT",

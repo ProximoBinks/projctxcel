@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { JsonLd } from "../../../components/JsonLd";
-import Header from "../../../components/Header";
-import Footer from "../../../components/Footer";
-import RelatedGuides from "../../../components/RelatedGuides";
+import { JsonLd } from "../../components/JsonLd";
+import Header from "../../components/Header";
+import Footer from "../../components/Footer";
+import RelatedGuides from "../../components/RelatedGuides";
 
 /* ── SEO Metadata ──────────────────────────────────────────── */
 
@@ -11,32 +11,32 @@ const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://simpletuition.com.au";
 
 export const metadata: Metadata = {
-  title: "SACE Classes & Crash Courses Adelaide",
+  title: "Year 4–10 Tutoring in Adelaide",
   description:
-    "Join small group subject classes and intensive crash courses in Adelaide. Expert instruction in SACE subjects with flexible scheduling. Enquire today.",
+    "Personalised tuition in Adelaide for Year 4-10 students. Build confidence in maths, science, and English with top-achieving tutors. Enquire today.",
   alternates: {
-    canonical: "/programs/classes",
+    canonical: "/accelerate",
   },
   openGraph: {
-    title: "SACE Classes & Crash Courses Adelaide | Simple Tuition",
+    title: "Year 4–10 Tutoring in Adelaide | Simple Tuition",
     description:
-      "Join small group subject classes and intensive crash courses in Adelaide. Expert instruction in SACE subjects with flexible scheduling.",
-    url: `${BASE_URL}/programs/classes`,
+      "Personalised tuition in Adelaide for Year 4-10 students. Build confidence in maths, science, and English with top-achieving tutors.",
+    url: `${BASE_URL}/accelerate`,
     type: "website",
     images: [
       {
         url: "/images/banner.webp",
         width: 1200,
         height: 630,
-        alt: "Simple Tuition — Subject Classes & Crash Courses in Adelaide",
+        alt: "Simple Tuition — Year 4–10 Tutoring in Adelaide",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SACE Classes & Crash Courses Adelaide | Simple Tuition",
+    title: "Year 4–10 Tutoring in Adelaide | Simple Tuition",
     description:
-      "Join small group subject classes and intensive crash courses in Adelaide. Expert instruction in SACE subjects with flexible scheduling.",
+      "Personalised tuition in Adelaide for Year 4-10 students. Build confidence in maths, science, and English with top-achieving tutors.",
     images: ["/images/banner.webp"],
   },
 };
@@ -46,9 +46,9 @@ export const metadata: Metadata = {
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Subject Classes & Crash Courses",
+  name: "Year 4–10 Acceleration Program",
   description:
-    "Small group subject classes and intensive crash courses for SACE students, offering structured learning with expert tutors.",
+    "Personalised tutoring for Year 4-10 students, building strong foundations in maths, English, and science.",
   provider: {
     "@type": "Organization",
     name: "Simple Tuition",
@@ -61,7 +61,7 @@ const serviceSchema = {
   serviceType: "Tutoring",
   audience: {
     "@type": "Audience",
-    audienceType: "Year 11–12 students",
+    audienceType: "Year 4–10 students and parents",
   },
 };
 
@@ -78,14 +78,8 @@ const breadcrumbSchema = {
     {
       "@type": "ListItem",
       position: 2,
-      name: "Programs",
-      item: `${BASE_URL}/programs`,
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
-      name: "Subject Classes",
-      item: `${BASE_URL}/programs/classes`,
+      name: "Accelerate Program",
+      item: `${BASE_URL}/accelerate`,
     },
   ],
 };
@@ -96,26 +90,42 @@ const faqSchema = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "What's the difference between classes and 1-on-1 tutoring?",
+      name: "When should my child start tutoring?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Subject classes are small group sessions (max. 8 students) following a structured curriculum, while 1-on-1 tutoring is fully personalised. Classes are more affordable and great for covering content systematically, while 1-on-1 is better for targeting specific weaknesses.",
+        text: "There's no single 'right' time — it depends on your child's needs. If they're struggling to keep up, feeling frustrated, or you want to accelerate their learning before high school, tutoring can help. Starting early builds habits and confidence that compound over time.",
       },
     },
     {
       "@type": "Question",
-      name: "Can I combine classes with 1-on-1 tutoring?",
+      name: "What subjects do you cover for Year 4–10?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Absolutely. Many students attend weekly classes for structured content coverage and supplement with occasional 1-on-1 sessions to work through specific challenges or prepare for assessments.",
+        text: "We cover maths, English, and science across all year levels from Year 4 to Year 10. Our tutors adapt to your child's curriculum and learning needs.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How often should my child have tutoring sessions?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Most students benefit from 1–2 sessions per week. The right frequency depends on your child's goals and how much support they need. Your tutor can recommend an approach after the first few sessions.",
       },
     },
   ],
 };
 
+/* ── Subjects ───────────────────────────────────────────────── */
+
+const YEAR_4_10_SUBJECTS = [
+  { name: "Maths", description: "Learn the foundations of algebra and problem-solving skills." },
+  { name: "English", description: "Learn the foundations of strong essay writing and critical reading." },
+  { name: "Science", description: "Learn the foundations of the 3 core sciences: biology, chemistry, and physics." },
+];
+
 /* ── Page Component ────────────────────────────────────────── */
 
-export default function ClassesPage() {
+export default function AccelerateProgramPage() {
   return (
     <>
       {/* Structured Data */}
@@ -138,13 +148,7 @@ export default function ClassesPage() {
               </Link>
             </li>
             <li aria-hidden="true">/</li>
-            <li>
-              <Link href="/programs" className="hover:text-blue-600">
-                Programs
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li className="font-semibold text-slate-700">Subject Classes</li>
+            <li className="font-semibold text-slate-700">Accelerate Program</li>
           </ol>
         </nav>
 
@@ -155,12 +159,12 @@ export default function ClassesPage() {
               Our services
             </p>
             <h1 className="mt-4 text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">
-              Subject Classes + Crash Courses
+              Year 4–10 Acceleration Program
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-slate-600">
-              Not everyone needs 1-on-1 tutoring. Our small group classes offer structured,
-              expert-led instruction at a lower cost — perfect for students who want consistent
-              support throughout the year or intensive revision before exams.
+              The habits and confidence built in primary and middle school shape
+              everything that comes after. Our Year 4–10 Acceleration Program
+              gives students a structured edge and sets them up to excel academically in senior school.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link href="/enquire" className="btn btn-lg">
@@ -172,24 +176,24 @@ export default function ClassesPage() {
             </div>
           </section>
 
-          {/* Why Choose Classes */}
+          {/* Why Start Early */}
           <section className="border-t border-slate-100 py-16">
             <h2 className="text-3xl font-semibold text-slate-950">
-              Why choose group classes?
+              Why start tutoring early?
             </h2>
             <div className="mt-8 grid gap-6 md:grid-cols-3">
               {[
                 {
-                  title: "More affordable",
-                  copy: "Group classes cost less per hour than 1-on-1 tutoring while still providing expert instruction and personalised feedback.",
+                  title: "Build strong foundations",
+                  copy: "Core concepts in maths, English, and science build on each other. Their ability to learn carries through high school and beyond.",
                 },
                 {
-                  title: "Learn with peers",
-                  copy: "Studying alongside other motivated students creates accountability and exposes you to different perspectives and questions.",
+                  title: "Develop study habits",
+                  copy: "Students who learn how to learn and focus carry those habits into Year 11 and 12, when the stakes are highest.",
                 },
                 {
-                  title: "Structured curriculum",
-                  copy: "Classes follow a planned syllabus ensuring every key topic and niche concept is covered systematically.",
+                  title: "Grow confidence",
+                  copy: "Studies consistently show a strong, positive link between confidence and academic performance. The more confident they are, the better they perform.",
                 },
               ].map((item) => (
                 <div
@@ -205,115 +209,80 @@ export default function ClassesPage() {
             </div>
           </section>
 
-          {/* Class Types */}
+          {/* What This Program Covers */}
           <section className="border-t border-slate-100 py-16">
             <h2 className="text-3xl font-semibold text-slate-950">
-              What we offer
+              What this program covers
             </h2>
             <p className="mt-4 text-base text-slate-600">
-              Different formats to suit different needs throughout the year.
+              Pre-SACE tutoring for the South Australian curriculum.
             </p>
             <div className="mt-8 grid gap-6 md:grid-cols-3">
-              {/* Weekly Subject Classes */}
-              <div className="relative overflow-hidden rounded-2xl border border-slate-200/70 bg-white p-7 shadow-sm">
-                <div className="absolute right-5 top-5 text-6xl font-black leading-none text-slate-50 select-none">
-                  01
+              {YEAR_4_10_SUBJECTS.map((subject) => (
+                <div
+                  key={subject.name}
+                  className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm"
+                >
+                  <h3 className="text-lg font-semibold text-slate-950">
+                    {subject.name}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{subject.description}</p>
                 </div>
-                <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600">
-                  Ongoing
-                </span>
-                <h3 className="mt-4 text-xl font-semibold text-slate-950">
-                  Weekly Subject Classes
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                  Regular small-group sessions following the SACE curriculum throughout the term — ideal for students who want consistent, structured support.
-                </p>
-              </div>
-
-              {/* Holiday Crash Courses */}
-              <div className="relative overflow-hidden rounded-2xl border border-slate-200/70 bg-white p-7 shadow-sm">
-                <div className="absolute right-5 top-5 text-6xl font-black leading-none text-slate-50 select-none">
-                  02
-                </div>
-                <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600">
-                  Intensive
-                </span>
-                <h3 className="mt-4 text-xl font-semibold text-slate-950">
-                  Holiday Crash Courses
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                  Intensive multi-day courses during school holidays to cover key topics quickly. Use these to catch up or getting ahead before term resumes.
-                </p>
-              </div>
-
-              {/* Exam Revision Sessions */}
-              <div className="relative overflow-hidden rounded-2xl border border-slate-200/70 bg-white p-7 shadow-sm">
-                <div className="absolute right-5 top-5 text-6xl font-black leading-none text-slate-50 select-none">
-                  03
-                </div>
-                <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600">
-                  Exam prep
-                </span>
-                <h3 className="mt-4 text-xl font-semibold text-slate-950">
-                  Exam Revision Sessions
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                  Focused revision and timed practice in the weeks leading up to exams. Consolidate content and sharpen exam technique under real exam conditions.
-                </p>
-              </div>
+              ))}
             </div>
           </section>
 
-          {/* How It Works */}
+          {/* Our Approach */}
           <section className="border-t border-slate-100 py-16">
             <h2 className="text-3xl font-semibold text-slate-950">
-              How our classes work
+              Our approach to younger students
             </h2>
             <div className="mt-8 grid gap-6 lg:grid-cols-2">
               <div className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
                 <h3 className="text-lg font-semibold text-slate-950">
-                  Small groups only
+                  Relatable, patient tutors
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                  Classes are capped at 8 students to ensure everyone gets attention.
-                  This enables students to interact and received personalised feedback.
+                  Our tutors aren&apos;t just academically strong. They&apos;ve been through the same systems and are relatable,
+                  patient, and trained to work with younger students.
                 </p>
               </div>
               <div className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
                 <h3 className="text-lg font-semibold text-slate-950">
-                  Expert tutors
+                  WWCC verified
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                  Classes are led by the same top-achieving tutors.
-                  You get quality teaching at a more accessible price point.
+                  Every tutor holds a current Working with Children Check. We take
+                  trust seriously — because the best academic outcomes come from
+                  relationships built on confidence and consistency.
                 </p>
               </div>
               <div className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
                 <h3 className="text-lg font-semibold text-slate-950">
-                  Structured content
+                  Tailored plans
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                  Each class follows a planned curriculum aligned with SACE.
-                  You&apos;ll cover theory, worked examples, and practice problems.
+                  Our tutors adapt their teaching style to each student&apos;s needs and build tailored plans to support the best possible outcome.
                 </p>
               </div>
               <div className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
                 <h3 className="text-lg font-semibold text-slate-950">
-                  Resources included
+                  Parent updates
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                  Students receive notes, practice questions, and exemplar assignments to help them secure that A+ throughout the year
+                  Parents receive regular updates on how things are tracking. You&apos;ll
+                  always know where your child stands and what they&apos;re working on.
                 </p>
               </div>
             </div>
           </section>
 
-          <RelatedGuides categories={["SACE", "Study"]} />
+          <RelatedGuides categories={["Year 4–10", "Study"]} />
 
           {/* FAQ */}
           <section className="border-t border-slate-100 py-16">
             <h2 className="text-3xl font-semibold text-slate-950">
-              Frequently asked questions
+              FAQs for parents
             </h2>
             <div className="mt-8 space-y-6">
               {(
@@ -341,13 +310,12 @@ export default function ClassesPage() {
           {/* CTA */}
           <section className="border-t border-slate-100 py-16 text-center">
             <h2 className="text-3xl font-semibold text-slate-950">
-              Interested in joining a class?
+              Ready to get started?
             </h2>
             <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-slate-600">
-              Tell us which subjects you&apos;re interested in. We&apos;ll let you know
-              current availability and upcoming class schedules.
+              Tell us your child&apos;s year level, subjects, and goals. We&apos;ll match a tutor with you within 1 business day.
             </p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-2 flex flex-wrap items-center justify-center gap-4">
               <Link href="/enquire" className="btn btn-lg">
                 Enquire now
               </Link>

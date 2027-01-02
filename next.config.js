@@ -53,6 +53,14 @@ const nextConfig = {
     // be kept for a month.
     minimumCacheTTL: 2678400,
   },
+  // The /programs overview page was removed (the header menu lists every
+  // program) and the program pages moved from /programs/<name> to /<name>.
+  async redirects() {
+    return [
+      { source: "/programs", destination: "/", permanent: true },
+      { source: "/programs/:slug", destination: "/:slug", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

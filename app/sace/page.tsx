@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { JsonLd } from "../../../components/JsonLd";
-import Header from "../../../components/Header";
-import Footer from "../../../components/Footer";
-import RelatedGuides from "../../../components/RelatedGuides";
+import { JsonLd } from "../../components/JsonLd";
+import Header from "../../components/Header";
+import Footer from "../../components/Footer";
+import RelatedGuides from "../../components/RelatedGuides";
 
 /* ── SEO Metadata ──────────────────────────────────────────── */
 
@@ -15,13 +15,13 @@ export const metadata: Metadata = {
   description:
     "Maximise your ATAR with Adelaide's top-performing SACE tutors. Expert support in Maths Methods, Chemistry, Physics, English & more. Enquire today.",
   alternates: {
-    canonical: "/programs/sace",
+    canonical: "/sace",
   },
   openGraph: {
     title: "SACE Tutoring Adelaide for Year 11–12 | Simple Tuition",
     description:
       "Maximise your ATAR with Adelaide's top-performing SACE tutors. Expert support in Maths Methods, Chemistry, Physics, English & more.",
-    url: `${BASE_URL}/programs/sace`,
+    url: `${BASE_URL}/sace`,
     type: "website",
     images: [
       {
@@ -78,14 +78,8 @@ const breadcrumbSchema = {
     {
       "@type": "ListItem",
       position: 2,
-      name: "Programs",
-      item: `${BASE_URL}/programs`,
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
       name: "SACE Program",
-      item: `${BASE_URL}/programs/sace`,
+      item: `${BASE_URL}/sace`,
     },
   ],
 };
@@ -184,12 +178,6 @@ export default function SACEProgramPage() {
             <li>
               <Link href="/" className="hover:text-blue-600">
                 Home
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li>
-              <Link href="/programs" className="hover:text-blue-600">
-                Programs
               </Link>
             </li>
             <li aria-hidden="true">/</li>

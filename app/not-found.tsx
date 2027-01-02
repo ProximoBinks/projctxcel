@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 
 const links = [
   { href: "/", label: "Home" },
-  { href: "/programs/sace", label: "SACE Program" },
-  { href: "/programs/medicine", label: "Medicine Pathway" },
+  { href: "/sace", label: "SACE Program" },
+  { href: "/medicine", label: "Medicine Pathway" },
   { href: "/guides", label: "Guides" },
   { href: "/enquire", label: "Enquire" },
 ];

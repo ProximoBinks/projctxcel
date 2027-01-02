@@ -46,7 +46,7 @@ const serviceIcons: readonly ProgramIcon[] = [
   OpenBookIcon,
   StethoscopeIcon,
 ];
-const serviceLinks = ["/programs/accelerate", "/programs/sace", "/programs/medicine"];
+const serviceLinks = ["/accelerate", "/sace", "/medicine"];
 // Cards with a still from the hero films use it in place of the line icon.
 const serviceImages: readonly (string | null)[] = [
   "/images/programs/pen-ruler-clean.jpg",
@@ -89,7 +89,7 @@ const groupIcons: readonly ProgramIcon[] = [
 // text out of `services.savedGroupItems` in both translations, and use
 // ConversationIcon, "/interview", "/images/programs/chairs-v2.jpg", an image width
 // of "40%" and a text width of "76%" here, plus ChatsCircle in Header's groupMenu.
-const groupLinks = ["/programs/classes", "/programs/ucat", "/programs/classes#crash-courses"];
+const groupLinks = ["/classes", "/ucat", "/classes#crash-courses"];
 const groupImages: readonly (string | null)[] = [
   "/images/programs/whiteboard-v9.jpg",
   "/images/programs/computer-v6.jpg",
@@ -595,7 +595,7 @@ export default function HomePage() {
                       delay={index * 0.08}
                     >
                       <Link
-                        href={serviceLinks[index] ?? "/programs"}
+                        href={serviceLinks[index] ?? "/enquire"}
                         prefetch={false}
                         className="block h-full rounded-[1.4rem] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                       >
@@ -667,7 +667,7 @@ export default function HomePage() {
                       delay={index * 0.08}
                     >
                       <Link
-                        href={groupLinks[index] ?? "/programs"}
+                        href={groupLinks[index] ?? "/enquire"}
                         prefetch={false}
                         className="block h-full rounded-[1.4rem] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                       >

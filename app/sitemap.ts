@@ -32,13 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
-      url: `${SITE_URL}/programs`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/programs/sace`,
+      url: `${SITE_URL}/sace`,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.9,
@@ -63,25 +57,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
 
     {
-      url: `${SITE_URL}/programs/accelerate`,
+      url: `${SITE_URL}/accelerate`,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
-      url: `${SITE_URL}/programs/medicine`,
+      url: `${SITE_URL}/medicine`,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
-      url: `${SITE_URL}/programs/ucat`,
+      url: `${SITE_URL}/ucat`,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
-      url: `${SITE_URL}/programs/classes`,
+      url: `${SITE_URL}/classes`,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.9,

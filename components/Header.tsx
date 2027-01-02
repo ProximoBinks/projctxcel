@@ -20,14 +20,14 @@ import { smoothScrollToElement, smoothScrollToTop } from "../lib/smoothScroll";
 // Same programs, icons and links as the homepage service cards, so the
 // dropdown and the cards never disagree.
 const oneOnOneMenu: readonly { href: string; icon: PhosphorIcon }[] = [
-  { href: "/programs/accelerate", icon: ChartLineUp },
-  { href: "/programs/sace", icon: BookOpenText },
-  { href: "/programs/medicine", icon: Stethoscope },
+  { href: "/accelerate", icon: ChartLineUp },
+  { href: "/sace", icon: BookOpenText },
+  { href: "/medicine", icon: Stethoscope },
 ];
 const groupMenu: readonly { href: string; icon: PhosphorIcon }[] = [
-  { href: "/programs/classes", icon: ChalkboardTeacher },
-  { href: "/programs/ucat", icon: Desktop },
-  { href: "/programs/classes#crash-courses", icon: Timer },
+  { href: "/classes", icon: ChalkboardTeacher },
+  { href: "/ucat", icon: Desktop },
+  { href: "/classes#crash-courses", icon: Timer },
 ];
 
 export default function Header() {

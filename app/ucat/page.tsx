@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { JsonLd } from "../../../components/JsonLd";
-import Header from "../../../components/Header";
-import Footer from "../../../components/Footer";
-import RelatedGuides from "../../../components/RelatedGuides";
-import { getTutor, tutorStat } from "../../../lib/tutors";
+import { JsonLd } from "../../components/JsonLd";
+import Header from "../../components/Header";
+import Footer from "../../components/Footer";
+import RelatedGuides from "../../components/RelatedGuides";
+import { getTutor, tutorStat } from "../../lib/tutors";
 
 // Names, photos, roles, results and uni year come from data/tutors.json; only
 // the UCAT-specific blurb lives here.
@@ -30,13 +30,13 @@ export const metadata: Metadata = {
   description:
     "Maximise your UCAT score with Adelaide's top UCAT tutors. Expert preparation for all four UCAT subtests with proven strategies. Enquire today.",
   alternates: {
-    canonical: "/programs/ucat",
+    canonical: "/ucat",
   },
   openGraph: {
     title: "UCAT Tutoring & Preparation in Adelaide | Simple Tuition",
     description:
       "Maximise your UCAT score with Adelaide's top UCAT tutors. Expert preparation for all four UCAT subtests with proven strategies.",
-    url: `${BASE_URL}/programs/ucat`,
+    url: `${BASE_URL}/ucat`,
     type: "website",
     images: [
       {
@@ -93,14 +93,8 @@ const breadcrumbSchema = {
     {
       "@type": "ListItem",
       position: 2,
-      name: "Programs",
-      item: `${BASE_URL}/programs`,
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
       name: "UCAT Program",
-      item: `${BASE_URL}/programs/ucat`,
+      item: `${BASE_URL}/ucat`,
     },
   ],
 };
@@ -158,12 +152,6 @@ export default function UCATPage() {
             <li>
               <Link href="/" className="hover:text-blue-600">
                 Home
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li>
-              <Link href="/programs" className="hover:text-blue-600">
-                Programs
               </Link>
             </li>
             <li aria-hidden="true">/</li>

@@ -201,9 +201,6 @@ export default function BlogIndexPage() {
               <Link href="/enquire" className="btn btn-lg">
                 Enquire now
               </Link>
-              <Link href="/programs" className="btn-ghost">
-                See our programs
-              </Link>
             </div>
           </section>
         </main>

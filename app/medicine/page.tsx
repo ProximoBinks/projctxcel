@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { JsonLd } from "../../../components/JsonLd";
-import Header from "../../../components/Header";
-import Footer from "../../../components/Footer";
-import RelatedGuides from "../../../components/RelatedGuides";
+import { JsonLd } from "../../components/JsonLd";
+import Header from "../../components/Header";
+import Footer from "../../components/Footer";
+import RelatedGuides from "../../components/RelatedGuides";
 
 /* ── SEO Metadata ──────────────────────────────────────────── */
 
@@ -11,32 +11,32 @@ const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://simpletuition.com.au";
 
 export const metadata: Metadata = {
-  title: "Year 4–10 Tutoring in Adelaide",
+  title: "Medicine Pathway & UCAT Tutoring Adelaide",
   description:
-    "Personalised tuition in Adelaide for Year 4-10 students. Build confidence in maths, science, and English with top-achieving tutors. Enquire today.",
+    "Prepare for medical school with Adelaide's top medicine pathway tutors. Expert UCAT preparation, interview coaching, and private tuition in Adelaide. Enquire today.",
   alternates: {
-    canonical: "/programs/accelerate",
+    canonical: "/medicine",
   },
   openGraph: {
-    title: "Year 4–10 Tutoring in Adelaide | Simple Tuition",
+    title: "Medicine Pathway & UCAT Tutoring Adelaide | Simple Tuition",
     description:
-      "Personalised tuition in Adelaide for Year 4-10 students. Build confidence in maths, science, and English with top-achieving tutors.",
-    url: `${BASE_URL}/programs/accelerate`,
+      "Prepare for medical school with Adelaide's top medicine pathway tutors. Expert UCAT preparation, interview coaching, and private tuition in Adelaide.",
+    url: `${BASE_URL}/medicine`,
     type: "website",
     images: [
       {
         url: "/images/banner.webp",
         width: 1200,
         height: 630,
-        alt: "Simple Tuition — Year 4–10 Tutoring in Adelaide",
+        alt: "Simple Tuition — Medicine Pathway Tutoring in Adelaide",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Year 4–10 Tutoring in Adelaide | Simple Tuition",
+    title: "Medicine Pathway & UCAT Tutoring Adelaide | Simple Tuition",
     description:
-      "Personalised tuition in Adelaide for Year 4-10 students. Build confidence in maths, science, and English with top-achieving tutors.",
+      "Prepare for medical school with Adelaide's top medicine pathway tutors. Expert UCAT preparation, interview coaching, and private tuition in Adelaide.",
     images: ["/images/banner.webp"],
   },
 };
@@ -46,9 +46,9 @@ export const metadata: Metadata = {
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Year 4–10 Acceleration Program",
+  name: "Medicine Pathway Program",
   description:
-    "Personalised tutoring for Year 4-10 students, building strong foundations in maths, English, and science.",
+    "Comprehensive preparation for students aspiring to enter medical school, including UCAT prep, interview coaching, and prerequisite subject tutoring.",
   provider: {
     "@type": "Organization",
     name: "Simple Tuition",
@@ -61,7 +61,7 @@ const serviceSchema = {
   serviceType: "Tutoring",
   audience: {
     "@type": "Audience",
-    audienceType: "Year 4–10 students and parents",
+    audienceType: "Aspiring medical students and parents",
   },
 };
 
@@ -78,14 +78,8 @@ const breadcrumbSchema = {
     {
       "@type": "ListItem",
       position: 2,
-      name: "Programs",
-      item: `${BASE_URL}/programs`,
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
-      name: "Accelerate Program",
-      item: `${BASE_URL}/programs/accelerate`,
+      name: "Medicine Pathway",
+      item: `${BASE_URL}/medicine`,
     },
   ],
 };
@@ -96,42 +90,34 @@ const faqSchema = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "When should my child start tutoring?",
+      name: "When should I start preparing for medicine?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "There's no single 'right' time — it depends on your child's needs. If they're struggling to keep up, feeling frustrated, or you want to accelerate their learning before high school, tutoring can help. Starting early builds habits and confidence that compound over time.",
+        text: "Ideally, start in Year 10 or 11 to build strong foundations in prerequisite subjects. UCAT preparation typically begins a year to 6 months before the test, and interview prep should start once you receive an interview offer.",
       },
     },
     {
       "@type": "Question",
-      name: "What subjects do you cover for Year 4–10?",
+      name: "What ATAR do I need for medicine?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "We cover maths, English, and science across all year levels from Year 4 to Year 10. Our tutors adapt to your child's curriculum and learning needs.",
+        text: "Medical school entry is highly competitive. Most successful applicants have ATARs above 99.5, though requirements vary by university. A strong UCAT score and interview performance are equally important.",
       },
     },
     {
       "@type": "Question",
-      name: "How often should my child have tutoring sessions?",
+      name: "Do you offer interview preparation?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Most students benefit from 1–2 sessions per week. The right frequency depends on your child's goals and how much support they need. Your tutor can recommend an approach after the first few sessions.",
+        text: "Yes. We provide MMI (Multiple Mini Interview) preparation with mock interviews, feedback, and coaching on common scenarios. Our tutors help you develop confident, authentic responses.",
       },
     },
   ],
 };
 
-/* ── Subjects ───────────────────────────────────────────────── */
-
-const YEAR_4_10_SUBJECTS = [
-  { name: "Maths", description: "Learn the foundations of algebra and problem-solving skills." },
-  { name: "English", description: "Learn the foundations of strong essay writing and critical reading." },
-  { name: "Science", description: "Learn the foundations of the 3 core sciences: biology, chemistry, and physics." },
-];
-
 /* ── Page Component ────────────────────────────────────────── */
 
-export default function AccelerateProgramPage() {
+export default function MedicinePathwayPage() {
   return (
     <>
       {/* Structured Data */}
@@ -154,13 +140,7 @@ export default function AccelerateProgramPage() {
               </Link>
             </li>
             <li aria-hidden="true">/</li>
-            <li>
-              <Link href="/programs" className="hover:text-blue-600">
-                Programs
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li className="font-semibold text-slate-700">Accelerate Program</li>
+            <li className="font-semibold text-slate-700">Medicine Pathway</li>
           </ol>
         </nav>
 
@@ -171,12 +151,12 @@ export default function AccelerateProgramPage() {
               Our services
             </p>
             <h1 className="mt-4 text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">
-              Year 4–10 Acceleration Program
+              Medicine Pathway Program
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-slate-600">
-              The habits and confidence built in primary and middle school shape
-              everything that comes after. Our Year 4–10 Acceleration Program
-              gives students a structured edge and sets them up to excel academically in senior school.
+              Getting into medical school requires more than good grades. Our Medicine Pathway
+              program provides comprehensive support — from UCAT preparation to interview coaching —
+              guided by tutors who&apos;ve successfully navigated the journey themselves.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link href="/enquire" className="btn btn-lg">
@@ -188,24 +168,24 @@ export default function AccelerateProgramPage() {
             </div>
           </section>
 
-          {/* Why Start Early */}
+          {/* Why Choose Us */}
           <section className="border-t border-slate-100 py-16">
             <h2 className="text-3xl font-semibold text-slate-950">
-              Why start tutoring early?
+              Why choose Simple Tuition for medicine prep?
             </h2>
             <div className="mt-8 grid gap-6 md:grid-cols-3">
               {[
                 {
-                  title: "Build strong foundations",
-                  copy: "Core concepts in maths, English, and science build on each other. Their ability to learn carries through high school and beyond.",
+                  title: "Tutors in medical school",
+                  copy: "Our medicine pathway tutors are current medical students who have recently gone through the exact same process you're facing.",
                 },
                 {
-                  title: "Develop study habits",
-                  copy: "Students who learn how to learn and focus carry those habits into Year 11 and 12, when the stakes are highest.",
+                  title: "Proven UCAT strategies",
+                  copy: "Learn the techniques and shortcuts that helped our tutors achieve top UCAT scores, tailored to your strengths and weaknesses.",
                 },
                 {
-                  title: "Grow confidence",
-                  copy: "Studies consistently show a strong, positive link between confidence and academic performance. The more confident they are, the better they perform.",
+                  title: "Real interview experience",
+                  copy: "Practice with tutors who have sat successful MMI interviews and know what assessors are looking for.",
                 },
               ].map((item) => (
                 <div
@@ -221,80 +201,120 @@ export default function AccelerateProgramPage() {
             </div>
           </section>
 
-          {/* What This Program Covers */}
+          {/* What We Offer */}
           <section className="border-t border-slate-100 py-16">
             <h2 className="text-3xl font-semibold text-slate-950">
               What this program covers
             </h2>
             <p className="mt-4 text-base text-slate-600">
-              Pre-SACE tutoring for the South Australian curriculum.
+              Everything you need to maximise your chances for medical school admission.
             </p>
             <div className="mt-8 grid gap-6 md:grid-cols-3">
-              {YEAR_4_10_SUBJECTS.map((subject) => (
-                <div
-                  key={subject.name}
-                  className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm"
-                >
-                  <h3 className="text-lg font-semibold text-slate-950">
-                    {subject.name}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{subject.description}</p>
+              {/* UCAT Preparation */}
+              <div className="relative overflow-hidden rounded-2xl border border-slate-200/70 bg-white p-7 shadow-sm">
+                <div className="absolute right-5 top-5 text-6xl font-black leading-none text-slate-50 select-none">
+                  01
                 </div>
-              ))}
+                <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600">
+                  Test prep
+                </span>
+                <h3 className="mt-4 text-xl font-semibold text-slate-950">
+                  UCAT Preparation
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                  Comprehensive preparation for all four UCAT subtests — Verbal Reasoning, Decision Making, Quantitative Reasoning, and Situational Judgement — with proven strategies and timed practice.
+                </p>
+              </div>
+
+              {/* Interview Preparation */}
+              <div className="relative overflow-hidden rounded-2xl border border-slate-200/70 bg-white p-7 shadow-sm">
+                <div className="absolute right-5 top-5 text-6xl font-black leading-none text-slate-50 select-none">
+                  02
+                </div>
+                <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600">
+                  Interview
+                </span>
+                <h3 className="mt-4 text-xl font-semibold text-slate-950">
+                  <Link
+                    href="/interview"
+                    className="transition hover:text-blue-600"
+                  >
+                    Interview Preparation
+                  </Link>
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                  In-depth MMI preparation with mock interviews, scenario walkthroughs, and personalised feedback from tutors who have successfully sat the same interviews.
+                </p>
+              </div>
+
+              {/* Pathway Consultations */}
+              <div className="relative overflow-hidden rounded-2xl border border-slate-200/70 bg-white p-7 shadow-sm">
+                <div className="absolute right-5 top-5 text-6xl font-black leading-none text-slate-50 select-none">
+                  03
+                </div>
+                <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600">
+                  Strategy
+                </span>
+                <h3 className="mt-4 text-xl font-semibold text-slate-950">
+                  Pathway Consultations
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                  Speak to an expert about structuring your application to maximise your chances — covering university selection, prerequisite subjects, and realistic timelines.
+                </p>
+              </div>
             </div>
           </section>
 
           {/* Our Approach */}
           <section className="border-t border-slate-100 py-16">
             <h2 className="text-3xl font-semibold text-slate-950">
-              Our approach to younger students
+              Our approach to medicine preparation
             </h2>
             <div className="mt-8 grid gap-6 lg:grid-cols-2">
               <div className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
                 <h3 className="text-lg font-semibold text-slate-950">
-                  Relatable, patient tutors
+                  Personalised study plans
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                  Our tutors aren&apos;t just academically strong. They&apos;ve been through the same systems and are relatable,
-                  patient, and trained to work with younger students.
+                  We assess your starting point and create a tailored preparation timeline
+                  that fits around your school commitments and targets your weak areas.
                 </p>
               </div>
               <div className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
                 <h3 className="text-lg font-semibold text-slate-950">
-                  WWCC verified
+                  Realistic practice
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                  Every tutor holds a current Working with Children Check. We take
-                  trust seriously — because the best academic outcomes come from
-                  relationships built on confidence and consistency.
+                  From timed UCAT mock tests to full MMI simulations, we ensure you&apos;re
+                  prepared for the real thing — not just the theory.
                 </p>
               </div>
               <div className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
                 <h3 className="text-lg font-semibold text-slate-950">
-                  Tailored plans
+                  Insider knowledge
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                  Our tutors adapt their teaching style to each student&apos;s needs and build tailored plans to support the best possible outcome.
+                  We share strategies and preparation frameworks from doctors who have sat on interview panels and from medical students who secured successful admission.
                 </p>
               </div>
               <div className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
                 <h3 className="text-lg font-semibold text-slate-950">
-                  Parent updates
+                  Holistic support
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                  Parents receive regular updates on how things are tracking. You&apos;ll
-                  always know where your child stands and what they&apos;re working on.
+                  Beyond test prep, we help with personal statements for various universities, understanding
+                  different pathways, and managing the stress of the application process.
                 </p>
               </div>
             </div>
           </section>
 
-          <RelatedGuides categories={["Year 4–10", "Study"]} />
+          <RelatedGuides categories={["Medicine", "UCAT", "Interviews"]} />
 
           {/* FAQ */}
           <section className="border-t border-slate-100 py-16">
             <h2 className="text-3xl font-semibold text-slate-950">
-              FAQs for parents
+              Frequently asked questions
             </h2>
             <div className="mt-8 space-y-6">
               {(
@@ -322,12 +342,13 @@ export default function AccelerateProgramPage() {
           {/* CTA */}
           <section className="border-t border-slate-100 py-16 text-center">
             <h2 className="text-3xl font-semibold text-slate-950">
-              Ready to get started?
+              Ready to start your medicine journey?
             </h2>
             <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-slate-600">
-              Tell us your child&apos;s year level, subjects, and goals. We&apos;ll match a tutor with you within 1 business day.
+              Tell us where you are in your preparation. We&apos;ll match you with a tutor
+              who can guide you through every step.
             </p>
-            <div className="mt-2 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <Link href="/enquire" className="btn btn-lg">
                 Enquire now
               </Link>

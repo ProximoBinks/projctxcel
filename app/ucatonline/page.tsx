@@ -47,7 +47,7 @@ export default function UcatSignupPage() {
             </li>
             <li aria-hidden="true">/</li>
             <li>
-              <Link href="/programs/ucat" className="hover:text-blue-600">
+              <Link href="/ucat" className="hover:text-blue-600">
                 UCAT Program
               </Link>
             </li>

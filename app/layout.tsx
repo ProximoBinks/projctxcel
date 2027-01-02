@@ -110,7 +110,6 @@ const organizationSchema = {
   sameAs: [
     "https://www.facebook.com/simpletuition.au",
     "https://www.instagram.com/simpletuition.com.au/",
-    "https://www.tiktok.com/@simpletuition.au",
   ],
   areaServed: {
     "@type": "City",

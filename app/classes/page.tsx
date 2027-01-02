@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { JsonLd } from "../../../components/JsonLd";
-import Header from "../../../components/Header";
-import Footer from "../../../components/Footer";
-import RelatedGuides from "../../../components/RelatedGuides";
+import { JsonLd } from "../../components/JsonLd";
+import Header from "../../components/Header";
+import Footer from "../../components/Footer";
+import RelatedGuides from "../../components/RelatedGuides";
 
 /* ── SEO Metadata ──────────────────────────────────────────── */
 
@@ -11,32 +11,32 @@ const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://simpletuition.com.au";
 
 export const metadata: Metadata = {
-  title: "Medicine Pathway & UCAT Tutoring Adelaide",
+  title: "SACE Classes & Crash Courses Adelaide",
   description:
-    "Prepare for medical school with Adelaide's top medicine pathway tutors. Expert UCAT preparation, interview coaching, and private tuition in Adelaide. Enquire today.",
+    "Join small group subject classes and intensive crash courses in Adelaide. Expert instruction in SACE subjects with flexible scheduling. Enquire today.",
   alternates: {
-    canonical: "/programs/medicine",
+    canonical: "/classes",
   },
   openGraph: {
-    title: "Medicine Pathway & UCAT Tutoring Adelaide | Simple Tuition",
+    title: "SACE Classes & Crash Courses Adelaide | Simple Tuition",
     description:
-      "Prepare for medical school with Adelaide's top medicine pathway tutors. Expert UCAT preparation, interview coaching, and private tuition in Adelaide.",
-    url: `${BASE_URL}/programs/medicine`,
+      "Join small group subject classes and intensive crash courses in Adelaide. Expert instruction in SACE subjects with flexible scheduling.",
+    url: `${BASE_URL}/classes`,
     type: "website",
     images: [
       {
         url: "/images/banner.webp",
         width: 1200,
         height: 630,
-        alt: "Simple Tuition — Medicine Pathway Tutoring in Adelaide",
+        alt: "Simple Tuition — Subject Classes & Crash Courses in Adelaide",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Medicine Pathway & UCAT Tutoring Adelaide | Simple Tuition",
+    title: "SACE Classes & Crash Courses Adelaide | Simple Tuition",
     description:
-      "Prepare for medical school with Adelaide's top medicine pathway tutors. Expert UCAT preparation, interview coaching, and private tuition in Adelaide.",
+      "Join small group subject classes and intensive crash courses in Adelaide. Expert instruction in SACE subjects with flexible scheduling.",
     images: ["/images/banner.webp"],
   },
 };
@@ -46,9 +46,9 @@ export const metadata: Metadata = {
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Medicine Pathway Program",
+  name: "Subject Classes & Crash Courses",
   description:
-    "Comprehensive preparation for students aspiring to enter medical school, including UCAT prep, interview coaching, and prerequisite subject tutoring.",
+    "Small group subject classes and intensive crash courses for SACE students, offering structured learning with expert tutors.",
   provider: {
     "@type": "Organization",
     name: "Simple Tuition",
@@ -61,7 +61,7 @@ const serviceSchema = {
   serviceType: "Tutoring",
   audience: {
     "@type": "Audience",
-    audienceType: "Aspiring medical students and parents",
+    audienceType: "Year 11–12 students",
   },
 };
 
@@ -78,14 +78,8 @@ const breadcrumbSchema = {
     {
       "@type": "ListItem",
       position: 2,
-      name: "Programs",
-      item: `${BASE_URL}/programs`,
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
-      name: "Medicine Pathway",
-      item: `${BASE_URL}/programs/medicine`,
+      name: "Subject Classes",
+      item: `${BASE_URL}/classes`,
     },
   ],
 };
@@ -96,26 +90,18 @@ const faqSchema = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "When should I start preparing for medicine?",
+      name: "What's the difference between classes and 1-on-1 tutoring?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Ideally, start in Year 10 or 11 to build strong foundations in prerequisite subjects. UCAT preparation typically begins a year to 6 months before the test, and interview prep should start once you receive an interview offer.",
+        text: "Subject classes are small group sessions (max. 8 students) following a structured curriculum, while 1-on-1 tutoring is fully personalised. Classes are more affordable and great for covering content systematically, while 1-on-1 is better for targeting specific weaknesses.",
       },
     },
     {
       "@type": "Question",
-      name: "What ATAR do I need for medicine?",
+      name: "Can I combine classes with 1-on-1 tutoring?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Medical school entry is highly competitive. Most successful applicants have ATARs above 99.5, though requirements vary by university. A strong UCAT score and interview performance are equally important.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Do you offer interview preparation?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. We provide MMI (Multiple Mini Interview) preparation with mock interviews, feedback, and coaching on common scenarios. Our tutors help you develop confident, authentic responses.",
+        text: "Absolutely. Many students attend weekly classes for structured content coverage and supplement with occasional 1-on-1 sessions to work through specific challenges or prepare for assessments.",
       },
     },
   ],
@@ -123,7 +109,7 @@ const faqSchema = {
 
 /* ── Page Component ────────────────────────────────────────── */
 
-export default function MedicinePathwayPage() {
+export default function ClassesPage() {
   return (
     <>
       {/* Structured Data */}
@@ -146,13 +132,7 @@ export default function MedicinePathwayPage() {
               </Link>
             </li>
             <li aria-hidden="true">/</li>
-            <li>
-              <Link href="/programs" className="hover:text-blue-600">
-                Programs
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li className="font-semibold text-slate-700">Medicine Pathway</li>
+            <li className="font-semibold text-slate-700">Subject Classes</li>
           </ol>
         </nav>
 
@@ -163,12 +143,12 @@ export default function MedicinePathwayPage() {
               Our services
             </p>
             <h1 className="mt-4 text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">
-              Medicine Pathway Program
+              Subject Classes + Crash Courses
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-slate-600">
-              Getting into medical school requires more than good grades. Our Medicine Pathway
-              program provides comprehensive support — from UCAT preparation to interview coaching —
-              guided by tutors who&apos;ve successfully navigated the journey themselves.
+              Not everyone needs 1-on-1 tutoring. Our small group classes offer structured,
+              expert-led instruction at a lower cost — perfect for students who want consistent
+              support throughout the year or intensive revision before exams.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link href="/enquire" className="btn btn-lg">
@@ -180,24 +160,24 @@ export default function MedicinePathwayPage() {
             </div>
           </section>
 
-          {/* Why Choose Us */}
+          {/* Why Choose Classes */}
           <section className="border-t border-slate-100 py-16">
             <h2 className="text-3xl font-semibold text-slate-950">
-              Why choose Simple Tuition for medicine prep?
+              Why choose group classes?
             </h2>
             <div className="mt-8 grid gap-6 md:grid-cols-3">
               {[
                 {
-                  title: "Tutors in medical school",
-                  copy: "Our medicine pathway tutors are current medical students who have recently gone through the exact same process you're facing.",
+                  title: "More affordable",
+                  copy: "Group classes cost less per hour than 1-on-1 tutoring while still providing expert instruction and personalised feedback.",
                 },
                 {
-                  title: "Proven UCAT strategies",
-                  copy: "Learn the techniques and shortcuts that helped our tutors achieve top UCAT scores, tailored to your strengths and weaknesses.",
+                  title: "Learn with peers",
+                  copy: "Studying alongside other motivated students creates accountability and exposes you to different perspectives and questions.",
                 },
                 {
-                  title: "Real interview experience",
-                  copy: "Practice with tutors who have sat successful MMI interviews and know what assessors are looking for.",
+                  title: "Structured curriculum",
+                  copy: "Classes follow a planned syllabus ensuring every key topic and niche concept is covered systematically.",
                 },
               ].map((item) => (
                 <div
@@ -213,115 +193,110 @@ export default function MedicinePathwayPage() {
             </div>
           </section>
 
-          {/* What We Offer */}
+          {/* Class Types */}
           <section className="border-t border-slate-100 py-16">
             <h2 className="text-3xl font-semibold text-slate-950">
-              What this program covers
+              What we offer
             </h2>
             <p className="mt-4 text-base text-slate-600">
-              Everything you need to maximise your chances for medical school admission.
+              Different formats to suit different needs throughout the year.
             </p>
             <div className="mt-8 grid gap-6 md:grid-cols-3">
-              {/* UCAT Preparation */}
+              {/* Weekly Subject Classes */}
               <div className="relative overflow-hidden rounded-2xl border border-slate-200/70 bg-white p-7 shadow-sm">
                 <div className="absolute right-5 top-5 text-6xl font-black leading-none text-slate-50 select-none">
                   01
                 </div>
                 <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600">
-                  Test prep
+                  Ongoing
                 </span>
                 <h3 className="mt-4 text-xl font-semibold text-slate-950">
-                  UCAT Preparation
+                  Weekly Subject Classes
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                  Comprehensive preparation for all four UCAT subtests — Verbal Reasoning, Decision Making, Quantitative Reasoning, and Situational Judgement — with proven strategies and timed practice.
+                  Regular small-group sessions following the SACE curriculum throughout the term — ideal for students who want consistent, structured support.
                 </p>
               </div>
 
-              {/* Interview Preparation */}
+              {/* Holiday Crash Courses */}
               <div className="relative overflow-hidden rounded-2xl border border-slate-200/70 bg-white p-7 shadow-sm">
                 <div className="absolute right-5 top-5 text-6xl font-black leading-none text-slate-50 select-none">
                   02
                 </div>
                 <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600">
-                  Interview
+                  Intensive
                 </span>
                 <h3 className="mt-4 text-xl font-semibold text-slate-950">
-                  <Link
-                    href="/interview"
-                    className="transition hover:text-blue-600"
-                  >
-                    Interview Preparation
-                  </Link>
+                  Holiday Crash Courses
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                  In-depth MMI preparation with mock interviews, scenario walkthroughs, and personalised feedback from tutors who have successfully sat the same interviews.
+                  Intensive multi-day courses during school holidays to cover key topics quickly. Use these to catch up or getting ahead before term resumes.
                 </p>
               </div>
 
-              {/* Pathway Consultations */}
+              {/* Exam Revision Sessions */}
               <div className="relative overflow-hidden rounded-2xl border border-slate-200/70 bg-white p-7 shadow-sm">
                 <div className="absolute right-5 top-5 text-6xl font-black leading-none text-slate-50 select-none">
                   03
                 </div>
                 <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600">
-                  Strategy
+                  Exam prep
                 </span>
                 <h3 className="mt-4 text-xl font-semibold text-slate-950">
-                  Pathway Consultations
+                  Exam Revision Sessions
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                  Speak to an expert about structuring your application to maximise your chances — covering university selection, prerequisite subjects, and realistic timelines.
+                  Focused revision and timed practice in the weeks leading up to exams. Consolidate content and sharpen exam technique under real exam conditions.
                 </p>
               </div>
             </div>
           </section>
 
-          {/* Our Approach */}
+          {/* How It Works */}
           <section className="border-t border-slate-100 py-16">
             <h2 className="text-3xl font-semibold text-slate-950">
-              Our approach to medicine preparation
+              How our classes work
             </h2>
             <div className="mt-8 grid gap-6 lg:grid-cols-2">
               <div className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
                 <h3 className="text-lg font-semibold text-slate-950">
-                  Personalised study plans
+                  Small groups only
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                  We assess your starting point and create a tailored preparation timeline
-                  that fits around your school commitments and targets your weak areas.
+                  Classes are capped at 8 students to ensure everyone gets attention.
+                  This enables students to interact and received personalised feedback.
                 </p>
               </div>
               <div className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
                 <h3 className="text-lg font-semibold text-slate-950">
-                  Realistic practice
+                  Expert tutors
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                  From timed UCAT mock tests to full MMI simulations, we ensure you&apos;re
-                  prepared for the real thing — not just the theory.
+                  Classes are led by the same top-achieving tutors.
+                  You get quality teaching at a more accessible price point.
                 </p>
               </div>
               <div className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
                 <h3 className="text-lg font-semibold text-slate-950">
-                  Insider knowledge
+                  Structured content
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                  We share strategies and preparation frameworks from doctors who have sat on interview panels and from medical students who secured successful admission.
+                  Each class follows a planned curriculum aligned with SACE.
+                  You&apos;ll cover theory, worked examples, and practice problems.
                 </p>
               </div>
               <div className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
                 <h3 className="text-lg font-semibold text-slate-950">
-                  Holistic support
+                  Resources included
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                  Beyond test prep, we help with personal statements for various universities, understanding
-                  different pathways, and managing the stress of the application process.
+                  Students receive notes, practice questions, and exemplar assignments to help them secure that A+ throughout the year
                 </p>
               </div>
             </div>
           </section>
 
-          <RelatedGuides categories={["Medicine", "UCAT", "Interviews"]} />
+          <RelatedGuides categories={["SACE", "Study"]} />
 
           {/* FAQ */}
           <section className="border-t border-slate-100 py-16">
@@ -354,11 +329,11 @@ export default function MedicinePathwayPage() {
           {/* CTA */}
           <section className="border-t border-slate-100 py-16 text-center">
             <h2 className="text-3xl font-semibold text-slate-950">
-              Ready to start your medicine journey?
+              Interested in joining a class?
             </h2>
             <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-slate-600">
-              Tell us where you are in your preparation. We&apos;ll match you with a tutor
-              who can guide you through every step.
+              Tell us which subjects you&apos;re interested in. We&apos;ll let you know
+              current availability and upcoming class schedules.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <Link href="/enquire" className="btn btn-lg">

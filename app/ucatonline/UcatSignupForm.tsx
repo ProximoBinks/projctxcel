@@ -94,7 +94,7 @@ export default function UcatSignupForm() {
       payload.append("consent", "true");
       payload.append(
         "sourcePage",
-        typeof window !== "undefined" ? window.location.pathname : "/programs/ucat/signup"
+        typeof window !== "undefined" ? window.location.pathname : "/ucat/signup"
       );
       payload.append("utm", JSON.stringify({}));
       payload.append("company", form.company);
