@@ -364,10 +364,20 @@ const filmLeft = (touching: number, nudge: number) =>
  * HeroFilmStart copies this one into the page too.
  */
 function loadFilm(video: HTMLVideoElement, src: string, tall?: string) {
-  if (video.hasAttribute("src")) return;
-  if (tall && !window.matchMedia("(min-width: 40rem)").matches) {
+  // Which cut fits the window now. The frame changes shape at these widths, so a
+  // window that crosses one (a phone turned sideways, or a desktop browser's device
+  // view) swaps to the matching file instead of squeezing the wrong one to fit.
+  const kind =
+    tall && !window.matchMedia("(min-width: 40rem)").matches
+      ? "tall"
+      : !window.matchMedia("(min-width: 64rem)").matches
+        ? "phone"
+        : "desktop";
+  if (video.hasAttribute("src") && video.dataset.kind === kind) return;
+  video.dataset.kind = kind;
+  if (kind === "tall") {
     video.src = `${tall}-phone.mp4`;
-  } else if (!window.matchMedia("(min-width: 64rem)").matches) {
+  } else if (kind === "phone") {
     video.src = `${src}-phone.mp4`;
   } else if (video.canPlayType('video/mp4; codecs="av01.0.08M.08"')) {
     const fallBack = () => {
@@ -434,11 +444,21 @@ function Film({
   /** Undefined until it is built. Null where WebGL can't do it. */
   const [dissolve, setDissolve] = useState<HeroDissolve | null | undefined>(undefined);
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  // The widths where the frame changes shape, so the file is swapped to match.
+  const overPhone = useMediaQuery("(min-width: 40rem)");
+  const desktop = useMediaQuery("(min-width: 64rem)");
 
   // Before the effect that plays it, as a new file stops playback.
   useEffect(() => {
-    if (near && loaded && videoRef.current) loadFilm(videoRef.current, src, phone?.src);
-  }, [near, loaded, src, phone?.src]);
+    const video = videoRef.current;
+    if (!near || !loaded || !video) return;
+    const before = video.getAttribute("src");
+    loadFilm(video, src, phone?.src);
+    // A new file stops playback: start the one on show again from the top.
+    if (before && video.getAttribute("src") !== before && active && !reducedMotion) {
+      video.play().catch(() => {});
+    }
+  }, [near, loaded, src, phone?.src, overPhone, desktop, active, reducedMotion]);
 
   // Waits for the canvas, so the film moves off from the still without a jump.
   const ready = dissolve !== undefined;
